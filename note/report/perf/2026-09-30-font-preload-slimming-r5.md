@@ -52,8 +52,8 @@ v1.0.15 R1–R4 完成后，生产（sans）模式每页引用资产的构成约
 ### 2. EarlySummer-Subset 重建：数据驱动字集 + name 表最小化
 
 - 旧子集 54 字中约 20 字是**上游主题多语言遗留**（「再組版印刷の美を甦らせる」等日文/繁体），
-  本站永不渲染。新字集改为**从 dist 实测 `font-title`/`font-navbar` 文本收集 CJK**（18 字）
-  ∪ 常用 CJK 标点安全边距（，。！？：；、·—…（））＝ **34 码位**；
+  本站永不渲染。新字集改为**从 dist 实测 `font-title`/`font-navbar` 文本收集 CJK**（22 字）
+  ∪ 常用 CJK 标点安全边距（12 个：，。！？：；、·—…（））＝ **34 码位**；
 - name 表从「全量多语言 legacy」收敛为仅 UniqueID（`--name-IDs=3` 等价策略，Python API）；
 - 红线断言：fvar（wght 250–900）完整保留、cmap 与 wanted 逐码位一致、
   `font.css` 的 unicode-range 由新 cmap 重新生成（严格同步）；
