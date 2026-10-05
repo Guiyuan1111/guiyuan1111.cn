@@ -37,7 +37,7 @@ guiyuan1111.cn（基于 astro-theme-retypeset 的静态博客）的全部项目�
 
 ## 版本履历
 
-[release/](./release/) 共 14 版，每版一份变更与实测记录：
+[release/](./release/) 共 21 版，每版一份变更与实测记录：
 
 | 版本 | 主题 |
 | --- | --- |
@@ -58,7 +58,7 @@ guiyuan1111.cn（基于 astro-theme-retypeset 的静态博客）的全部项目�
 | [1.0.15](./release/1.0.15.md) | **字体性能专项 R1–R4**：分片重切分、页面级子集、UI 字体子集、分片 CSS 条件加载；每页引用资产 -52%，真实 webfont -59%；基准与真浏览器门禁套件入库 |
 | [1.0.16](./release/1.0.16.md) | **字体预载收窄 R5**：UI 子集按渲染角色分策略、EarlySummer-Subset 剔除多语言遗留、修复 serif 页面字体再生回归；预载 59.2→27.2KB，每页引用资产中位数再 -37% |
 | [1.0.17](./release/1.0.17.md) | **部署体积清理 R6**：sans 清理页面字体、og PNG 调色板重编码、katex 遗留裁剪、源字体移出 public；dist 20.31→10.64MB（-47.6%），访客侧零回归；新增 deploy-weight 基准 |
-| [1.0.18](./release/1.0.18.md) | **剩余固定串字集收窄 R7**：Snell-Bold 12.6→2.2KB、STIX-Italic 18.8→5.0KB；webfont 46.1→21.8KB/页（三轮累计 -72.4%），每页引用资产中位数累计 -49.7% |
+| [1.0.18](./release/1.0.18.md) | **剩余固定串字集收窄 R7**：Snell-Bold 12.6→2.2KB、STIX-Italic 18.8→5.0KB；webfont 46.1→21.8KB/页（三轮累计 -71.7%），每页引用资产中位数累计 -49.7% |
 | [1.0.19](./release/1.0.19.md) | **基准回归门禁 R8 + 字集 used 采集修复**：`--assert` 绝对红线+基线漂移门禁入 CI；修复 class_chars str/int 类型错误（v1.0.16 起标题/页脚/"min" 字形静默回退）；端到端字集漂移演练验证 |
 | [1.0.20](./release/1.0.20.md) | **不可达资产清扫 R9**：文本级引用闭包分析（reachability.mjs），构建尾自动删除无引用产物（KaTeX CSS+字体 276KB），自愈式保留未来特性路径；探针+CI 红线固化；部署 10.62→10.35MB，访客侧零变化 |
 | [1.0.21](./release/1.0.21.md) | **加载时序基准 R10**：page-timing（CDP FCP/LCP/wire 双口径）+ compare-timing；worktree 重建 v1.0.14 完成全战役前后对比——本页 wire -61.5%，Slow 4G 预估 FCP 1.8s→0.7s；零站点代码改动 |
@@ -69,15 +69,20 @@ guiyuan1111.cn（基于 astro-theme-retypeset 的静态博客）的全部项目�
 
 | 文件 | 状态 |
 | --- | --- |
-| [2026-09-30-page-timing-r10.md](./report/perf/2026-09-30-page-timing-r10.md) | **v1.0.21 加载时序 R10 实测**：page-timing/compare-timing 新基准；worktree 重建 v1.0.14 全战役前后对比——本页 wire -61.5%、Slow 4G 预估 FCP -60.5%（1.8s→0.7s） |
-| [2026-09-30-unreachable-sweep-r9.md](./report/perf/2026-09-30-unreachable-sweep-r9.md) | **v1.0.20 不可达清扫 R9 实测**：引用闭包清扫 KaTeX 死重 -0.27MB（自愈式），部署累计 -49.1%；含 HTML 压缩无潜力与 mermaid 图谱可达两项排查否决记录 |
+| [2026-09-30-page-timing-r10.md](./report/perf/2026-09-30-page-timing-r10.md) | **加载时序 R10 实测（v1.0.21 收录，对比端点 v1.0.20）**：page-timing/compare-timing 新基准；worktree 重建 v1.0.14 全战役前后对比——本页 wire -61.5%、Slow 4G 预估 FCP -60.5%（1.8s→0.7s） |
+| [2026-09-30-unreachable-sweep-r9.md](./report/perf/2026-09-30-unreachable-sweep-r9.md) | **v1.0.20 不可达清扫 R9 实测**：引用闭包清扫 KaTeX 死重 -0.27MB（自愈式），部署累计 -49.0%；含 HTML 压缩无潜力与 mermaid 图谱可达两项排查否决记录 |
 | [2026-09-30-benchmark-assert-r8.md](./report/perf/2026-09-30-benchmark-assert-r8.md) | **v1.0.19 断言门禁 R8 实测**：`--assert` 绝对红线+基线漂移设计与三类缺陷负向演练；揪出并修复 class_chars 字集静默丢弃（三处文本回退三个版本）；端到端字集漂移演练 |
-| [2026-09-30-webfont-charset-r7.md](./report/perf/2026-09-30-webfont-charset-r7.md) | **v1.0.18 字集收窄 R7 实测**：Snell-Bold/STIX-Italic 收窄，webfont -52.7%；含 R5–R7 三轮累计（每页资产 -49.7%、webfont -72.4%、部署 -47.6%） |
+| [2026-09-30-webfont-charset-r7.md](./report/perf/2026-09-30-webfont-charset-r7.md) | **v1.0.18 字集收窄 R7 实测**：Snell-Bold/STIX-Italic 收窄，webfont -52.7%；含 R5–R7 三轮累计（每页资产 -49.7%、webfont -71.7%、部署 -47.6%） |
 | [2026-09-30-deploy-weight-r6.md](./report/perf/2026-09-30-deploy-weight-r6.md) | **v1.0.17 部署体积 R6 实测**：dist 20.31→10.64MB（-47.6%），死重探针逐项归零（mermaid/sounds 有意保留），访客侧零回归；含放弃项记录 |
-| [2026-09-30-font-preload-slimming-r5.md](./report/perf/2026-09-30-font-preload-slimming-r5.md) | **v1.0.16 预载收窄 R5 实测**：Snell-Black 17.9→3.1KB、EarlySummer-Subset 24.8→11.2KB，预载 -54%、每页资产中位数 -37.3%、webfont -41.7%；含 gen-page-fonts R4 回归修复记录 |
+| [2026-09-30-font-preload-slimming-r5.md](./report/perf/2026-09-30-font-preload-slimming-r5.md) | **v1.0.16 预载收窄 R5 实测**：Snell-Black 17.9→3.1KB、EarlySummer-Subset 24.8→11.2KB，预载 -54%、每页资产中位数 -37.3%、webfont -40.4%；含 gen-page-fonts R4 回归修复记录 |
 | [2026-09-29-font-performance-r1-r4.md](./report/perf/2026-09-29-font-performance-r1-r4.md) | **v1.0.15 字体专项四轮实测对比**（R1 分片重切 → R2 页面级子集 → R3 UI 子集 → R4 条件加载）：每页引用资产 -52.2%、真实 webfont -58.6%，双模式口径与门禁判据，快照 JSON 见 `benchmark/results/` |
 | [2026-09-27-performance-analysis.md](./report/perf/2026-09-27-performance-analysis.md) | 静态分析 + 业界方案对比。P0/P1 全部已落地；**P2 已随 v1.0.9 清尾**（评论类作废、wheel passive 与 partytown 已做、字体预载核实无剩余项） |
 | [2026-09-27-i18n-sound-disable-verification.md](./report/perf/2026-09-27-i18n-sound-disable-verification.md) | v1.0.1 实测基线：页面 103 → 18（-83%）、构建约 -50%。数据仍被后续版本引用 |
+
+> **字节口径注**：各快照的「KB」标签沿用其原始口径——R1–R4 为十进制 kB，R5 起为 KiB（1024B）。
+> 同一 v1.0.15 状态在 R1–R4 报告记 85.7 kB、在 R5 起记 83.7 KB（KiB），为同一次测量的两种标签；
+> 跨此口径接缝的累计百分比（webfont -40.4% / -71.7% / -59.5%、部署 -49.0%）均按 JSON 字节实算，
+> 若按标签数值直算会得 -41.7% / -72.4% / -60.4% / -49.1%（系统性高估 0.6–1.9 个百分点）。
 
 ### 代码库分析（[codebase-analysis/](./codebase-analysis/)）
 

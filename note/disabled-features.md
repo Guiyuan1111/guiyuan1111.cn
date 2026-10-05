@@ -18,7 +18,7 @@
 | ② 内容归档 | 2026-09-27（v1.0.4） | 45 篇外语文章 `git mv` 移出构建管线 |
 | ③ 永久停用 | 2026-09-27（v1.0.6） | 文件集中备份到 `i18n-backup/`，清理页面里的语言概念 |
 | ④ 路由去 i18n | 2026-09-27（v1.0.7） | `src/pages/[...lang]/` 7 个路由改名为普通路径，lang 参数与语言版 `getStaticPaths` 全部移除 |
-| ⑤ **配置唯一化重构** | 2026-09-27（v1.0.9） | **`src/i18n/` 4 个文件删除**；`astro.config.ts` 的 i18n 块删除（`<html lang="zh-CN">` 硬编码进 `Layout.astro`）；`ui.ts` 文案改为组件内中文直值（Navbar/TOC）与 `config.ts` 直读（Header/Head/feed）；`i18n/path.ts` 由新的 `src/utils/path.ts`（无 lang 参数）替代；content schema 的 `lang` 收紧为 `'' | 'zh'`；死字段 `site.i18nTitle`、`global.locale`、`global.moreLocales` 删除 |
+| ⑤ **配置唯一化重构** | 2026-09-28（v1.0.9） | **`src/i18n/` 4 个文件删除**；`astro.config.ts` 的 i18n 块删除（`<html lang="zh-CN">` 硬编码进 `Layout.astro`）；`ui.ts` 文案改为组件内中文直值（Navbar/TOC）与 `config.ts` 直读（Header/Head/feed）；`i18n/path.ts` 由新的 `src/utils/path.ts`（无 lang 参数）替代；content schema 的 `lang` 收紧为 `'' | 'zh'`；死字段 `site.i18nTitle`、`global.locale`、`global.moreLocales` 删除 |
 
 ### v1.0.9 删除/替代清单
 
@@ -103,7 +103,7 @@ v1.0.9 配置唯一化重构删除了 `src/i18n/`，评论组件依赖的三套 
 | `src/pages/posts/[slug].astro` 的 `<Comment />` 与 `comment.css` | 注释保留 |
 | ~~`src/i18n/config.ts` 三套 locale map~~ | **v1.0.9 已随 `src/i18n/` 删除** |
 
-### 恢复方法（6 步；第 5 步为 v1.0.9 新增）
+### 恢复方法（5 步；第 4 步为 v1.0.9 新增）
 
 1. `git mv` 组件/样式/资源回原位（见 备份/comment-backup/README.md；若本地已删，先从 git 历史取回）。
 2. 取消 `config.ts`、`types/index.d.ts`、`Layout.astro`、`posts/[slug].astro` 四处注释。

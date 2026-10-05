@@ -3,7 +3,7 @@
 ## 背景
 
 站点标题、导航等固定 UI 文字（`font-title` / `font-navbar`）使用的字体链是
-（`uno.config.ts:44-47`）：
+（`uno.config.ts:42-47`）：
 
 ```
 Snell-Black → EarlySummer-Subset → EarlySummer → ui-serif/Georgia/…/serif
@@ -13,12 +13,12 @@ Snell-Black → EarlySummer-Subset → EarlySummer → ui-serif/Georgia/…/seri
   子集化的 `public/fonts/Snell-Black-SF.subset.woff2`（v1.0.19 时 4.3KB，原字体约 57 KB）。
 - **CJK 部分** 由 `EarlySummer-Subset`（`public/fonts/EarlySummer-VF-Split/EarlySummer-VF-Subset.woff2`）
   承担——这是一个**只装了固定 UI 用字**的极小子集（预加载，v1.0.16 时 11.2KB / 34 码位：
-  dist 实测 `font-title`/`font-navbar` 的 CJK 18 字 ∪ 常用 CJK 标点边距；上游多语言遗留
-  字符已剔除）。
+  dist 实测 `font-title`/`font-navbar` 的 CJK 22 字 ∪ 12 个常用 CJK 标点
+  （，。！？：；、·—…（））；上游多语言遗留字符已剔除）。
 - 子集没覆盖到的字会回退到 `EarlySummer` 的分片（`public/fonts/EarlySummer-VF-Split/*.woff2`，
   共 47 个分片 + 1 个 Subset；分片声明在 `src/styles/earlysummer-shards.css`，
-  **仅 serif 模式加载**——v1.0.15 起该 CSS 由 `Head.astro` 按 `fontStyle` 条件引用，
-  默认 sans 模式整段不产出）。
+  **仅 serif 模式加载**——v1.0.15 起由 `Layout.astro` 按 `fontStyle` 计算 `serifShardsHref`、
+  `Head.astro` 据此条件输出 `<link>`，默认 sans 模式整段不产出）。
 
 **风险点**：`EarlySummer-Subset` 的 `unicode-range` 必须与子集 cmap 严格一致。
 一旦改了标题/副标题/导航文案而没重建子集，新字会全部回退到分片——
@@ -28,7 +28,7 @@ v1.0.5 实测需额外拉取 **11 个分片、376KB**，且首屏标题字体闪
 
 1. 取源字体。必须与 `public/fonts/EarlySummer-VF-Split/` 下分片**同版本**：
    ```bash
-   python -c "from fontTools.ttLib import TTFont; f=TTFont('public/fonts/EarlySummer-VF-Split/1268e5072156188d601f1eeb4473655d.woff2'); print([r.toUnicode() for r in f['name'].names if r.nameID==5])"
+   python -c "from fontTools.ttLib import TTFont; f=TTFont('public/fonts/EarlySummer-VF-Split/0bac91d033e8547ea892388174a0d1f5.woff2'); print([r.toUnicode() for r in f['name'].names if r.nameID==5])"
    # → ['Version 1.003']
    ```
    对应上游 <https://github.com/GuiWonder/EarlySummerSerif/releases/tag/1.003>
