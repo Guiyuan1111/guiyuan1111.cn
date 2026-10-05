@@ -3,7 +3,7 @@
 > 隶属分析：[astro-theme-retypeset 深度分析总览](../index.md)
 > 评级依据：[04-ai-substitution.md](../04-ai-substitution.md) 的 6 维度评分与 ROI 矩阵。
 >
-> ⚠️ **本索引已部分作废（当前 v1.0.8）**：详见 [总览的变更对照表](../index.md)。
+> ⚠️ **本索引已部分作废（当前 v1.0.21）**：详见 [总览的变更对照表](../index.md)。
 >
 > | Blueprint | 状态 |
 > | --- | --- |

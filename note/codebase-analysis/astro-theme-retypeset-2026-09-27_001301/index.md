@@ -45,7 +45,7 @@
 ## 核心发现
 
 1. **配置单源驱动的分层架构**：`src/config.ts` 是全项目唯一事实源，被 astro.config、uno.config、content.config、Head、utils、new-post 脚本共同引用；KaTeX、Partytown、统计等为配置驱动的可选开关（`src/layouts/Head.astro`）。
-   **〔现状〕评论三选一已于 v1.0.8 永久停用**，`comment` 配置块已注释；`config.ts` 因中文注释与停用说明已从 206 行增至约 230 行。
+   **〔现状〕评论三选一已于 v1.0.8 永久停用**，`comment` 配置块已注释；`config.ts` 现约 201 行（2026-10-06 实测；v1.0.9 死字段清理后比分析时的 206 行更少）。
 2. **最精巧的设计是 LQIP 位打包协议**：构建后脚本把 3 个采样像素按 11/11/10 bit 打包成 8 位 hex 注入 HTML 内联样式（`scripts/apply-lqip.ts:35-83`），CSS 侧用 `color()` 函数按位解包绘制三色渐变（`src/styles/lqip.css:7-72`），两侧互为镜像且以 `src/assets/lqip-map.json` 做增量缓存，整套机制幂等可重跑。
    **〔现状〕完全未变，仍是本项目最值得保留的设计。**
 3. ~~**i18n 以"默认语言无前缀 + universal 内容"为核心**~~ **〔已作废〕多语言于 v1.0.6–v1.0.7 永久停用**：

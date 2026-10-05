@@ -5,7 +5,7 @@
 > 说明：本项目为开源主题 [radishzzz/astro-theme-retypeset](https://github.com/radishzzz/astro-theme-retypeset) 的实例站点。
 > **〔2026-09-27 后续更正〕** 当时未发现 `.git` 与 `.github/workflows`；**现已建立仓库与 GitHub Actions 双 job 门禁（v1.0.3）**。
 >
-> ⚠️ **本报告已部分过时（当前 v1.0.8）**：详见 [总览的变更对照表](./index.md)。本文受影响最大的是
+> ⚠️ **本报告已部分过时（当前 v1.0.21）**：详见 [总览的变更对照表](./index.md)。本文受影响最大的是
 > 第 5 节路由表与第 6 节依赖图 —— **`[...lang]/` 目录已改名为普通路径**，评论组件已归档，
 > `astro-compress` 已移除。与版本无关的分层架构、remark/rehype 管道、LQIP 协议、memoize 缓存仍准确。
 

@@ -4,12 +4,14 @@
 > 前置阅读：[01-architecture.md](./01-architecture.md)（架构分层与调用链）
 > 本报告回答：站点从一条命令到一份 HTML 产物之间到底发生了什么。
 >
-> ⚠️ **本报告已部分过时（当前 v1.0.8）**：详见 [总览的变更对照表](./index.md)。主要失效点：
-> 第 1.1/1.2 节的**三段式构建链**（`astro check` 已拆为独立 `pnpm check`、`astro-compress` 已移除）；
+> ⚠️ **本报告已部分过时（当前 v1.0.21）**：详见 [总览的变更对照表](./index.md)。主要失效点：
+> 第 1.1/1.2 节的**三段式构建链**（`astro check` 已拆为独立 `pnpm check`、`astro-compress` 已移除，
+> 且构建链已扩为四段式，见 1.1 节再更正）；
 > 第 2 节与第 4 节中所有 `src/pages/[...lang]/...` 路径（**目录已改名**）；
 > 第 7 节 i18n 机制（多语言已永久停用）。
 > **仍然准确**：Markdown→HTML 变换流水线 21 步、LQIP 位打包与增量缓存、OG 生成、状态持久化、
-> 错误处理分层、Partytown 隔离。
+> 错误处理分层（原列的「Partytown 隔离」**已失效**：该集成已于 v1.0.9 移除，
+> `Head.astro` 中的 partytown 脚本块现为死代码）。
 
 ---
 
@@ -29,6 +31,12 @@
 >
 > 下方时序图与 1.2 节「阶段 1：`astro check`」按原三段式绘制，**阶段 1 现不随 `pnpm build` 执行**；
 > `astro-compress` 也已于 v1.0.2 移除，1.2 节收尾描述中的 Compress 步骤已不存在。
+>
+> **〔2026-10-06 再更正〕** v1.0.15/v1.0.17/v1.0.20 起构建链已扩为四段式（`package.json:9`）：
+>
+> ```bash
+> pnpm build  ==  astro build  &&  pnpm apply-lqip  &&  node scripts/apply-page-fonts.mjs  &&  node scripts/optimize-dist.mjs
+> ```
 
 ```mermaid
 sequenceDiagram

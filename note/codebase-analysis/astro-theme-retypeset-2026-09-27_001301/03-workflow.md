@@ -4,7 +4,7 @@
 > 前置阅读：[01-architecture.md](./01-architecture.md)、[02-operation-principles.md](./02-operation-principles.md)
 > 本报告回答：围绕这个站点，开发者/作者实际执行哪些流程，每步发生什么，失败怎么办。
 >
-> ⚠️ **本报告是全文中过时最严重的一份（当前 v1.0.8）**，详见 [总览的变更对照表](./index.md)。
+> ⚠️ **本报告是全文中过时最严重的一份（当前 v1.0.21）**，详见 [总览的变更对照表](./index.md)。
 > **1.1 节的命令语义表、1.3 节、第 3 节构建失败语义、第 7 节小结均已就地更正**（见各处「后续更正」标注）；
 > 第 4 节主题更新与第 5 节补丁管理仍然有效；第 2 节内容工作流（`new-post`/`format-posts`）仍然有效，
 > 但外语文章已不在 `src/content/` 下，`format-posts` 的 glob 不再覆盖它们（现位于 `i18n-backup/`，见 [note/disabled-features.md](../../disabled-features.md)）。
@@ -13,22 +13,26 @@
 
 ## 1. 开发工作流（dev → lint → build → preview）
 
-### 1.1 命令语义表〔已按 v1.0.8 更新〕
+### 1.1 命令语义表〔已按 v1.0.21 更新〕
 
 > **〔2026-09-27 后续更正〕** v1.0.2 把 `astro check` 从 `dev`/`build` 拆出为独立命令，并移除了
-> `astro-compress`，原「三段式」已不成立。下表为当前 `package.json` 实际内容：
+> `astro-compress`，原「三段式」已不成立。**〔2026-10-06 再更正〕** v1.0.15–v1.0.21 间构建链
+> 扩为四段式，并新增字体子集与性能基准脚本。下表为当前 `package.json` 实际内容：
 
 | 命令 | 实际执行 | 说明 |
 | --- | --- | --- |
 | `pnpm dev` | `astro dev` | 直接启动 dev server，不再串类型检查 |
-| `pnpm build` | `astro build && pnpm apply-lqip` | 两段式：构建 + LQIP 注入（`:9`） |
+| `pnpm build` | `astro build && pnpm apply-lqip && node scripts/apply-page-fonts.mjs && node scripts/optimize-dist.mjs` | 四段式：构建 + LQIP 注入 + 页面字体落位 + 死重清扫（v1.0.15/17/20 逐步扩成，`:9`） |
 | `pnpm check` | `astro check` | 类型与内容集合校验，**在 CI 中执行**（v1.0.3） |
-| `pnpm preview` | `astro preview` | 预览 dist 产物（注意：看不到 apply-lqip 之外的差异） |
-| `pnpm lint` / `lint:fix` | `eslint .` / `--fix` | antfu 预设，忽略 `src/content/**`、`note/**`、`i18n-backup/**`、`comment-backup/**` |
-| `pnpm new-post <标题>` | `tsx scripts/new-post.ts` | 内容创作入口（`:14`） |
+| `pnpm preview` | `astro preview` | 预览 dist 产物（含 build 链全部后处理结果） |
+| `pnpm lint` / `lint:fix` | `eslint .` / `--fix` | antfu 预设，忽略 `src/content/**`、`note/**`、`备份/**`、`benchmark/results/**`（v1.0.14 起归档移入 `备份/`） |
+| `pnpm new-post <标题>` | `tsx scripts/new-post.ts` | 内容创作入口（`:15`） |
 | `pnpm apply-lqip` | `tsx scripts/apply-lqip.ts` | 可单独执行（幂等，见 02 报告第 3 节） |
 | `pnpm format-posts` | `tsx scripts/format-posts.ts` | CJK 排版整理 |
 | `pnpm update-theme` | `tsx scripts/update-theme.ts` | 上游主题同步（依赖 git，现已可用） |
+| `pnpm bench` | `node benchmark/run-all.mjs --label=latest` | 性能基准套件，支持 `--assert` 红线（v1.0.15 起，v1.0.19 入 CI） |
+| `pnpm gen:pagefonts` | `python scripts/gen-page-fonts.py` | serif 页面级字体子集生成（v1.0.15 起） |
+| `pnpm gen:uifonts` | `python scripts/subset-ui-fonts.py` | UI 字体子集生成（v1.0.15 起） |
 
 ### 1.2 pre-commit 流程（simple-git-hooks + lint-staged）
 
