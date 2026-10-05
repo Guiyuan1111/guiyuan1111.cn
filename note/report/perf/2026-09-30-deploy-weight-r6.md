@@ -19,17 +19,17 @@
 
 | 探针 | 前 | 后 | 说明 |
 | --- | --- | --- | --- |
-| earlysummerPages（sans 构建） | 7 370 KB | **0** | sans 不注入页面字体，Astro 却照常复制 public/ 下的 46 个 woff2 |
+| earlysummerPages（sans 构建） | 7 370 KB | **0** | sans 不注入页面字体，Astro 却照常复制 public/ 下的 45 个 woff2（另 1 个 manifest） |
 | katexLegacyFonts（woff/ttf） | 798 KB | **0** | KaTeX 的 src 链是 woff2→woff→ttf，能跑 KaTeX 的浏览器全支持 woff2 |
 | originalUiFonts（源字体） | 214 KB | **0** | font.css 只引用 `*.subset.woff2`，原始字体是再生成素材 |
 | og PNG（image 类合计） | 1.89 MB | 0.52 MB | 调色板重编码，尺寸/格式不变 |
 | mermaidChunks（懒加载 chunk） | 586 KB | 586 KB | **有意保留**：mermaid 功能的按需加载路径，无图页面零请求 |
-| sounds（44KB） | 44 KB | 44 KB | **有意保留**：禁用音效的恢复路径依赖其存在（见 disabled-features.md） |
+| sounds（9.1KB） | 9.1 KB | 9.1 KB | **有意保留**：禁用音效的恢复路径依赖其存在（见 disabled-features.md） |
 
 ## 改动内容
 
 1. **`scripts/apply-page-fonts.mjs`**：sans 模式分支新增清理——删除 Astro 从 public/ 复制进
-   dist 的 `fonts/earlysummer-pages/`（46 个 woff2，7.2MB）。serif 构建不受影响
+   dist 的 `fonts/earlysummer-pages/`（45 个 woff2 + 1 manifest，7.2MB）。serif 构建不受影响
    （注入流程原样，门禁复核 45/45）。
 2. **源字体移出 public/**（`git mv`）：`Snell-Black-SF.woff2`、`Snell-Bold-SF.woff2`、
    `STIX-VF.woff2`、`STIX-Italic-VF.woff2` → `src/assets/fonts/`；上游分片清单
@@ -69,4 +69,4 @@ node benchmark/font-cascade-check.mjs --json=benchmark/results/r6-gate-sans.json
 - **mermaid 懒加载 chunk 移出构建图**：3.0MB 部署占用，但访客零成本；移除需破坏
   `MediaEmbed` 的按需 import 图或引入运行时裸说明符等 hack，稳定/兼容风险大于收益。
 - **RSS/Atom 全文改摘要**（各 516KB）：改变订阅语义，属功能变更非性能优化。
-- **sounds 移出部署**：44KB 但恢复路径文档依赖其存在（disabled-features.md）。
+- **sounds 移出部署**：9.1KB 但恢复路径文档依赖其存在（disabled-features.md）。

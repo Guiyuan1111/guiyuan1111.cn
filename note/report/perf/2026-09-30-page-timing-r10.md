@@ -34,12 +34,15 @@ DOMContentLoaded / load / wire）与 `benchmark/compare-timing.mjs`（快照对�
   主题 UX 决策，R1–R4 已论证保留）。因此 wire 分两个口径：`transferKB`（load
   事件时刻快照 = **本页成本**）与 `wireWithPrefetchKB`（终值 = 含预取的带宽占用）。
   指标对比一律用前者；预取量单独可见。
-- **对比口径**：v1.0.14 有 41 页、当前 45 页，取交集 41 页逐页配对，中位数。
+- **对比口径**：v1.0.14 有 41 页、当前 44 页（page-timing 只数 index.html；page-weight
+  含 404.html 故为 45 页），取交集 41 页逐页配对，中位数。
 
 ## 各版本页数与最重页
 
-- 当前最重 LCP（本地）：188ms `posts/加缪的日记/`、160ms `posts/我二十一岁那年/`、
+- 当前最重 LCP（本地，41 页交集内）：188ms `posts/加缪的日记/`、160ms `posts/我二十一岁那年/`、
   124ms `posts/红玫瑰与白玫瑰/`——均为长文 HTML 解析主导，无传输瓶颈页。
+  全量 44 页快照最重为 v1.0.14 后新增页 `posts/optimism-and-pessimism-are-both-human-self-deception/`
+  （224ms），不参与对比。
 - 本轮零站点代码改动：R10 是纯度量维度升级（两个新基准脚本 + 三份快照），
   访客侧与部署产物逐字节不变（`--assert` 与字节基准复核通过）。
 
