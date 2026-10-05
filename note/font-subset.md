@@ -47,6 +47,8 @@ v1.0.5 实测需额外拉取 **11 个分片、376KB**，且首屏标题字体闪
      --notdef-glyph --notdef-outline --recommended-glyphs
    ```
    源字体可直接用仓库内 `scripts/data/EarlySummer-universe.woff2`（1.003 全量 VF，与分片同版本）。
+   注意该文件**不入库**（.gitignore），本地缺失时从上游 1.003 release 的 `EarlySummerSerifVF.zip`
+   解出 `EarlySummerSerif-VF.otf`，用 fontTools 转存 woff2（`TTFont(...).flavor = 'woff2'`）即得。
 
 4. 同步三处：
    - 覆盖 `public/fonts/EarlySummer-VF-Split/EarlySummer-VF-Subset.woff2`
