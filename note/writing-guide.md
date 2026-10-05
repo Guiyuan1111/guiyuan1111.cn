@@ -29,7 +29,7 @@ tags:
 
 | 字段 | 约定 |
 | --- | --- |
-| `title` | 与文件名一致。「作者《作品》」式命名的文件（如《苏珊·桑塔格〈加缪的日记〉》），title 只写作品名 |
+| `title` | 与文件名一致。源 docx 若为「作者《作品》」式命名（如《苏珊·桑塔格〈加缪的日记〉》），落库时文件名去作者前缀、title 只写作品名（实际示例：`加缪的日记.md`，作者进 tags） |
 | `published` | 源文档用其创建日期；新写文章用当天日期 |
 | `tags` | `文哲` + 作者 双标签；作者取文件名前缀或文内署名（docx 元数据的 creator 是录入者账号，不作数） |
 | `description` | 留空，主题自动截取摘要（列表/页内 120 字、og/feed 70 字） |
@@ -49,7 +49,8 @@ tags:
 
 ## 图片
 
-- 图片放 `src/content/posts/_images/`，markdown 里用相对路径引用 `![](./_images/xxx.webp)`；
+- 图片放 `src/content/posts/_images/`，markdown 里用相对路径引用 `![](./_images/xxx.png)`
+  （源图任意格式——现存图为 png，构建期由 Astro 自动转 webp）；
   构建期自动压缩、补宽高与懒加载，`pnpm build` 末尾的 `apply-lqip` 自动生成 LQIP 占位色。
 - 新增/更换图片后**必须整站 `pnpm build`**（LQIP 在构建产物上处理），不要只跑 dev。
 
