@@ -66,7 +66,8 @@ node benchmark/font-cascade-check.mjs        # 真浏览器红线门禁（本地
   出现 `fonts/earlysummer-pages/`（apply-page-fonts 清理被跳过）；dist 出现
   Snell/STIX 源字体（回流 public）；dist 出现 KaTeX woff/ttf（遗留裁剪被跳过）；
   dist 出现引用闭包外不可达的 `_astro` 资产（optimize-dist 清扫被跳过/失败）；
-  font-traffic 最小页覆盖率 < 95%（可见字符无 face 覆盖）。
+  font-traffic 最小页覆盖率 < 95%（可见字符无 face 覆盖）；
+  本地 `_astro` webp `<img>` 缺内联 `--lqip` 占位样式（apply-lqip 映射查找失败，v1.0.22 起）。
 - **基线漂移（`--assert=<label>`，可选）**：对比 `results/<label>.json`——每页
   中位数 > ×1.15、最大值 > ×1.25、部署总量 > ×1.5 即失败。容差刻意宽松，
   只拦结构性膨胀，不拦正常写作。

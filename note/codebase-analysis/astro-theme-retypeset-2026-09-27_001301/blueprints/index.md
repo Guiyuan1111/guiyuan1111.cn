@@ -7,7 +7,7 @@
 >
 > | Blueprint | 状态 |
 > | --- | --- |
-> | [01 new-post](./01-new-post-skill.md)、[02 format-posts](./02-format-posts-skill.md)、[03 apply-lqip](./03-apply-lqip-skill.md) | ✅ 仍可参考（脚本未变），行号需核对 |
+> | [01 new-post](./01-new-post-skill.md)、[02 format-posts](./02-format-posts-skill.md)、[03 apply-lqip](./03-apply-lqip-skill.md) | ✅ 仍可参考，行号需核对（03 所述脚本 v1.0.22 起 src 查找带解码回退、未命中告警与断言红线，错误码表已同步） |
 > | [04 i18n-translate](./04-i18n-translate-skill.md) | ❌ **作废**：多语言已永久停用，路由与 `slugToLangsMap` 均已移除 |
 > | [05 og-image-tuner](./05-og-image-tuner-skill.md) | ✅ 仍可参考，但 og 图静态化后（v1.0.3）调参需求已减弱 |
 >

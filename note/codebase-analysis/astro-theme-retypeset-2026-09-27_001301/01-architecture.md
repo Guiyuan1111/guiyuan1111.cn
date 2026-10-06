@@ -284,7 +284,7 @@ main()                                          apply-lqip.ts:237  async
         └── processImage(img, lqipMap)          :173  img.src 查表 → style 追加 --lqip:#hex
 ```
 
-决策点：`:242`（无图片早退）、`:252`（是否需要生成新 LQIP）、`:258`（map 是否需要回写）、`:265`（无新增应用则提示已全部完成）。异步点：`generateLqipValue`（sharp）、`applyLqipToHtml`（文件 IO）。
+决策点（v1.0.22 修复后行号）：`:266`（无图片早退）、`:276`（是否需要生成新 LQIP）、`:282`（map 是否需要回写）、`:287-300`（应用统计三分：applied / already 幂等 / unmatched 未命中告警）。异步点：`generateLqipValue`（sharp）、`applyLqipToHtml`（文件 IO）。
 
 ### 8.2 调用链 B：内容查询（utils/content.ts）
 

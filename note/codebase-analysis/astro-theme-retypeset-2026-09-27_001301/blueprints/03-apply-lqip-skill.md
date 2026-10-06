@@ -57,11 +57,12 @@ type LqipAction = 'run' | 'diagnose' | 'stats'
 
 | 日志特征 | 结论 | Skill 动作 |
 | --- | --- | --- |
-| `No images found to process`（`:243`） | dist 无 webp | 提示先跑 build；检查 `astro build` 是否成功 |
+| `No images found to process`（`:267`） | dist 无 webp | 提示先跑 build；检查 `astro build` 是否成功 |
 | `⚠️ Failed to process image: <path>`（`:86`） | 单图 sharp 失败 | 列出路径，建议检查图片完整性；不阻塞 |
-| `⚠️ Failed to process <html>`（`:225`） | 单 HTML 失败 | 列出文件，建议重跑（幂等） |
-| `❌ LQIP processing failed` + exit(1)（`:274-275`） | 全局异常 | 读取堆栈，常见原因：dist 不存在/权限 |
-| `All images already have LQIP styles`（`:266`） | 幂等命中 | 无需动作，报告完成 |
+| `⚠️ Failed to process <html>`（`:249`） | 单 HTML 失败 | 列出文件，建议重跑（幂等） |
+| `❌ LQIP processing failed` + exit(1)（`:304-306`） | 全局异常 | 读取堆栈，常见原因：dist 不存在/权限 |
+| `All images already have LQIP styles`（`:295`） | 幂等命中 | 无需动作，报告完成（v1.0.22 起该日志仅在零未命中时输出，不再掩盖映射失配） |
+| `⚠️ N local _astro webp <img> not found in LQIP map`（`:290`，v1.0.22 新增） | 本地 webp 未命中映射（src 编码失配或 sharp 失败遗留） | 比对 dist HTML src（百分号编码）与 map key（裸路径）；查 sharp 失败日志；`run-all --assert` 有对应红线 |
 
 ## 依赖清单
 
