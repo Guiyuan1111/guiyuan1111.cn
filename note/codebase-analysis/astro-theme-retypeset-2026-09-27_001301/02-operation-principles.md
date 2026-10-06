@@ -160,7 +160,7 @@ sharp 读取 webp
 
 ### 3.2 增量缓存机制
 
-`src/assets/lqip-map.json` 是**入库的持久化缓存**（当前 16 条记录）。运行决策树：
+`src/assets/lqip-map.json` 是**入库的持久化缓存**（快照时 16 条记录；上游演示图清除后清空，现随在库图片仅 1 条）。运行决策树：
 
 ```text
 scanAndAnalyzeImages()  统计 {total, cached, new}          apply-lqip.ts:105-130
@@ -197,7 +197,7 @@ scanAndAnalyzeImages()  统计 {total, cached, new}          apply-lqip.ts:105-1
 | 数据 | 位置 | 写入者 | 读取者 | 特征 |
 | --- | --- | --- | --- | --- |
 | 内容与元数据 | `src/content/posts/*.md` frontmatter | 作者/脚本 | 内容层 glob loader | 唯一"数据库" |
-| LQIP 映射 | `src/assets/lqip-map.json` | apply-lqip.ts:167 | apply-lqip.ts:97 | 16 条缓存，构建间复用，可入库 |
+| LQIP 映射 | `src/assets/lqip-map.json` | apply-lqip.ts:167 | apply-lqip.ts:97 | 缓存构建间复用，可入库（快照时 16 条，现 1 条） |
 | 浏览器端主题偏好 | `localStorage['theme']` | Head.astro:110 内联脚本 | isCurrentDark() | 优先级：localStorage > 配置默认 > 系统 |
 | GitHub 卡片数据 | `sessionStorage['github-repo-<repo>']` | GithubCard.astro:49 | fetchRepoData() | 会话级缓存，失败静默清除重建（:23-28） |
 
@@ -210,7 +210,7 @@ scanAndAnalyzeImages()  统计 {total, cached, new}          apply-lqip.ts:105-1
 分四层，策略不一：
 
 1. **构建期 fail-fast**：slug 重复直接 `throw` 中断构建（`[slug].astro:21-23`）；`astro check` 失败短路整个 build 链（`package.json:9` 的 `&&` 语义）。zod schema 违规同样致命。
-2. **构建期容错降级**：LQIP 单图处理失败仅 `console.error` 返回 null 跳过（`apply-lqip.ts:85-88`）；单 HTML 文件失败 warn 后 continue（`:224-227`）；指令参数缺失 `console.warn` 后保留原节点不转换（`remark-container-directives.mjs:91-92`、`remark-leaf-directives.mjs:8-10`）——错误内容不影响其他内容发布。
+2. **构建期容错降级**：LQIP 单图处理失败仅 `console.error` 返回 null 跳过（`apply-lqip.ts:85-88`）；单 HTML 文件失败 warn 后 continue（`:248-251`，v1.0.22 修复后行号）；指令参数缺失 `console.warn` 后保留原节点不转换（`remark-container-directives.mjs:91-92`、`remark-leaf-directives.mjs:8-10`）——错误内容不影响其他内容发布。
 3. **运行时（浏览器）容错**：GitHub API 失败返回 null 并显示 "Failed to load data"（`GithubCard.astro:55-58,70-73`）；sessionStorage 读写全部 try/catch 包裹（`:17-28,48-51`）；sessionStorage 坏数据主动 removeItem 自愈（`:23-28`）。
 4. **脚本级退出码**：new-post/format-posts/update-theme 失败 `process.exit(1)`（`new-post.ts:22,51`、`format-posts.ts:102-105`、`update-theme.ts:44`），供 CI/命令链感知。
 

@@ -105,5 +105,5 @@ Constraints:
 
 - `scripts/apply-lqip.ts`（全文 276 行；main 调用链见 [../01-architecture.md](../01-architecture.md) 第 8.1 节）
 - `src/styles/lqip.css`（解码端，`--lqip-c0/c1/c2` 位还原）
-- `src/assets/lqip-map.json`（持久化缓存实例，16 条）
+- `src/assets/lqip-map.json`（持久化缓存实例；快照时 16 条，现 1 条）
 - `package.json:15`（apply-lqip 命令）与 `package.json:9`（build 三段链中的位置）
