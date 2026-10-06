@@ -85,6 +85,9 @@ if (assertArg) {
   if (fontTraffic.summary.minPageCoveragePct < minCoverageFloor) {
     violations.push(`font-traffic min page coverage ${fontTraffic.summary.minPageCoveragePct}% < ${minCoverageFloor}% floor (some page's visible chars are not covered by any declared face)`)
   }
+  if (pageWeight.summary.lqip && pageWeight.summary.lqip.missingStyle > 0) {
+    violations.push(`${pageWeight.summary.lqip.missingStyle}/${pageWeight.summary.lqip.astroWebpImgs} local _astro webp <img> without inline --lqip style (apply-lqip map lookup failed — placeholder silently absent)`)
+  }
 
   // relative drift vs a committed baseline
   const baselineLabel = assertArg.includes('=') ? assertArg.slice('--assert='.length) : null

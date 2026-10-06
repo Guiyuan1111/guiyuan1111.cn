@@ -70,6 +70,8 @@ export function run(cfg = {}) {
   const rawStat = p => fs.statSync(p).size
   const pages = []
   const uniq = { css: new Map(), js: new Map(), font: new Map(), img: new Map(), other: new Map() }
+  let lqipImgs = 0
+  let lqipMissing = 0
 
   for (const hp of walkHtml(dist)) {
     const html = fs.readFileSync(hp, 'utf8')
@@ -95,6 +97,18 @@ export function run(cfg = {}) {
       const src = attrOf(m[0], 'src')
       if (src) {
         refs.push({ kind: 'img', href: src })
+      }
+    }
+    // LQIP contract: every local _astro webp <img> carries an inline --lqip style
+    // (scan on comment-stripped html to match apply-lqip's DOM view)
+    const lqipHtml = html.replace(/<!--[\s\S]*?-->/g, '')
+    for (const m of lqipHtml.matchAll(/<img\s[^>]*>/gi)) {
+      const src = attrOf(m[0], 'src')
+      if (src && /^\/_astro\/.+\.webp$/i.test(src)) {
+        lqipImgs++
+        if (!m[0].includes('--lqip:')) {
+          lqipMissing++
+        }
       }
     }
     // per-page exact font subsets are referenced from an inline <style>
@@ -175,6 +189,7 @@ export function run(cfg = {}) {
     minHtmlGz: Math.min(...pages.map(p => p.html.gz)),
     eagerJs,
     siteFootprint: footprint,
+    lqip: { astroWebpImgs: lqipImgs, missingStyle: lqipMissing },
   }
   return { meta: { dist }, summary, pages }
 }
@@ -192,6 +207,9 @@ if (invokedDirectly) {
   console.log(`max=${kb(r.summary.maxPageGz)}KB(${r.summary.maxPage}) median=${kb(r.summary.medianPageGz)}KB`)
   if (r.summary.eagerJs) {
     console.log(`eagerJs: files=${r.summary.eagerJs.files.length} raw=${r.summary.eagerJs.raw}B gz=${r.summary.eagerJs.gz}B [${r.summary.eagerJs.files.join(', ')}]`)
+  }
+  if (r.summary.lqip && r.summary.lqip.astroWebpImgs > 0) {
+    console.log(`lqip: ${r.summary.lqip.astroWebpImgs - r.summary.lqip.missingStyle}/${r.summary.lqip.astroWebpImgs} local webp imgs styled`)
   }
   for (const [k, v] of Object.entries(r.summary.siteFootprint)) {
     console.log(`footprint ${k}: files=${v.files} raw=${kb(v.raw)}KB gz=${kb(v.gz)}KB`)

@@ -170,20 +170,32 @@ async function processNewImages(fileMappings: FileMapping[], stats: ImageStats, 
   return newMap
 }
 
-function processImage(img: HTMLElement, lqipMap: LqipMap): boolean {
+type ProcessResult = 'applied' | 'already' | 'unmatched' | 'skipped'
+
+function processImage(img: HTMLElement, lqipMap: LqipMap): ProcessResult {
   const src = img.getAttribute('src')
   if (!src) {
-    return false
+    return 'skipped'
   }
 
-  const lqipValue = lqipMap[src]
+  let lqipValue = lqipMap[src]
   if (lqipValue === undefined) {
-    return false
+    try {
+      // Astro writes percent-encoded src for non-ASCII file names, while map keys are raw paths
+      lqipValue = lqipMap[decodeURIComponent(src)]
+    }
+    catch {
+      // src is not valid percent-encoding — treated as unmatched below
+    }
+  }
+  if (lqipValue === undefined) {
+    // only local _astro webp imgs are under this script's contract
+    return /^\/_astro\/.+\.webp$/i.test(src) ? 'unmatched' : 'skipped'
   }
 
   const currentStyle = img.getAttribute('style') ?? ''
   if (currentStyle.includes('--lqip:')) {
-    return false
+    return 'already'
   }
 
   const newStyle = currentStyle
@@ -191,12 +203,18 @@ function processImage(img: HTMLElement, lqipMap: LqipMap): boolean {
     : `--lqip:#${lqipValue}`
 
   img.setAttribute('style', newStyle)
-  return true
+  return 'applied'
 }
 
-async function applyLqipToHtml(lqipMap: LqipMap): Promise<number> {
+interface ApplyStats {
+  applied: number
+  already: number
+  unmatched: number
+}
+
+async function applyLqipToHtml(lqipMap: LqipMap): Promise<ApplyStats> {
   const htmlFiles = await glob('**/*.html', { cwd: distDir })
-  let totalApplied = 0
+  const stats: ApplyStats = { applied: 0, already: 0, unmatched: 0 }
 
   for (const htmlFile of htmlFiles) {
     try {
@@ -210,10 +228,16 @@ async function applyLqipToHtml(lqipMap: LqipMap): Promise<number> {
 
       let hasChanges = false
       for (const img of images) {
-        const wasUpdated = processImage(img, lqipMap)
-        if (wasUpdated) {
-          totalApplied++
+        const result = processImage(img, lqipMap)
+        if (result === 'applied') {
+          stats.applied++
           hasChanges = true
+        }
+        else if (result === 'already') {
+          stats.already++
+        }
+        else if (result === 'unmatched') {
+          stats.unmatched++
         }
       }
 
@@ -227,7 +251,7 @@ async function applyLqipToHtml(lqipMap: LqipMap): Promise<number> {
     }
   }
 
-  return totalApplied
+  return stats
 }
 
 /**
@@ -260,14 +284,20 @@ async function main() {
     }
   }
 
-  const appliedCount = await applyLqipToHtml(lqipMap)
+  const stats = await applyLqipToHtml(lqipMap)
 
-  if (appliedCount === 0) {
-    console.log('✨ All images already have LQIP styles')
+  if (stats.unmatched > 0) {
+    console.warn(`⚠️ ${stats.unmatched} local _astro webp <img> not found in LQIP map (percent-encoded src vs raw key? sharp failure?) — placeholder not injected`)
+  }
+
+  if (stats.applied === 0) {
+    if (stats.unmatched === 0) {
+      console.log(`✨ All images already have LQIP styles (${stats.already} idempotent)`)
+    }
     return
   }
 
-  console.log(`✨ Successfully applied LQIP styles to ${appliedCount} images`)
+  console.log(`✨ Applied LQIP styles to ${stats.applied} images (${stats.already} already styled${stats.unmatched > 0 ? `, ${stats.unmatched} unmatched` : ''})`)
 }
 
 main().catch((error) => {
