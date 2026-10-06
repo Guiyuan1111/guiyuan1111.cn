@@ -48,7 +48,7 @@
 3. `astro.config.ts`：恢复 i18n 块（`langMap` 展开为 locales）。
 4. 路由：把 7 个普通路径移回 `src/pages/[...lang]/`，重建带 `params.lang` 的 `getStaticPaths`
    与 `slugToLangsMap`/`supportedLangs` 传递链（v1.0.7 步骤）。
-5. `备份/i18n-backup/`：按其 README 把内容文件 `git mv` 回 `_archive` 再放回 `src/content/`（若本地已删，先从 git 历史取回）。
+5. `备份/i18n-backup/`：按其 README 把内容文件移回 `_archive` 再放回 `src/content/`（用 `mv`——`备份/` 不入库未跟踪，`git mv` 不适用；若本地已删，先从 git 历史取回）。
 6. `content.config.ts`：lang 枚举放开为全部语言。
 7. 重建 EarlySummer 显示字体子集（多语言 UI 文案字符要进子集），见 [font-subset.md](./font-subset.md)。
 
@@ -105,7 +105,7 @@ v1.0.9 配置唯一化重构删除了 `src/i18n/`，评论组件依赖的三套 
 
 ### 恢复方法（5 步；第 4 步为 v1.0.9 新增）
 
-1. `git mv` 组件/样式/资源回原位（见 备份/comment-backup/README.md；若本地已删，先从 git 历史取回）。
+1. 用 `mv` 把组件/样式/资源移回原位（`备份/` 不入库未跟踪，`git mv` 不适用；见 备份/comment-backup/README.md；若本地已删，先从 git 历史取回）。
 2. 取消 `config.ts`、`types/index.d.ts`、`Layout.astro`、`posts/[slug].astro` 四处注释。
 3. `pnpm add @waline/client@^3.13.0 twikoo@^1.7.7`。
 4. `git checkout v1.0.8 -- src/i18n/config.ts` 取回三套 locale map（或改组件内联语言判断）。

@@ -98,7 +98,7 @@ guiyuan1111.cn（基于 astro-theme-retypeset 的静态博客）的全部项目�
 | --- | --- |
 | [index.md](./codebase-analysis/astro-theme-retypeset-2026-09-27_001301/index.md) | 总览 + 变更对照表；核心发现与关键建议已按现状标注 |
 | [01-architecture.md](./codebase-analysis/astro-theme-retypeset-2026-09-27_001301/01-architecture.md) | 分层架构准确；第 5 节路由表、第 6 节依赖图已过时 |
-| [02-operation-principles.md](./codebase-analysis/astro-theme-retypeset-2026-09-27_001301/02-operation-principles.md) | LQIP / 管道 / 错误处理准确；构建链与 i18n 机制已就地更正 |
+| [02-operation-principles.md](./codebase-analysis/astro-theme-retypeset-2026-09-27_001301/02-operation-principles.md) | LQIP / 管道 / 错误处理准确；构建链与 i18n 机制已就地更正，Partytown 已标注失效 |
 | [03-workflow.md](./codebase-analysis/astro-theme-retypeset-2026-09-27_001301/03-workflow.md) | 过时最严重的一份，命令表、构建失败语义、版本控制与 CI 结论均已更正 |
 | [04-ai-substitution.md](./codebase-analysis/astro-theme-retypeset-2026-09-27_001301/04-ai-substitution.md) | M4（i18n 翻译）与 M8 评论部分已作废；M1/M2/M3/M5 仍可参考 |
 | [blueprints/](./codebase-analysis/astro-theme-retypeset-2026-09-27_001301/blueprints/index.md) | 01/02/03/05 仍可参考；**04 i18n 翻译蓝图已作废** |
