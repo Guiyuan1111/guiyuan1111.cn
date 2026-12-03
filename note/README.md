@@ -2,7 +2,7 @@
 
 guiyuan1111.cn（基于 astro-theme-retypeset 的静态博客）的全部项目笔记入口。
 
-> **当前版本：v1.0.22**（2026-10-06）。版本详情见 [release/](./release/)；
+> **当前版本：v1.0.23**（2026-12-03）。版本详情见 [release/](./release/)；
 > **多语言与评论系统已永久停用且代码已删除**（恢复需从 git 历史取回，见
 > [disabled-features.md](./disabled-features.md)），界面音效暂时禁用；
 > `src/config.ts` 已是全站唯一配置源，站点化已收尾。
@@ -37,7 +37,7 @@ guiyuan1111.cn（基于 astro-theme-retypeset 的静态博客）的全部项目�
 
 ## 版本履历
 
-[release/](./release/) 共 22 版，每版一份变更与实测记录：
+[release/](./release/) 共 23 版（`ls note/release/*.md | wc -l`，截至 2026-12-03），每版一份变更与实测记录：
 
 | 版本 | 主题 |
 | --- | --- |
@@ -63,6 +63,7 @@ guiyuan1111.cn（基于 astro-theme-retypeset 的静态博客）的全部项目�
 | [1.0.20](./release/1.0.20.md) | **不可达资产清扫 R9**：文本级引用闭包分析（reachability.mjs），构建尾自动删除无引用产物（KaTeX CSS+字体 276KB），自愈式保留未来特性路径；探针+CI 红线固化；部署 10.62→10.35MB，访客侧零变化 |
 | [1.0.21](./release/1.0.21.md) | **加载时序基准 R10**：page-timing（CDP FCP/LCP/wire 双口径）+ compare-timing；worktree 重建 v1.0.14 完成全战役前后对比——本页 wire -61.5%，Slow 4G 预估 FCP 1.8s→0.7s；零站点代码改动 |
 | [1.0.22](./release/1.0.22.md) | **LQIP 静默失效修复**：apply-lqip 映射查找对百分号编码 src 加解码回退（v1.0.16 起中文文件名图片从未命中），0 命中不再假报幂等成功；page-weight/run-all 新增 LQIP 注入绝对红线 |
+| [1.0.23](./release/1.0.23.md) | **标签页分「主题 / 作者」两块**：`themeConfig.tags.authors` 白名单判定，非作者标签一律归「主题」；分组标题走 `font-navbar`，EarlySummer-Subset 补 4 字（+1 136B）；修正 font-subset.md 重建命令、writing-guide 登记作者标签规则 |
 
 ## 分析报告
 

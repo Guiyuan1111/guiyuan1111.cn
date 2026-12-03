@@ -43,6 +43,10 @@ Retypeset is a static blog theme based on the [Astro](https://astro.build/) fram
 - **上游演示内容已删除**（v1.0.9）：`posts/guides/`、`posts/examples/` 与草稿 Universal Post 均为主题示例（含上游 URL、图床与失效的评论说明），已从 git 历史可找回；写新文章用 `pnpm new-post <标题>`。
 - **首批内容已发布**（v1.0.11）：「文哲」文集 21 篇（鲁迅、史铁生、周国平、朱自清、张爱玲、郁达夫、钱理群、茨威格、普希金等），由 `备份/` 下 docx 源稿转换，双标签「文哲 + 作者」归档；v1.0.16 前增补 2 篇摘抄（含新「摘抄」标签），现全站 23 篇。命名/标签/诗歌/排版等写作规范见 [note/writing-guide.md](note/writing-guide.md)。
 
+### 界面与功能调整
+
+- **标签页分「主题 / 作者」两块**（v1.0.23）：`/tags/` 与各标签详情页先列「主题」（各种分类标签）、后列「作者」，块间以装饰线分隔；判定规则是 `src/config.ts` 的 `themeConfig.tags.authors` 白名单——不在名单里的标签一律归「主题」，新作者需登记。分组标题用导航同款显示字体，EarlySummer-Subset 相应补 4 字（11.2→12.3KB）。详见 [note/release/1.0.23.md](note/release/1.0.23.md)。
+
 ### 构建与部署优化
 
 - **构建期字体移出部署产物**（v1.0.2）：OG 图渲染专用的 16MB NotoSansSC OTF 从 `public/` 迁至 `src/assets/fonts/`，部署产物字体体积 21MB → 4MB。
