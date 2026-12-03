@@ -14,7 +14,7 @@ Snell-Black → EarlySummer-Subset → EarlySummer → ui-serif/Georgia/…/seri
 - **CJK 部分** 由 `EarlySummer-Subset`（`public/fonts/EarlySummer-VF-Split/EarlySummer-VF-Subset.woff2`）
   承担——这是一个**只装了固定 UI 用字**的极小子集（预加载，v1.0.16 时 11.2KB / 34 码位：
   dist 实测 `font-title`/`font-navbar` 的 CJK 22 字 ∪ 12 个常用 CJK 标点
-  （，。！？：；、·—…（））；上游多语言遗留字符已剔除）。
+  （，。！？：；、·—…（））；上游多语言遗留字符已剔除。v1.0.23 起标签页分组标题「主题」「作者」计入固定 UI 用字，子集为 12.3KB（12 320 字节）/ 38 码位）。
 - 子集没覆盖到的字会回退到 `EarlySummer` 的分片（`public/fonts/EarlySummer-VF-Split/*.woff2`，
   共 47 个分片 + 1 个 Subset；分片声明在 `src/styles/earlysummer-shards.css`，
   **仅 serif 模式加载**——v1.0.15 起由 `Layout.astro` 按 `fontStyle` 计算 `serifShardsHref`、
@@ -37,18 +37,25 @@ v1.0.5 实测需额外拉取 **11 个分片、376KB**，且首屏标题字体闪
 2. 汇总目标字符（v1.0.16 起数据驱动）：对**已构建的 dist** 扫描 `font-title` / `font-navbar`
    元素文本，取其 **CJK 部分** ∪ 常用 CJK 标点安全边距（，。！？：；、·—…（））。
    Latin 由 Snell 承担，不必进子集。改了标题/副标题/导航文案后按第 5 步自检并重建。
+   走 `font-navbar` 的固定串（导航、页脚、404）从 v1.0.23 起还包括标签页的分组标题（`src/components/TagGroupList.astro`，文案取自 `themeConfig.tags.themeLabel` / `authorLabel`）。
 
 3. 生成子集（name 表最小化，v1.0.16 起不再保留全量 legacy name）：
    ```bash
    python -m fontTools.subset scripts/data/EarlySummer-universe.woff2 \
      --text-file=chars.txt --flavor=woff2 \
      --output-file=EarlySummer-VF-Subset.woff2 \
-     --layout-features='*' --name-IDs=3 \
-     --notdef-glyph --notdef-outline --recommended-glyphs
+     --name-IDs=3 \
+     --notdef-glyph --recommended-glyphs
    ```
    源字体可直接用仓库内 `scripts/data/EarlySummer-universe.woff2`（1.003 全量 VF，与分片同版本）。
    注意该文件**不入库**（.gitignore），本地缺失时从上游 1.003 release 的 `EarlySummerSerifVF.zip`
    解出 `EarlySummerSerif-VF.otf`，用 fontTools 转存 woff2（`TTFont(...).flavor = 'woff2'`）即得。
+
+   `chars.txt` 为清单文件 `scripts/data/font-subset-lists/EarlySummer Subset.txt` 的全部字符
+   （去掉换行）。**不要**加 `--layout-features='*'`（多带 29 个竖排异体字形，约 +2.2KB）和
+   `--notdef-outline`（`.notdef` 轮廓，+64 字节），也不要关 `--hinting`：v1.0.23 实测，上面这组
+   默认选项与 v1.0.16 落库的子集逐项一致（59 字形、字形顺序、各表长度相同，59/59 条 charstring
+   字节相同），加上那两个参数则对不上。命令的输出先落在当前目录，核对无误后再按第 4 步覆盖 `public/`。
 
 4. 同步三处：
    - 覆盖 `public/fonts/EarlySummer-VF-Split/EarlySummer-VF-Subset.woff2`
@@ -64,6 +71,12 @@ v1.0.5 实测需额外拉取 **11 个分片、376KB**，且首屏标题字体闪
    pnpm build
    ```
 
+   产物体检（v1.0.23 实测基线：12 320 字节、63 字形、38 码位）：
+   ```bash
+   wc -c public/fonts/EarlySummer-VF-Split/EarlySummer-VF-Subset.woff2
+   python -c "from fontTools.ttLib import TTFont; f=TTFont('public/fonts/EarlySummer-VF-Split/EarlySummer-VF-Subset.woff2'); print(f['maxp'].numGlyphs, len(f.getBestCmap()))"
+   ```
+
 ## UI 显示字体子集（v1.0.15 起，与上面独立）
 
 Snell-Black / Snell-Bold / STIX-Italic / STIX 四个 UI 字体按**分字体字集策略**子集化
@@ -73,7 +86,7 @@ Snell-Black / Snell-Bold / STIX-Italic / STIX 四个 UI 字体按**分字体字�
 | --- | --- | --- | --- |
 | Snell-Black | `font-title`（站点标题，config 固定串） | 用字 ∪ 数字 ∪ 标题标点 | 4.3KB（34 码位） |
 | Snell-Bold | `font-time`（日期+阅读时长，config dateFormat 固定格式） | 用字 ∪ 数字 ∪ 日期标点 | 2.6KB（21 码位） |
-| STIX-Italic | `font-navbar`（导航/页脚/404，固定串） | 用字 ∪ 数字 ∪ 标题标点 | 12.8KB（66 码位） |
+| STIX-Italic | `font-navbar`（导航/页脚/404/标签分组标题，固定串） | 用字 ∪ 数字 ∪ 标题标点 | 12.8KB（66 码位） |
 | STIX | serif 正文 Latin | 用字 ∪ ASCII ∪ 排版符号（保守不动） | 17.1KB（116 码位） |
 
 **历史教训（v1.0.19 修复）**：v1.0.16–v1.0.18 的 `class_chars` 返回 str 字符，
@@ -88,6 +101,9 @@ unicode-range 落进 dist。脚本自动改写 font.css 的 unicode-range，含 
 cmap 覆盖校验；未重跑时缺字沿字体链回退系统衬线（优雅降级），`--assert` 的覆盖率
 红线与 CDP 门禁会拦截异常。体积对比见
 [report/perf/2026-09-30-webfont-charset-r7.md](./report/perf/2026-09-30-webfont-charset-r7.md)。
+
+标签页的分组标题（v1.0.23 起走 `font-navbar`）是纯汉字，只落在 EarlySummer-Subset，
+不进这四个 UI 字体；v1.0.23 新增标题后重跑本脚本，四个 UI 字体与其 unicode-range 均无变化。
 
 ## 注意
 
