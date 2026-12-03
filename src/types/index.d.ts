@@ -38,6 +38,11 @@ export interface ThemeConfig {
     katex: boolean
     reduceMotion: boolean
   }
+  tags: {
+    authors: string[]
+    themeLabel: string
+    authorLabel: string
+  }
   // [评论系统永久停用] comment 字段随评论组件一起注释；恢复时取消下面整块注释
   // comment: {
   //   enabled: boolean

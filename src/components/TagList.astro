@@ -4,12 +4,13 @@ import { getTagPath } from '@/utils/path'
 interface Props {
   tags: string[]
   currentTag?: string
+  class?: string
 }
 
-const { tags, currentTag = '' } = Astro.props
+const { tags, currentTag = '', class: className = 'mb-10.5' } = Astro.props
 ---
 
-<div class="no-heti mb-10.5 flex flex-wrap gap-x-3 gap-y-3.2">
+<div class:list={['no-heti', className, 'flex flex-wrap gap-x-3 gap-y-3.2']}>
   {tags.map(tag => (
     <a
       href={getTagPath(tag)}

@@ -1,6 +1,7 @@
 import type { CollectionEntry } from 'astro:content'
 import type { Post } from '@/types'
 import { getCollection, render } from 'astro:content'
+import { themeConfig } from '@/config'
 import { memoize } from '@/utils/cache'
 
 const metaCache = new Map<string, { minutes: number }>()
@@ -176,6 +177,27 @@ async function _getAllTags() {
 }
 
 export const getAllTags = memoize(_getAllTags)
+
+/**
+ * Split tags into theme and author groups
+ *
+ * Tags listed in themeConfig.tags.authors go to the author group and every other
+ * tag to the theme group. The incoming order is kept within each group.
+ *
+ * @param tags Array of tag names
+ * @returns Theme tags and author tags
+ */
+export function splitTags(tags: string[]): { theme: string[], author: string[] } {
+  const authors = new Set(themeConfig.tags.authors)
+  const theme: string[] = []
+  const author: string[] = []
+
+  tags.forEach((tag: string) => {
+    (authors.has(tag) ? author : theme).push(tag)
+  })
+
+  return { theme, author }
+}
 
 /**
  * Get all posts that contain a specific tag

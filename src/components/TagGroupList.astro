@@ -1,0 +1,39 @@
+---
+import TagList from '@/components/TagList.astro'
+import { themeConfig } from '@/config'
+import { splitTags } from '@/utils/content'
+
+interface Props {
+  tags: string[]
+  currentTag?: string
+}
+
+const { tags, currentTag } = Astro.props
+// 标签分两块：先「主题」（各种分类），后「作者」；空块不渲染。
+// 文章页文末的标签仍是单排，直接用 TagList
+const { theme, author } = splitTags(tags)
+const groups = [
+  { key: 'theme', label: themeConfig.tags.themeLabel, tags: theme },
+  { key: 'author', label: themeConfig.tags.authorLabel, tags: author },
+].filter(group => group.tags.length > 0)
+---
+
+{groups.map(({ key, label, tags: groupTags }, index) => (
+  <section
+    class:list={[index < groups.length - 1 ? 'mb-7.5' : '']}
+    aria-labelledby={`tag-group-${key}`}
+  >
+    {index > 0 && <div class="uno-decorative-line" />}
+    <h2
+      id={`tag-group-${key}`}
+      class="mb-4 text-4.5 c-primary font-semibold leading-1.4em font-navbar lg:(mb-4.5 text-5) cjk:tracking-wide"
+    >
+      {label}
+    </h2>
+    <TagList
+      tags={groupTags}
+      currentTag={currentTag}
+      class={index < groups.length - 1 ? '' : 'mb-10.5'}
+    />
+  </section>
+))}

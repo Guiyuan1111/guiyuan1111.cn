@@ -1,6 +1,6 @@
 ---
 import PostList from '@/components/PostList.astro'
-import TagList from '@/components/TagList.astro'
+import TagGroupList from '@/components/TagGroupList.astro'
 import Layout from '@/layouts/Layout.astro'
 import { getAllTags, getPostsByTag } from '@/utils/content'
 
@@ -26,8 +26,8 @@ const allTags = await getAllTags()
 <Layout>
   <!-- Decorative Line -->
   <div class="uno-decorative-line" />
-  <!-- Tag List -->
-  <TagList
+  <!-- Tag Groups: theme first, then authors -->
+  <TagGroupList
     tags={allTags}
     currentTag={tag}
   />
