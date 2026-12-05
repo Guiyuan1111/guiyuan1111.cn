@@ -14,13 +14,22 @@ node benchmark/run-all.mjs --assert=r8-final # 追加基线漂移对比（见下
 node benchmark/font-cascade-check.mjs        # 真浏览器红线门禁（本地 Chrome/Edge，零依赖）
 ```
 
+## 优化目标（判断成绩的唯一口径）
+
+**性能优化只认访客侧加载成本的改善**：首屏更快、传输更少、渲染更稳。部署产物体积（dist）与
+服务器存储占用不算优化成绩，只作附带观察；构建耗时是**项目侧成绩**（影响发布时的等待，与访客
+无关），需与访客成本分开记录，不得混进访客性能数字。若某项改动降低了访客下载成本却使 dist
+变大，应接受，反之应否决。唯一例外是**死重清理**——dist 里存在但任何页面都不会请求的资产
+（sans 模式下的源字体、KaTeX 遗留、不可达 `_astro` 产物）：它不改变访客下载量，属于部署卫生，
+不得记为访客性能成绩。
+
 ## 指标
 
 | 脚本 | 指标 | 口径 |
 |---|---|---|
 | `page-weight.mjs` | 每页 HTML/CSS/JS/预加载资源的原始与 gzip 传输体积 | 从 HTML 里解析 `<link>`/`<script src>`/`<img>` 实际引用，gzip(9) 近似线上 brotli |
 | `font-traffic.mjs` | 每页按 `unicode-range` 会命中的字体分片数与字节数 | 解析 `src/styles/font.css` + `src/styles/earlysummer-shards.css` 的全部 `@font-face`，提取页面可见文本的字符集逐片匹配 |
-| `deploy-weight.mjs` | dist 部署足迹：总量/分类型/最大文件 + 死重探针 | 只读遍历 dist；死重探针（earlysummerPages/originalUiFonts/katexLegacyFonts/orphanAstroAssets/mermaidChunks/sounds）统计「存在于 dist 但任何页面都不会请求」的字节，模式感知（sans 下页面字体算死重）；orphanAstroAssets 由 `reachability.mjs` 引用闭包判定，构建清扫后必须为 0 |
+| `deploy-weight.mjs` | dist 部署足迹：总量/分类型/最大文件 + 死重探针 | 只读遍历 dist；死重探针（earlysummerPages/originalUiFonts/katexLegacyFonts/orphanAstroAssets/mermaidChunks/sounds）统计「存在于 dist 但任何页面都不会请求」的字节，模式感知（sans 下页面字体算死重）；orphanAstroAssets 由 `reachability.mjs` 引用闭包判定，构建清扫后必须为 0。**该指标只看死重与部署卫生，不是访客性能成绩**（见上节） |
 | `reachability.mjs` | dist/_astro 资产的文本级引用闭包 | 对每个候选 basename 做全产物文本包含检查（覆盖静态/动态导入、css url()、preload），从 HTML 等非候选引用根传播闭包；optimize-dist 清扫与 deploy-weight 探针共用 |
 | `font-cascade-check.mjs` | 真实浏览器中的字体请求级联 | 无头 Chromium/Edge + CDP：逐页加载 dist，断言字体网络请求与渲染来源 |
 | `page-timing.mjs` | 每页 FCP / LCP / DCL / load / wire 传输 | CDP 逐页计时（缓存禁用 + 焦点仿真）；wire 双口径区分本页成本与 `prefetchAll` 预取 |
@@ -31,9 +40,10 @@ node benchmark/font-cascade-check.mjs        # 真浏览器红线门禁（本地
 站点 `src/config.ts` 的 `themeConfig.global.fontStyle` 决定正文字体栈：
 
 - **`sans`（站点默认/生产配置）**：正文走系统无衬线栈，任何页面都不会请求
-  EarlySummer 分片或页面字体；每页字体流量 = 2 个预载（Snell-Black 4.3KB +
-  Snell-Bold 2.6KB）+ EarlySummer-Subset 11.2KB（导航/副标题 CJK）+ STIX-Italic
-  12.8KB（页脚拉丁文触发），合计 ≈31.3KB/页。`page-weight.mjs` 只计预载部分。
+  EarlySummer 分片或页面字体；261203 实测每页字体流量 = 2 个预载（Snell-Black 4.4KB +
+  Snell-Bold 2.7KB）+ EarlySummer-Subset 12.3KB（导航/副标题/标签分组标题 CJK）+ STIX-Italic
+  13.1KB（页脚拉丁文触发），合计 ≈32.5KB/页（v1.0.23 体积；旧记 11.2KB/31.3KB 为 v1.0.16 值）。
+  `page-weight.mjs` 只计预载部分。
 - **`serif`（`font-serif` = `STIX, EarlySummer, …`）**：正文进入 EarlySummer
   家族——`font-traffic.mjs` 度量的是**这种模式下的分片流量**（若站点切到
   serif 即成为真实流量），`baseline → r1 → r2` 的字体对比数据均属此口径。
@@ -83,5 +93,7 @@ node benchmark/font-cascade-check.mjs        # 真浏览器红线门禁（本地
 - `page-timing.mjs` / `compare-timing.mjs` — 真浏览器加载时序基准与快照对比（用法与 v1.0.14
   前后对比实例见 [R10 报告](../note/report/perf/2026-09-30-page-timing-r10.md)）
 - `font-cascade-check.mjs` — 真浏览器级联门禁（CDP 驱动本地无头 Chrome/Edge，
-  内置一次性静态服务器与桌面视口——主题在窄视口下正文走 sans 栈，serif 级联只在宽视口存在）
+  内置一次性静态服务器与桌面视口；serif 模式的字体级联目前只在 desktop 视口下断言，
+  261205 实测 sans 模式正文在 1440/1024/390 三档均由系统无衬线（Windows 实测
+  Microsoft YaHei UI）渲染，不存在按视口宽度切换正文字体的规则）
 - `results/*.json` — 历次测量留档（入库作为证据）
