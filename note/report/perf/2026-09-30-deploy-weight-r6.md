@@ -1,8 +1,8 @@
-# 部署体积清理 R6 实测对比报告（v1.0.16 → v1.0.17）
+# 死重清理（部署卫生）R6 实测对比报告（v1.0.16 → v1.0.17）
 
 > 日期：2026-09-30 · 快照见 [`benchmark/results/`](../../benchmark/results/)（`r6-*.json`）。
-> 本轮与 R5 互补：R5 优化**访客带宽**（每页引用资产），R6 优化**部署足迹**（每次发布上传
-> CDN 的 dist 总量与其中"永远不会被任何页面请求"的死重）。
+> 本轮与 R5 互补：R5 优化**访客带宽**（每页引用资产）；R6 做**部署卫生**（清理 dist 死重，
+> 部署足迹缩小不计访客成绩）。
 > 新增基准 [`benchmark/deploy-weight.mjs`](../../../benchmark/deploy-weight.mjs)（已接入 run-all），
 > 内置死重探针；红线不变：安全 / 稳定 / 兼容零回归。
 
@@ -10,7 +10,7 @@
 
 | 口径 | 优化前（v1.0.16） | 优化后（v1.0.17） | 变化 |
 | --- | --- | --- | --- |
-| **部署产物总量（dist）** | 20.31 MB / 324 文件 | **10.64 MB / 228 文件** | **-47.6%** |
+| **部署产物总量（dist，部署卫生）** | 20.31 MB / 324 文件 | **10.64 MB / 228 文件** | **-47.6%** |
 | 每页引用资产 gzip（中位数） | 52.5 KB | 52.5 KB | **0（零回归）** |
 | 每页引用资产 gzip（最重页） | 93.2 KB | 93.2 KB | **0（零回归）** |
 | sans 门禁 webfont（45 页） | 46.1 KB/页 | 46.1 KB/页 | 0 |
@@ -22,7 +22,7 @@
 | earlysummerPages（sans 构建） | 7 370 KB | **0** | sans 不注入页面字体，Astro 却照常复制 public/ 下的 45 个 woff2（另 1 个 manifest） |
 | katexLegacyFonts（woff/ttf） | 798 KB | **0** | KaTeX 的 src 链是 woff2→woff→ttf，能跑 KaTeX 的浏览器全支持 woff2 |
 | originalUiFonts（源字体） | 214 KB | **0** | font.css 只引用 `*.subset.woff2`，原始字体是再生成素材 |
-| og PNG（image 类合计） | 1.89 MB | 0.52 MB | 调色板重编码，尺寸/格式不变 |
+| og PNG（image 类合计） | 1.89 MB | 0.52 MB | 调色板重编码，尺寸/格式不变；部署/爬虫侧传输，非访客加载成本 |
 | mermaidChunks（懒加载 chunk） | 586 KB | 586 KB | **有意保留**：mermaid 功能的按需加载路径，无图页面零请求 |
 | sounds（9.1KB） | 9.1 KB | 9.1 KB | **有意保留**：禁用音效的恢复路径依赖其存在（见 disabled-features.md） |
 

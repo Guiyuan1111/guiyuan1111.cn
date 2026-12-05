@@ -49,7 +49,9 @@ Retypeset is a static blog theme based on the [Astro](https://astro.build/) fram
 
 ### 构建与部署优化
 
-- **构建期字体移出部署产物**（v1.0.2）：OG 图渲染专用的 16MB NotoSansSC OTF 从 `public/` 迁至 `src/assets/fonts/`，部署产物字体体积 21MB → 4MB。
+> 本节区分三类口径：**访客加载性能**（真正的优化成绩）、**部署卫生**（死重清理，不计访客成绩）、**构建耗时**（项目侧成绩，与访客无关）。
+
+- **构建期字体移出部署产物**（v1.0.2，部署卫生）：OG 图渲染专用的 16MB NotoSansSC OTF 从 `public/` 迁至 `src/assets/fonts/`，部署产物字体体积 21MB → 4MB（非访客加载成本）。
 - **构建命令瘦身**（v1.0.2）：`astro check` 从 dev/build 拆出为独立 `pnpm check`（在 CI 中执行）；移除与 Astro/Vite 默认压缩重复的 `astro-compress`。
 - **KaTeX 样式按需加载**（v1.0.3）：数学样式表仅注入带 `math: true` frontmatter 的文章页。**写作须知：含数学公式的文章需在 frontmatter 中加 `math: true`**。
 - **og:image 静态化**（v1.0.3）：非文章页分享图统一使用构建期生成的 `/og/home.png`，已移除 apiflash 第三方截图回退（含上游主题遗留的硬编码 key）。
@@ -61,11 +63,11 @@ Retypeset is a static blog theme based on the [Astro](https://astro.build/) fram
 - **gallery wheel 监听条件挂载 + 移除 partytown**（v1.0.9）：`passive:false` wheel 监听仅在存在 `.gallery-container` 的页面挂载；统计 ID 清空后 Partytown 运行时（每页 loader + 产物 ~108K）连同依赖、补丁一并移除。
 - **字体加载四轮优化**（v1.0.15，R1–R4）：① EarlySummer 47 个分片按文章语料共现频率重切（`scripts/split-earlysummer.py`，移除 cn-font-split 依赖）；② serif 模式页面级精确子集（`scripts/gen-page-fonts.py` 每页一个 woff2，`scripts/apply-page-fonts.mjs` 构建后注入，缺字自动回退分片；仅 serif 模式注入，默认 sans 零成本）；③ 四个 UI 显示字体按站点实际用量子集为 `*.subset.woff2`（`scripts/subset-ui-fonts.py`，保留变量轴）；④ 47 个分片 `@font-face` 拆入 `src/styles/earlysummer-shards.css`，仅 serif 构建产出，sans 生产构建 Layout.css gzip 33.9KB→7.6KB。每页引用资产 gzip 中位数 179.6KB→85.7KB（-52.2%），真实浏览器每页 webfont 传输 191.1KB→79.1KB（-58.6%），实测对比见 [note/report/perf/2026-09-29-font-performance-r1-r4.md](note/report/perf/2026-09-29-font-performance-r1-r4.md)。
 - **字体预载语义化收窄**（v1.0.16，R5）：UI 子集按渲染角色分策略（Snell-Black 仅服务固定标题串 17.9→3.1KB），EarlySummer-Subset 剔除上游多语言遗留字符（24.8→11.2KB）；首屏预载 59.2→27.2KB（-54%），每页引用资产中位数 83.7→52.5KB（-37.3%），真实 webfont 79.1→46.1KB（-41.7%）；并修复 `gen-page-fonts.py` 自 R4 拆分后无法再生 serif 页面字体的回归。见 [note/report/perf/2026-09-30-font-preload-slimming-r5.md](note/report/perf/2026-09-30-font-preload-slimming-r5.md)。
-- **部署体积清理**（v1.0.17，R6）：sans 构建清理 dist 内未引用的 serif 页面字体（-7.2MB）、og PNG 调色板重编码（-1.38MB）、KaTeX woff/ttf 遗留裁剪（-0.78MB）、源字体移出 public（-340KB）；部署产物 20.31→10.64MB（-47.6%），访客侧逐字节零回归；基准套件新增 `deploy-weight.mjs`（总量/分类型/死重探针）。见 [note/report/perf/2026-09-30-deploy-weight-r6.md](note/report/perf/2026-09-30-deploy-weight-r6.md)。
-- **剩余固定串字集收窄**（v1.0.18，R7）：Snell-Bold（日期）与 STIX-Italic（导航/页脚）按渲染角色收窄字集（12.6→2.2KB、18.8→5.0KB）；每页引用资产中位数 52.5→42.1KB，真实 webfont 46.1→21.8KB/页。R5–R7 三轮累计：每页引用资产中位数 -49.7%、webfont -72.4%、部署产物 -47.6%。见 [note/report/perf/2026-09-30-webfont-charset-r7.md](note/report/perf/2026-09-30-webfont-charset-r7.md)。
+- **死重清理（部署卫生）**（v1.0.17，R6）：sans 构建清理 dist 内未引用的 serif 页面字体（-7.2MB）、og PNG 调色板重编码（-1.38MB，部署/爬虫侧传输，非访客加载成本）、KaTeX woff/ttf 遗留裁剪（-0.78MB）、源字体移出 public（-340KB）；部署产物 20.31→10.64MB（-47.6%，非访客加载成本），访客侧逐字节零回归；基准套件新增 `deploy-weight.mjs`（总量/分类型/死重探针）。见 [note/report/perf/2026-09-30-deploy-weight-r6.md](note/report/perf/2026-09-30-deploy-weight-r6.md)。
+- **剩余固定串字集收窄**（v1.0.18，R7）：Snell-Bold（日期）与 STIX-Italic（导航/页脚）按渲染角色收窄字集（12.6→2.2KB、18.8→5.0KB）；每页引用资产中位数 52.5→42.1KB，真实 webfont 46.1→21.8KB/页。R5–R7 三轮累计：每页引用资产中位数 -49.7%、webfont -71.7%（字节实算，见 R7 报告口径注）；另有部署卫生累计：部署产物 -47.6%（不计访客成绩）。见 [note/report/perf/2026-09-30-webfont-charset-r7.md](note/report/perf/2026-09-30-webfont-charset-r7.md)。
 - **访客性能基准与字体门禁**（v1.0.15）：`benchmark/` 零依赖基准套件（page-weight / font-traffic / run-all）+ CDP 真实浏览器红线门禁 `font-cascade-check.mjs`（本地无头 Chrome/Edge 逐页断言字体请求级联与渲染来源，双模式 42/42 页），历次快照 JSON 入库 `benchmark/results/` 作为证据；用法见 [benchmark/README.md](benchmark/README.md)。
 - **基准断言门禁入 CI + 字集采集修复**（v1.0.19，R8）：`run-all.mjs --assert` 绝对红线（死重探针零容忍/覆盖率 ≥95%）+ 可选基线漂移（×1.15/×1.25/×1.5）断言，CI build job 合并前拦截结构性倒退；门禁演练揪出 `subset-ui-fonts.py` class_chars str/int 类型错误——v1.0.16 起站点标题拉丁字母、页脚整段、阅读时长 "min" 字形静默回退，本版修复并经端到端字集漂移演练验证。见 [note/report/perf/2026-09-30-benchmark-assert-r8.md](note/report/perf/2026-09-30-benchmark-assert-r8.md)。
-- **不可达资产清扫**（v1.0.20，R9）：文本级引用闭包分析（`benchmark/reachability.mjs`）接入构建尾部，自动删除任何页面不会请求的产物资产（本轮 KaTeX CSS+字体 276KB，未来写数学时自愈式保留）；deploy-weight 新增 `orphanAstroAssets` 探针并纳入 CI 红线。部署产物 10.62→10.35MB（对比 v1.0.15 累计 -49.1%），访客侧逐字节不变。见 [note/report/perf/2026-09-30-unreachable-sweep-r9.md](note/report/perf/2026-09-30-unreachable-sweep-r9.md)。
+- **不可达资产清扫**（v1.0.20，R9，部署卫生）：文本级引用闭包分析（`benchmark/reachability.mjs`）接入构建尾部，自动删除任何页面不会请求的产物资产（本轮 KaTeX CSS+字体 276KB，未来写数学时自愈式保留）；deploy-weight 新增 `orphanAstroAssets` 探针并纳入 CI 红线。部署产物 10.62→10.35MB（对比 v1.0.15 累计 -49.0%，部署卫生口径，非访客加载成本），访客侧逐字节不变。见 [note/report/perf/2026-09-30-unreachable-sweep-r9.md](note/report/perf/2026-09-30-unreachable-sweep-r9.md)。
 - **加载时序基准**（v1.0.21，R10）：`page-timing.mjs`（CDP 逐页 FCP/LCP/wire 双口径，区分本页成本与 prefetchAll 预取）+ `compare-timing.mjs`（共享页中位数对比 + 真实网络带宽估算）；worktree 重建 v1.0.14 完成全战役端到端对比——本页 wire 传输 -61.5%，Slow 4G 预估 FCP 1.8s→0.7s（-60.5%）。见 [note/report/perf/2026-09-30-page-timing-r10.md](note/report/perf/2026-09-30-page-timing-r10.md)。
 
 ### 站点身份（v1.0.9 已收尾）
