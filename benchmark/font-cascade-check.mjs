@@ -320,9 +320,10 @@ async function main() {
     await cdp.send('Network.setCacheDisabled', { cacheDisabled: true })
     await cdp.send('Page.enable')
     await cdp.send('Runtime.enable')
-    // Desktop viewport: the theme serves prose in a system sans stack on narrow
-    // viewports and only switches to the serif/EarlySummer stack when wide.
-    // The cascade under test exists only in the serif branch.
+    // Desktop viewport: the cascade under test exists only in the serif
+    // fontStyle branch (see 「字体口径」 in benchmark/README.md). There is no
+    // width-based switch: 261205 measured sans-mode prose rendering in the
+    // system sans stack at 1440/1024/390 alike.
     await cdp.send('Emulation.setDeviceMetricsOverride', {
       width: 1440,
       height: 900,
