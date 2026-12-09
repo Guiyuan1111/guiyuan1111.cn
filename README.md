@@ -70,6 +70,10 @@ Retypeset is a static blog theme based on the [Astro](https://astro.build/) fram
 - **不可达资产清扫**（v1.0.20，R9，部署卫生）：文本级引用闭包分析（`benchmark/reachability.mjs`）接入构建尾部，自动删除任何页面不会请求的产物资产（本轮 KaTeX CSS+字体 276KB，未来写数学时自愈式保留）；deploy-weight 新增 `orphanAstroAssets` 探针并纳入 CI 红线。部署产物 10.62→10.35MB（对比 v1.0.15 累计 -49.0%，部署卫生口径，非访客加载成本），访客侧逐字节不变。见 [note/report/perf/2026-09-30-unreachable-sweep-r9.md](note/report/perf/2026-09-30-unreachable-sweep-r9.md)。
 - **加载时序基准**（v1.0.21，R10）：`page-timing.mjs`（CDP 逐页 FCP/LCP/wire 双口径，区分本页成本与 prefetchAll 预取）+ `compare-timing.mjs`（共享页中位数对比 + 真实网络带宽估算）；worktree 重建 v1.0.14 完成全战役端到端对比——本页 wire 传输 -61.5%，Slow 4G 预估 FCP 1.8s→0.7s（-60.5%）。见 [note/report/perf/2026-09-30-page-timing-r10.md](note/report/perf/2026-09-30-page-timing-r10.md)。
 
+### 安全加固
+
+- **安全响应头与发布链路收敛**（v1.0.24）：CI 最小权限（顶层 `permissions: contents: read`，checkout 不持久凭据）+ Astro 6.1.5→6.4.8（覆盖 6.4.6 XSS 修复）+ 新增 `edgeone.json` 对 `/*` 统一注入 6 个安全响应头（HSTS、nosniff、Referrer-Policy、X-Frame-Options、CSP、Permissions-Policy）。控制台强制 HTTPS、DNSPod CAA 等账号侧待办见 [note/security-hardening.md](note/security-hardening.md)。
+
 ### 站点身份（v1.0.9 已收尾）
 
 - **配置单源**：v1.0.9 删除 `i18nTitle`/`locale`/`moreLocales`/`apiflashKey` 等死字段后，`src/config.ts` 成为全站唯一配置源，标题（`Guiyuan1111的博客`）、副标题（`百无一用是深情，不屑一顾最相思`）、描述均直接生效；改文案须同步重建 EarlySummer 显示字体子集，方法见 [note/font-subset.md](note/font-subset.md)。
