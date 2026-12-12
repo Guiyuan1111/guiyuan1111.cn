@@ -46,6 +46,7 @@ Retypeset is a static blog theme based on the [Astro](https://astro.build/) fram
 ### 界面与功能调整
 
 - **标签页分「主题 / 作者」两块**（v1.0.23）：`/tags/` 与各标签详情页先列「主题」（各种分类标签）、后列「作者」，块间以装饰线分隔；判定规则是 `src/config.ts` 的 `themeConfig.tags.authors` 白名单——不在名单里的标签一律归「主题」，新作者需登记。分组标题用导航同款显示字体，EarlySummer-Subset 相应补 4 字（11.2→12.3KB）。详见 [note/release/1.0.23.md](note/release/1.0.23.md)。
+- **文章页纯阅读布局**（v1.0.25）：文章页正文列水平居中（≥1024px 使用 `mx-auto`，移动端保留约 28px 页边距），并隐藏右侧的站点标题/导航/页脚，返回按钮从仅桌面可见改为所有宽度可见；列表、标签、关于页版式不变。详见 [note/release/1.0.25.md](note/release/1.0.25.md)。
 
 ### 构建与部署优化
 

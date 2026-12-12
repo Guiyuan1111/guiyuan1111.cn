@@ -2,7 +2,7 @@
 
 guiyuan1111.cn（基于 astro-theme-retypeset 的静态博客）的全部项目笔记入口。
 
-> **当前版本：v1.0.24**（2026-12-09）。版本详情见 [release/](./release/)；
+> **当前版本：v1.0.25**（2026-12-13）。版本详情见 [release/](./release/)；
 > **多语言与评论系统已永久停用且代码已删除**（恢复需从 git 历史取回，见
 > [disabled-features.md](./disabled-features.md)），界面音效暂时禁用；
 > `src/config.ts` 已是全站唯一配置源，站点化已收尾。
@@ -39,7 +39,7 @@ guiyuan1111.cn（基于 astro-theme-retypeset 的静态博客）的全部项目�
 
 > 性能类版本的「部署产物缩小」是部署卫生，不是访客性能成绩；优化目标与口径见 [../benchmark/README.md](../benchmark/README.md) 的「优化目标」一节。
 
-[release/](./release/) 共 24 版（`ls note/release/*.md | wc -l`，截至 2026-12-09），每版一份变更与实测记录：
+[release/](./release/) 共 25 版（`ls note/release/*.md | wc -l`，截至 2026-12-13），每版一份变更与实测记录：
 
 | 版本 | 主题 |
 | --- | --- |
@@ -67,6 +67,7 @@ guiyuan1111.cn（基于 astro-theme-retypeset 的静态博客）的全部项目�
 | [1.0.22](./release/1.0.22.md) | **LQIP 静默失效修复**：apply-lqip 映射查找对百分号编码 src 加解码回退（v1.0.16 起中文文件名图片从未命中），0 命中不再假报幂等成功；page-weight/run-all 新增 LQIP 注入绝对红线 |
 | [1.0.23](./release/1.0.23.md) | **标签页分「主题 / 作者」两块**：`themeConfig.tags.authors` 白名单判定，非作者标签一律归「主题」；分组标题走 `font-navbar`，EarlySummer-Subset 补 4 字（+1 136B）；修正 font-subset.md 重建命令、writing-guide 登记作者标签规则 |
 | [1.0.24](./release/1.0.24.md) | **安全加固**：Astro 6.1.5→6.4.8（覆盖 6.4.6 XSS 修复）、CI 最小权限（`contents: read`+checkout 不持久凭据）、`edgeone.json` 统一 6 个安全响应头（HSTS/nosniff/X-Frame-Options/CSP 等）；控制台强制 HTTPS 与 DNSPod CAA 属账号侧待办，见 [security-hardening.md](./security-hardening.md) |
+| [1.0.25](./release/1.0.25.md) | **文章页纯阅读布局**：正文列水平居中（≥1024px `mx-auto`，移动端保留页边距）、隐藏右侧站点标题/导航/页脚、返回按钮全宽度可见；列表/标签/关于页不受影响 |
 
 ## 分析报告
 
