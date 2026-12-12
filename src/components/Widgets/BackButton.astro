@@ -4,8 +4,8 @@ import GoBackIcon from '@/assets/icons/go-back.svg';
 
 <button
   id="back-button"
-  class="hidden"
-  lg="absolute left--10 top-3.8 block aspect-square w-4.5 c-secondary/60 transition-colors ease-out hover:c-primary active:scale-90!"
+  class="mb-2 block aspect-square w-4.5 c-secondary/60 transition-colors ease-out hover:c-primary active:scale-90!"
+  lg="absolute left--10 top-3.8 mb-0"
   type="button"
   aria-label="Go back"
 >
@@ -32,11 +32,8 @@ function handleBackButtonClick(e: MouseEvent) {
     return
   }
 
-  // Fallback to homepage
-  const siteTitleLink = document.getElementById('site-title-link')
-  if (siteTitleLink) {
-    siteTitleLink.click()
-  }
+  // Fallback to homepage. 文章页已不渲染 #site-title-link（右侧栏收起），直接跳首页。
+  window.location.assign('/')
 }
 
 document.addEventListener('click', handleBackButtonClick)

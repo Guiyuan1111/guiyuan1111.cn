@@ -54,16 +54,21 @@ const MarginBottom = 'mb-12'
   <Head postTitle={postTitle} postDescription={postDescription} postSlug={postSlug} postMath={postMath} serifShardsHref={fontStyle === 'font-serif' ? earlysummerShardsHref : undefined} />
   <body>
     <div
-      class="mx-auto max-w-205.848 min-h-vh w-full min-h-dvh"
-      p="x-[min(7.25vw,3.731rem)] y-10"
-      lg="mx-[max(5.75rem,calc(50vw-34.25rem))] my-20 max-w-[min(calc(75vw-16rem),44rem)] min-h-full p-0"
+      class:list={[
+        'mx-auto max-w-205.848 min-h-vh w-full min-h-dvh px-[min(7.25vw,3.731rem)] py-10',
+        // [v1.0.25 文章页纯阅读] 文章页正文列水平居中且不渲染右侧栏（站点标题/导航/页脚），
+        // 其他页面维持原来的左偏布局给右侧栏留位。恢复：删掉 isPost 分支，还原 lg 属性写法。
+        isPost
+          ? 'lg:(mx-auto my-20 max-w-[min(calc(75vw-16rem),44rem)] min-h-full p-0)'
+          : 'lg:(mx-[max(5.75rem,calc(50vw-34.25rem))] my-20 max-w-[min(calc(75vw-16rem),44rem)] min-h-full p-0)',
+      ]}
     >
-      <Header />
-      <Navbar />
+      {!isPost && <Header />}
+      {!isPost && <Navbar />}
       <main class={MarginBottom}>
         <slot />
       </main>
-      <Footer />
+      {!isPost && <Footer />}
     </div>
     <Button />
     <!-- [暂时禁用界面音效] 恢复方法：取消本注释块及上方对应 import 的注释 -->
