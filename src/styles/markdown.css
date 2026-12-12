@@ -50,13 +50,16 @@
 
 /* Paragraphs */
 .heti :where(p:not(.no-heti):not(.no-heti *)) {
-  --at-apply: 'mb-[1.2em] text-pretty cjk:text-left';
+  --at-apply: 'mb-[1.2em] text-pretty cjk:text-justify';
 }
 
-/* First-line indent for post body paragraphs (top-level only: blockquotes, lists and captions stay flush).
-   Paragraphs containing hard line breaks (<br>) are verse — keep them flush left. */
+/* 中文正文均排（v1.0.26）：clreq 6.2.2.1「中文排版原则上应该进行两端对齐」，方块字等宽、按字距
+   均匀拉伸，不会出现西文的「白色河流」。只写 text-align: justify 即可——text-justify: inter-word
+   会关掉中文均排，inter-ideograph 是非标准值会被丢弃，均不要写。含 <br> 的诗行/题记排除，
+   与首行缩进规则同一守卫；末行由 text-align-last:auto 自动左对齐。 */
 #post-content > :where(p:not(.no-heti):not(.no-heti *)):not(:has(br)) {
   text-indent: 2em;
+  text-align: justify;
 }
 
 /* Links */

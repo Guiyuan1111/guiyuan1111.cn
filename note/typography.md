@@ -11,7 +11,7 @@
 | 行高 | 1.75（原 1.5） | W3C clreq 建议中文书籍行高 1.5–2.0（<https://www.w3.org/TR/clreq/>）；百度 MEUX 眼动实验显示行高 1.50–1.70 可接受（<https://www.uisdc.com/graphic-design-reading-experience>）；掘金正文 16px/1.75 实测（<https://juejin.cn/post/7718005494057648163>），本站取同一行高比例 |
 | 列宽 | 39rem ≈ 624px ≈ 35 字/行（原 44rem ≈ 704px ≈ 43 字/行） | WCAG 2.2 1.4.8 要求 CJK 每行不超过 40 字（<https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation.html>）；W3C clreq 给出中文书籍每行 17–40 字（<https://www.w3.org/TR/clreq/>）；腾讯 TGideas 建议每行 35–45 个中文字（<https://www.h5anli.com/articles/201903/twzxydty.html>），39rem 落在三者交集 |
 | 段距 | 1.2em（17px 下为 20.4px，原 16px） | 腾讯 TGideas 建议段间距为行高的 66%–75%（<https://www.h5anli.com/articles/201903/twzxydty.html>）；1.2em ÷ 1.75 = 68.6%，落在该区间内 |
-| 对齐 | 左对齐（原中文两端对齐） | WCAG 2.2 1.4.8 明确禁止两端对齐（<https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation.html>）；W3C clreq 对两端对齐亦有限制条件（<https://www.w3.org/TR/clreq/>） |
+| 对齐 | 中文两端对齐（`text-align: justify`，仅顶层正文段落、排除含硬换行的诗行） | W3C clreq §6.2.2.1「与西文排版不同，中文排版特别是书籍正文排版极少使用左齐右不齐，原则上应该进行两端对齐」（<https://www.w3.org/TR/clreq/>）：方块字等宽、按字距均匀拉伸，不会出现西文的「白色河流」。只写 `text-align: justify`，不写 `text-justify`——`inter-word` 会关掉中文均排、`inter-ideograph` 是非标准值会被浏览器丢弃；末行由 `text-align-last: auto` 自动左对齐 |
 | 首行缩进 | 2 字（`text-indent: 2em`，仅顶层正文段落，含硬换行的诗歌段落豁免） | W3C clreq 的传统中文段落方案（<https://www.w3.org/TR/clreq/>）；与段距并用是网页阅读的折中，见下文「已知差异」 |
 
 ## 改动位置
@@ -19,7 +19,7 @@
 - `src/styles/markdown.css`
   - `.heti`：`leading-normal`（1.5）→ `leading-[1.75]`。
   - `#post-content`：新增 `font-size: 17px`（原为浏览器默认 16px）。
-  - 段落规则：`mb-4`（16px）→ `mb-[1.2em]`（20.4px）；`cjk:text-justify` → `cjk:text-left`。
+  - 段落规则：`mb-4`（16px）→ `mb-[1.2em]`（20.4px）；CJK 对齐显式恢复 `text-align: justify`（顶层段落规则内，含 `:not(:has(br))` 守卫）。
   - 首行缩进规则（`#post-content > p:not(:has(br))`，v1.0.12/v1.0.13 已有）保持不变。
 - `src/layouts/Layout.astro`
   - `isPost` 分支列宽上限 `44rem`（704px）→ `39rem`（624px）。
@@ -32,9 +32,9 @@ v1.0.26 用 Chrome/CDP 对 dist 构建产物实测，三个断点均无横向溢
 
 | 视口宽 | 字号 | 行高 | 段距 | 每行字数 | 备注 |
 | --- | --- | --- | --- | --- | --- |
-| 1440px | 17px | 29.75px（1.75） | 20.4px | 35 字 | 列宽 624px，左对齐 |
+| 1440px | 17px | 29.75px（1.75） | 20.4px | 35 字 | 列宽 624px，两端对齐（每行右端误差 0px） |
 | 1024px | 17px | 29.75px（1.75） | 20.4px | 29 字 | 列宽被 `max-w-[min(calc(75vw-16rem), 39rem)]` 压到约 512px，故字数少于满宽 |
-| 390px | 17px | 29.75px（1.75） | 20.4px | 18 字 | 正文左右各 28.27px 内边距（`min(7.25vw, 3.731rem)`） |
+| 390px | 17px | 29.75px（1.75） | 20.4px | 18 字 | 正文左右各 28.27px 内边距，两端对齐（右端误差 0px） |
 
 ## 调整方法
 
