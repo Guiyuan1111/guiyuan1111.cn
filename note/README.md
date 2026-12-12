@@ -2,7 +2,7 @@
 
 guiyuan1111.cn（基于 astro-theme-retypeset 的静态博客）的全部项目笔记入口。
 
-> **当前版本：v1.0.26**（2026-12-13）。版本详情见 [release/](./release/)；
+> **当前版本：v1.0.27**（2026-12-13）。版本详情见 [release/](./release/)；
 > **多语言与评论系统已永久停用且代码已删除**（恢复需从 git 历史取回，见
 > [disabled-features.md](./disabled-features.md)），界面音效暂时禁用；
 > `src/config.ts` 已是全站唯一配置源，站点化已收尾。
@@ -69,6 +69,7 @@ guiyuan1111.cn（基于 astro-theme-retypeset 的静态博客）的全部项目�
 | [1.0.23](./release/1.0.23.md) | **标签页分「主题 / 作者」两块**：`themeConfig.tags.authors` 白名单判定，非作者标签一律归「主题」；分组标题走 `font-navbar`，EarlySummer-Subset 补 4 字（+1 136B）；修正 font-subset.md 重建命令、writing-guide 登记作者标签规则 |
 | [1.0.24](./release/1.0.24.md) | **安全加固**：Astro 6.1.5→6.4.8（覆盖 6.4.6 XSS 修复）、CI 最小权限（`contents: read`+checkout 不持久凭据）、`edgeone.json` 统一 6 个安全响应头（HSTS/nosniff/X-Frame-Options/CSP 等）；控制台强制 HTTPS 与 DNSPod CAA 属账号侧待办，见 [security-hardening.md](./security-hardening.md) |
 | [1.0.25](./release/1.0.25.md) | **文章页纯阅读布局**：正文列水平居中（≥1024px `mx-auto`，移动端保留页边距）、隐藏右侧站点标题/导航/页脚、返回按钮全宽度可见；列表/标签/关于页不受影响 |
+| [1.0.27](./release/1.0.27.md) | **作者署名行**：标题下新增「文 / 作者」，作者按 `themeConfig.tags.authors` 白名单从标签挑出（不取 `tags[0]`）；「文」走 EarlySummer 子集、「/」走已 preload 的 Snell-Bold、名字走系统宋体，零新增字体请求；无作者的文章整行不渲染 |
 | [1.0.26](./release/1.0.26.md) | **正文排版基线**：字号 16→17px、行高 1.5→1.75、列宽 704→624px（每行 43→35 字）、段距 16→20.4px、中文保留两端对齐（clreq 均排）；文章页隐藏明暗切换按钮（侧栏收起后会压正文）；取值依据见 [typography.md](./typography.md) |
 
 ## 分析报告

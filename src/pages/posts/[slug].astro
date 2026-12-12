@@ -8,7 +8,7 @@ import TagList from '@/components/TagList.astro'
 import BackButton from '@/components/Widgets/BackButton.astro'
 import TOC from '@/components/Widgets/TOC.astro'
 import Layout from '@/layouts/Layout.astro'
-import { checkPostSlugDuplication } from '@/utils/content'
+import { checkPostSlugDuplication, splitTags } from '@/utils/content'
 import { getPostDescription } from '@/utils/description'
 // [CSS 按页分割] 正文排版与扩展容器样式仅文章页需要（原在 Layout.astro 全局加载）
 // [评论系统永久停用] comment.css（208 行，Twikoo/Waline/Giscus 定制样式）已移至 备份/comment-backup/
@@ -47,6 +47,10 @@ const { post } = Astro.props
 const slug = post.data.abbrlink || post.id
 const description = getPostDescription(post, 'meta')
 const { Content, headings, remarkPluginFrontmatter } = await render(post)
+// [v1.0.27 作者署名] 作者从标签白名单取（themeConfig.tags.authors），不能取 tags[0]——
+// 多数文章的 frontmatter 里主题标签在前（如「文哲 / 史铁生」）。无作者标签时整行不渲染。
+const { author: postAuthors } = splitTags(post.data.tags ?? [])
+const postAuthor = postAuthors.join('、')
 ---
 
 <Layout
@@ -69,6 +73,15 @@ const { Content, headings, remarkPluginFrontmatter } = await render(post)
         </span>
       </h1>
     </div>
+
+    <!-- Byline -->
+    {postAuthor && (
+      <p class="post-byline no-heti">
+        <span class="post-byline-lead">文</span>
+        <span class="post-byline-sep">/</span>
+        <span class="post-byline-name">{postAuthor}</span>
+      </p>
+    )}
 
     <!-- Date -->
     <div

@@ -19,6 +19,30 @@
   --at-apply: 'mb-2 mt-0 text-8.5 font-bold lg:text-9';
 }
 
+/* [v1.0.27 作者署名] 标题下的「文 / 作者」行（posts/[slug].astro）。三段字体各有用意：
+   「文」走站点显示字体 EarlySummer-Subset（子集内已有 U+6587，零新增字节）；
+   「/」走 Snell-Bold，与下方日期行同源手写体，该字体每页已 preload、unicode-range 覆盖 U+002F；
+   作者名走系统宋体，与雅黑粗体标题形成黑/宋对照（Android 无宋体时回退 Noto Serif CJK → 系统默认，
+   字形会变但结构不变）。改字体族前先确认字形在现有子集内，否则会新增字体请求。 */
+.post-byline {
+  --at-apply: 'mb-3.2 flex items-baseline gap-[.3em] text-4.25 leading-[1.5] c-primary/78';
+}
+.post-byline-lead {
+  font-family: 'EarlySummer-Subset', 'EarlySummer', ui-serif, Georgia, serif;
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  opacity: 0.58;
+}
+.post-byline-sep {
+  font-family: 'Snell-Bold', ui-serif, Georgia, serif;
+  font-size: 18px;
+  opacity: 0.45;
+}
+.post-byline-name {
+  font-family: 'Songti SC', 'STSong', 'SimSun', 'Noto Serif CJK SC', ui-serif, Georgia, serif;
+  letter-spacing: 0.14em;
+}
+
 /* Headings */
 .heti :where(h1, h2, h3, h4, h5, h6) {
   --at-apply: 'mb-4 mt-1.5em scroll-mt-20 font-semibold';

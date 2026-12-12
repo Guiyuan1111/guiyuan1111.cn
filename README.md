@@ -47,6 +47,7 @@ Retypeset is a static blog theme based on the [Astro](https://astro.build/) fram
 
 - **标签页分「主题 / 作者」两块**（v1.0.23）：`/tags/` 与各标签详情页先列「主题」（各种分类标签）、后列「作者」，块间以装饰线分隔；判定规则是 `src/config.ts` 的 `themeConfig.tags.authors` 白名单——不在名单里的标签一律归「主题」，新作者需登记。分组标题用导航同款显示字体，EarlySummer-Subset 相应补 4 字（11.2→12.3KB）。详见 [note/release/1.0.23.md](note/release/1.0.23.md)。
 - **文章页纯阅读布局**（v1.0.25）：文章页正文列水平居中（≥1024px 使用 `mx-auto`，移动端保留约 28px 页边距），并隐藏右侧的站点标题/导航/页脚，返回按钮从仅桌面可见改为所有宽度可见；列表、标签、关于页版式不变。详见 [note/release/1.0.25.md](note/release/1.0.25.md)。
+- **作者署名行**（v1.0.27）：文章标题下新增「文 / 作者」一行，作者按 `src/config.ts` 的 `themeConfig.tags.authors` 白名单从 frontmatter 标签中识别（不取 `tags[0]`，因主题标签常排在前面），无作者的文章整行不渲染。三段字体各有用意：「文」用站点显示字体 EarlySummer 子集、「/」用每页已 preload 的 Snell-Bold（与日期行同源手写体）、作者名用系统宋体与雅黑标题形成黑/宋对照，实测零新增字体请求。详见 [note/release/1.0.27.md](note/release/1.0.27.md)。
 - **正文排版基线**（v1.0.26）：正文 16px→17px、行高 1.5→1.75、列宽 704→624px（每行约 43→35 字）、段距 16→20.4px，中文保留两端对齐（clreq 中文均排），取值对齐 WCAG 2.2 1.4.8 与 W3C clreq；文章页同时隐藏明暗切换按钮（侧栏收起后按钮会压在正文上，切换需回列表页）；首页、标签、关于页版式不变。取值依据、实测数据与调整方法见 [note/typography.md](note/typography.md)，变更记录见 [note/release/1.0.26.md](note/release/1.0.26.md)。
 
 ### 构建与部署优化
