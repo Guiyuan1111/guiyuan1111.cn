@@ -6,7 +6,12 @@
 
 /* Global Styles */
 .heti {
-  --at-apply: 'break-words leading-normal hyphens-auto cjk:tracking-wide';
+  --at-apply: 'break-words leading-[1.75] hyphens-auto cjk:tracking-wide';
+}
+
+/* [v1.0.26 正文排版 2026-12-13] 正文字号 17px（原为浏览器默认 16px）；行高/列宽/段距见本文件与 Layout.astro */
+#post-content {
+  font-size: 17px;
 }
 
 /* Customized Post Title */
@@ -45,7 +50,7 @@
 
 /* Paragraphs */
 .heti :where(p:not(.no-heti):not(.no-heti *)) {
-  --at-apply: 'mb-4 text-pretty cjk:text-justify';
+  --at-apply: 'mb-[1.2em] text-pretty cjk:text-left';
 }
 
 /* First-line indent for post body paragraphs (top-level only: blockquotes, lists and captions stay flush).

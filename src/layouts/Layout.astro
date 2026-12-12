@@ -59,7 +59,7 @@ const MarginBottom = 'mb-12'
         // [v1.0.25 文章页纯阅读] 文章页正文列水平居中且不渲染右侧栏（站点标题/导航/页脚），
         // 其他页面维持原来的左偏布局给右侧栏留位。恢复：删掉 isPost 分支，还原 lg 属性写法。
         isPost
-          ? 'lg:(mx-auto my-20 max-w-[min(calc(75vw-16rem),44rem)] min-h-full p-0)'
+          ? 'lg:(mx-auto my-20 max-w-[min(calc(75vw-16rem),39rem)] min-h-full p-0)' // 文章页列宽 39rem≈35 字/行
           : 'lg:(mx-[max(5.75rem,calc(50vw-34.25rem))] my-20 max-w-[min(calc(75vw-16rem),44rem)] min-h-full p-0)',
       ]}
     >
@@ -70,7 +70,8 @@ const MarginBottom = 'mb-12'
       </main>
       {!isPost && <Footer />}
     </div>
-    <Button />
+    <!-- [v1.0.26] 明暗切换按钮实例级归属：文章页收起侧栏后，该按钮会压在正文上，故文章页不渲染 -->
+    {!isPost && <Button />}
     <!-- [暂时禁用界面音效] 恢复方法：取消本注释块及上方对应 import 的注释 -->
     <!-- <SoundEffect /> -->
     <CodeCopyButton />
