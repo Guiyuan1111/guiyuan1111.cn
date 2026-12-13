@@ -2,7 +2,7 @@
 
 guiyuan1111.cn（基于 astro-theme-retypeset 的静态博客）的全部项目笔记入口。
 
-> **当前版本：v1.0.27**（2026-12-13）。版本详情见 [release/](./release/)；
+> **当前版本：v1.0.28**（2026-12-13）。版本详情见 [release/](./release/)；
 > **多语言与评论系统已永久停用且代码已删除**（恢复需从 git 历史取回，见
 > [disabled-features.md](./disabled-features.md)），界面音效暂时禁用；
 > `src/config.ts` 已是全站唯一配置源，站点化已收尾。
@@ -69,6 +69,7 @@ guiyuan1111.cn（基于 astro-theme-retypeset 的静态博客）的全部项目�
 | [1.0.23](./release/1.0.23.md) | **标签页分「主题 / 作者」两块**：`themeConfig.tags.authors` 白名单判定，非作者标签一律归「主题」；分组标题走 `font-navbar`，EarlySummer-Subset 补 4 字（+1 136B）；修正 font-subset.md 重建命令、writing-guide 登记作者标签规则 |
 | [1.0.24](./release/1.0.24.md) | **安全加固**：Astro 6.1.5→6.4.8（覆盖 6.4.6 XSS 修复）、CI 最小权限（`contents: read`+checkout 不持久凭据）、`edgeone.json` 统一 6 个安全响应头（HSTS/nosniff/X-Frame-Options/CSP 等）；控制台强制 HTTPS 与 DNSPod CAA 属账号侧待办，见 [security-hardening.md](./security-hardening.md) |
 | [1.0.25](./release/1.0.25.md) | **文章页纯阅读布局**：正文列水平居中（≥1024px `mx-auto`，移动端保留页边距）、隐藏右侧站点标题/导航/页脚、返回按钮全宽度可见；列表/标签/关于页不受影响 |
+| [1.0.28](./release/1.0.28.md) | **审计 10 项代码级缺陷修复**：署名行对比度 4.98:1、TOC 键盘可达（inert + Enter/Space）、全站/复制按钮焦点可见、部署死重 10.22→3.31MB、RSS 误预取、VT 内联样式 -44.6%、字体 preload 按页条件化、`/fonts/*` 缓存头、mermaid 闭包探针修正；123/123 真浏览器验收 |
 | [1.0.27](./release/1.0.27.md) | **作者署名行**：标题下新增「文 / 作者」，作者按 `themeConfig.tags.authors` 白名单从标签挑出（不取 `tags[0]`）；「文」走 EarlySummer 子集、「/」走已 preload 的 Snell-Bold、名字走系统宋体，零新增字体请求；无作者的文章整行不渲染 |
 | [1.0.26](./release/1.0.26.md) | **正文排版基线**：字号 16→17px、行高 1.5→1.75、列宽 704→624px（每行 43→35 字）、段距 16→20.4px、中文保留两端对齐（clreq 均排）；文章页隐藏明暗切换按钮（侧栏收起后会压正文）；取值依据见 [typography.md](./typography.md) |
 
@@ -78,6 +79,7 @@ guiyuan1111.cn（基于 astro-theme-retypeset 的静态博客）的全部项目�
 
 | 文件 | 状态 |
 | --- | --- |
+| [2026-12-13-v1028-audit-fixes.md](./report/perf/2026-12-13-v1028-audit-fixes.md) | **v1.0.28 审计修复实测**：部署 10.22→3.31MB（-67.6%，47 分片 + mermaid 闭包）；VT 内联样式 206→114 块（-44.6%）；preload 按页条件化与 page-weight 口径变化说明；123/123 真浏览器验收 |
 | [2026-09-30-page-timing-r10.md](./report/perf/2026-09-30-page-timing-r10.md) | **加载时序 R10 实测（v1.0.21 收录，对比端点 v1.0.20）**：page-timing/compare-timing 新基准；worktree 重建 v1.0.14 全战役前后对比——本页 wire -61.5%、Slow 4G 预估 FCP -60.5%（1.8s→0.7s） |
 | [2026-09-30-unreachable-sweep-r9.md](./report/perf/2026-09-30-unreachable-sweep-r9.md) | **v1.0.20 不可达清扫 R9 实测**：引用闭包清扫 KaTeX 死重 -0.27MB（自愈式），部署累计 -49.0%；含 HTML 压缩无潜力与 mermaid 图谱可达两项排查否决记录 |
 | [2026-09-30-benchmark-assert-r8.md](./report/perf/2026-09-30-benchmark-assert-r8.md) | **v1.0.19 断言门禁 R8 实测**：`--assert` 绝对红线+基线漂移设计与三类缺陷负向演练；揪出并修复 class_chars 字集静默丢弃（三处文本回退三个版本）；端到端字集漂移演练 |

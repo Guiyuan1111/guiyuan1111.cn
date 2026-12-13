@@ -29,7 +29,7 @@ node benchmark/font-cascade-check.mjs        # 真浏览器红线门禁（本地
 |---|---|---|
 | `page-weight.mjs` | 每页 HTML/CSS/JS/预加载资源的原始与 gzip 传输体积 | 从 HTML 里解析 `<link>`/`<script src>`/`<img>` 实际引用，gzip(9) 近似线上 brotli |
 | `font-traffic.mjs` | 每页按 `unicode-range` 会命中的字体分片数与字节数 | 解析 `src/styles/font.css` + `src/styles/earlysummer-shards.css` 的全部 `@font-face`，提取页面可见文本的字符集逐片匹配 |
-| `deploy-weight.mjs` | dist 部署足迹：总量/分类型/最大文件 + 死重探针 | 只读遍历 dist；死重探针（earlysummerPages/originalUiFonts/katexLegacyFonts/orphanAstroAssets/mermaidChunks/sounds）统计「存在于 dist 但任何页面都不会请求」的字节，模式感知（sans 下页面字体算死重）；orphanAstroAssets 由 `reachability.mjs` 引用闭包判定，构建清扫后必须为 0。**该指标只看死重与部署卫生，不是访客性能成绩**（见上节） |
+| `deploy-weight.mjs` | dist 部署足迹：总量/分类型/最大文件 + 死重探针 | 只读遍历 dist；死重探针（earlysummerPages/originalUiFonts/katexLegacyFonts/orphanAstroAssets/mediaEmbedClosure/sounds）统计「存在于 dist 但任何页面都不会请求」的字节，模式感知（sans 下页面字体算死重）；orphanAstroAssets 由 `reachability.mjs` 引用闭包判定；mediaEmbedClosure 从 HTML 引用的 MediaEmbed 入口沿相对 import 求 mermaid 闭包（运行时已停用，必须为 0，`run-all --assert` 已设为红线）。构建清扫后 orphan/mediaEmbed 两项必须为 0。**该指标只看死重与部署卫生，不是访客性能成绩**（见上节） |
 | `reachability.mjs` | dist/_astro 资产的文本级引用闭包 | 对每个候选 basename 做全产物文本包含检查（覆盖静态/动态导入、css url()、preload），从 HTML 等非候选引用根传播闭包；optimize-dist 清扫与 deploy-weight 探针共用 |
 | `font-cascade-check.mjs` | 真实浏览器中的字体请求级联 | 无头 Chromium/Edge + CDP：逐页加载 dist，断言字体网络请求与渲染来源 |
 | `page-timing.mjs` | 每页 FCP / LCP / DCL / load / wire 传输 | CDP 逐页计时（缓存禁用 + 焦点仿真）；wire 双口径区分本页成本与 `prefetchAll` 预取 |

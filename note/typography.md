@@ -24,8 +24,8 @@
 | 字号 | 17px（`text-4.25`） | 与正文同号；标题 36px 的 47%，落在阮一峰 56%、澎湃 37.5%、微信读书 75%、Material label-large/headline-small 58% 的区间内 |
 | 行高 | 1.5（25.5px） | 注：UnoCSS 的 `leading-1.5` 是**间距预设 0.375rem**，不是 1.5 倍，必须写 `leading-[1.5]` |
 | 段距 | 12.8px（`mb-3.2`） | 比日期行的 16px 只差 1px，视觉上署名与日期是一组 |
-| 「文」 | EarlySummer-Subset 15px / opacity .58 / letter-spacing .06em | 站点显示字体，子集内已有 U+6587 |
-| 「/」 | Snell-Bold 18px / opacity .45 | 与日期行同源手写体；该字体每页已 preload，`unicode-range` 覆盖 U+002F |
+| 「文」 | EarlySummer-Subset 15px / opacity .85 / letter-spacing .06em | 站点显示字体，子集内已有 U+6587。不透明度是 WCAG 门槛而非审美参数：文字色本身为 `c-primary/78`，元素 opacity 再乘一次，有效 alpha = .78 × .85 = .663，浏览器实测浅色 4.98:1、暗色 6.65:1（AA 4.5:1）；原 .58 实测仅 2.72:1 |
+| 「/」 | Snell-Bold 18px / opacity .85 | 与日期行同源手写体；该字体每页已 preload，`unicode-range` 覆盖 U+002F；与「文」同一有效 alpha，实测浅色 4.98:1 |
 | 作者名 | 系统宋体栈 17px / letter-spacing .14em | 与雅黑粗体标题形成黑/宋对照；Android 回退 Noto Serif CJK |
 
 作者名来源：`splitTags()` 按 `themeConfig.tags.authors` 白名单从 frontmatter 标签中挑出，
