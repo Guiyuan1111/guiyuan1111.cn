@@ -9,6 +9,11 @@
 //   - sans mode (fontStyle='sans', site default): prose never consults the
 //     EarlySummer family, so neither page fonts nor shards may be requested —
 //     the only webfonts allowed are the Snell/STIX/Subset preloads+cascade;
+//   - page-type gate: post pages (/posts/…) render no Header/Navbar/Footer/
+//     TagGroupList, so Snell-Black (font-title) and STIX-Italic (font-navbar)
+//     are neither probed nor allowed to appear in their font requests (a
+//     request on a post page is a preload/component leak); non-post pages
+//     render both faces and keep the original probes + assertions;
 //   - both modes: no console errors / JS exceptions.
 // Exit code 0 = all pages pass; 1 = red-line violation (details printed).
 //
@@ -152,7 +157,7 @@ class Cdp {
   }
 }
 
-async function loadPage(cdp, pageUrl, mode) {
+async function loadPage(cdp, pageUrl, mode, isPostPage) {
   const fontRequests = []
   const fontBytes = new Map()
   const requestUrls = new Map()
@@ -190,11 +195,18 @@ async function loadPage(cdp, pageUrl, mode) {
   // bogus family + generic serif fallback: equal widths mean the text fell
   // back to the system font. The resource list is captured BEFORE the probes
   // run — the EarlySummer probe itself would otherwise force a page-font
-  // download and make its own assertion pass vacuously. The UI fonts are
-  // probed in both modes (the page itself loads them, so no extra request);
-  // the EarlySummer probe is serif-mode only — in sans mode it would force
-  // shard downloads for its Latin text.
+  // download and make its own assertion pass vacuously. The UI faces
+  // (Snell-Black for font-title, STIX-Italic for font-navbar) are probed only
+  // on non-post pages: post pages render no Header/Navbar/Footer/TagGroupList,
+  // so probing them there would just measure a system fallback and force a
+  // needless download. On post pages those faces must not be requested at all
+  // (leak assertion below); the EarlySummer probe is serif-mode only — in sans
+  // mode it would force shard downloads for its Latin text.
   const earlySummerProbe = mode === 'serif' ? '["EarlySummer", "Guiyuan1111"],' : ''
+  // Post pages skip the two UI-font probes entirely; see the comment above.
+  const uiFontProbes = isPostPage
+    ? ''
+    : '\n      ["Snell-Black", "Guiyuan1111"],\n      ["STIX-Italic", "RSS / GitHub"],'
   const expression = `document.fonts.ready.then(() => {
     const res = performance.getEntriesByType("resource").filter(r => r.name.endsWith(".woff2")).map(r => r.name);
     const probe = (fam, text) => {
@@ -207,9 +219,7 @@ async function loadPage(cdp, pageUrl, mode) {
       return w;
     };
     const probes = [
-      ${earlySummerProbe}
-      ["Snell-Black", "Guiyuan1111"],
-      ["STIX-Italic", "RSS / GitHub"],
+      ${earlySummerProbe}${uiFontProbes}
     ];
     const out = {};
     for (const entry of probes) {
@@ -333,13 +343,27 @@ async function main() {
 
     for (const page of pages) {
       const urlPath = page.replace(/\/index\.html$/, '/')
+      // Page type drives both the probe list and the leak assertion: every
+      // /posts/… path is a post page (no UI chrome); everything else is not.
+      // Manifest / dist-walk paths carry no leading slash (e.g. `posts/x/`),
+      // so normalize before the check.
+      const isPostPage = urlPath.replace(/^\/+/, '').startsWith('posts/')
       const url = `http://127.0.0.1:${HTTP_PORT}/${encodeURI(urlPath).replace(/^\/+/, '')}`
-      const { fontRequests, fontBytes, errors, info, probeResults } = await loadPage(cdp, url, mode)
+      const { fontRequests, fontBytes, errors, info, probeResults } = await loadPage(cdp, url, mode, isPostPage)
       const pageFont = fontRequests.filter(u => u.includes('earlysummer-pages'))
       // EarlySummer-VF-Subset.woff2 sits inside the split dir but is the tiny
       // preloaded UI-chrome font, not a shard — exclude it from the leak check.
       const shards = fontRequests.filter(u => u.includes('EarlySummer-VF-Split/') && !u.endsWith('EarlySummer-VF-Subset.woff2'))
+      // Post pages must never request Snell-Black (font-title) or STIX-Italic
+      // (font-navbar): neither component is rendered there, so a woff2 request
+      // means a preload/component leak rather than a legitimate cascade hit.
+      const postUiLeaks = isPostPage
+        ? fontRequests.filter(u => u.includes('Snell-Black-SF.subset.woff2') || u.includes('STIX-Italic-VF.subset.woff2'))
+        : []
       const problems = []
+      if (postUiLeaks.length > 0) {
+        problems.push(`post: forbidden UI-font request(s): ${postUiLeaks.map(u => u.split('/').pop()).join(', ')}`)
+      }
       if (mode === 'serif') {
         // 1 when the page has serif-stack prose (its exact subset), 0 when it
         // doesn't (e.g. 404: only UI chrome, served by the tiny Subset font).
@@ -353,11 +377,13 @@ async function main() {
       else if (pageFont.length > 0) {
         problems.push(`sans: page fonts must not be requested, got ${pageFont.length}`)
       }
-      if (!probeResults['Snell-Black']?.ok) {
-        problems.push(`Snell-Black probe renders at system-fallback width ${probeResults['Snell-Black']?.web} === ${probeResults['Snell-Black']?.sys}`)
-      }
-      if (!probeResults['STIX-Italic']?.ok) {
-        problems.push(`STIX-Italic probe renders at system-fallback width ${probeResults['STIX-Italic']?.web} === ${probeResults['STIX-Italic']?.sys}`)
+      if (!isPostPage) {
+        if (!probeResults['Snell-Black']?.ok) {
+          problems.push(`Snell-Black probe renders at system-fallback width ${probeResults['Snell-Black']?.web} === ${probeResults['Snell-Black']?.sys}`)
+        }
+        if (!probeResults['STIX-Italic']?.ok) {
+          problems.push(`STIX-Italic probe renders at system-fallback width ${probeResults['STIX-Italic']?.web} === ${probeResults['STIX-Italic']?.sys}`)
+        }
       }
       if (shards.length > 0) {
         problems.push(`${shards.length} shard requests leaked: ${shards.map(s => s.split('/').pop()).slice(0, 3).join(', ')}`)

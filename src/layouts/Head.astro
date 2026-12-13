@@ -10,10 +10,12 @@ interface Props {
   postSlug?: string
   postMath?: boolean
   serifShardsHref?: string
+  // [字体 preload 按页面类型条件化] 文章页不渲染 Header/Navbar/Footer，所需字体与非文章页不同（见下方 Preload 清单）
+  isPost?: boolean
 }
 
 // Props
-const { postTitle, postDescription, postSlug, postMath, serifShardsHref } = Astro.props
+const { postTitle, postDescription, postSlug, postMath, serifShardsHref, isPost = false } = Astro.props
 
 // Site Configuration
 const { title, subtitle, description, author, favicon } = themeConfig.site
@@ -47,14 +49,25 @@ const pageImage = new URL(`${base}/og/${postSlug ?? 'home'}.png`, Astro.url.orig
 <meta name="theme-color" content={metaTheme} />
 
 <!-- Preload -->
+<!-- [字体 preload 按页面类型条件化] 清单依据 2026-12 用 Chrome CDP CSS.getPlatformFontsForNode 逐元素实测：
+     - EarlySummer-Subset：两类页面都要。非文章页是 font-title 站名的中文兜底（Snell 两款无中文字形）；
+       文章页署名行「文」仅 1 个字形，但确实命中该 face。
+     - Snell-Black：仅非文章页需要。font-title 站名专用（站名为 config 固定串）；文章页自 v1.0.25 起不渲染
+       Header/Footer/Navbar、标题走系统雅黑，实测完全用不到该 face，此前每页白下 4.4KB，故文章页不再预载。
+     - Snell-Bold：两类页面都要。文章页日期行 16 个字形 + 署名行「/」；非文章页的列表日期（PostList，font-time）同栈。
+     - STIX-Italic：仅非文章页需要。font-navbar 用于 Navbar/Footer/Header/TagGroupList/404，文章页不渲染这些组件；
+       此前未预载、靠 CSS 发现，实测迟至 151-170ms 才到达（约 13KB），现改为非文章页预载。
+     新增字体或改变某类页面的渲染组件时，必须同步更新这里的清单。 -->
 <link rel="preload" href={`${base}/fonts/EarlySummer-VF-Split/EarlySummer-VF-Subset.woff2`} as="font" type="font/woff2" crossorigin />
-<link rel="preload" href={`${base}/fonts/Snell-Black-SF.subset.woff2`} as="font" type="font/woff2" crossorigin />
+{!isPost && <link rel="preload" href={`${base}/fonts/Snell-Black-SF.subset.woff2`} as="font" type="font/woff2" crossorigin />}
 <link rel="preload" href={`${base}/fonts/Snell-Bold-SF.subset.woff2`} as="font" type="font/woff2" crossorigin />
-<!-- [暂时移除 STIX 字体 preload 以优化性能] STIX-VF/STIX-Italic-VF 仅被 markdown.css 的少量装饰元素（hr、脚注回链）引用，
-     而站点默认 fontStyle 为 sans，每页 preload 约 112KB 属于浪费；字体样式与主题均为 font-display:swap 按需加载，无需预载。
-     恢复方法：serif 模式如需预载，取消下面两行注释即可
+{!isPost && <link rel="preload" href={`${base}/fonts/STIX-Italic-VF.subset.woff2`} as="font" type="font/woff2" crossorigin />}
+<!-- [STIX preload 历史与现况] 曾因「STIX-VF/STIX-Italic-VF 仅被 markdown.css 的少量装饰元素（hr、脚注回链）引用，
+     sans 模式每页 preload 约 112KB 属于浪费」而移除这两款 preload；该判断已过时：STIX-Italic 现被 font-navbar
+     用于 Navbar/Footer/Header/TagGroupList/404，是所有非文章页的必需字体，已按上方清单恢复为非文章页预载（约 13KB）；
+     只有 STIX 正体（STIX-VF，约 17KB）仍仅服务 serif 模式正文，默认 sans 模式不预载。
+     恢复 STIX 正体预载：serif 模式如需预载，取消下面一行注释即可
 <link rel="preload" href={`${base}/fonts/STIX-VF.subset.woff2`} as="font" type="font/woff2" crossorigin />
-<link rel="preload" href={`${base}/fonts/STIX-Italic-VF.subset.woff2`} as="font" type="font/woff2" crossorigin />
 -->
 {katexEnabled && postMath && <link rel="stylesheet" href={katexCSS} media="print" onload={`this.media='all'`} />}
 <!-- serif 模式专用分片声明；必须留在 head 末尾之前 —— apply-page-fonts.mjs 注入的页面级

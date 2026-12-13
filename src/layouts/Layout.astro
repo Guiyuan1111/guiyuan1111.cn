@@ -51,7 +51,7 @@ const MarginBottom = 'mb-12'
     isPost ? 'scroll-smooth' : '',
   ]}
 >
-  <Head postTitle={postTitle} postDescription={postDescription} postSlug={postSlug} postMath={postMath} serifShardsHref={fontStyle === 'font-serif' ? earlysummerShardsHref : undefined} />
+  <Head postTitle={postTitle} postDescription={postDescription} postSlug={postSlug} postMath={postMath} isPost={isPost} serifShardsHref={fontStyle === 'font-serif' ? earlysummerShardsHref : undefined} />
   <body>
     <div
       class:list={[
