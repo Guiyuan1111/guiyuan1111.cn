@@ -15,14 +15,25 @@
 //    at build time, a build whose pages carry no math spans leaves katex css +
 //    fonts (~0.27MB) referenced by nothing. benchmark/reachability.mjs does a
 //    text-level reference closure over every emitted asset; closure-external
-//    files are deleted. Vite always emits literal chunk paths, so text search
-//    is a safe upper bound. Self-healing: a future math post renders the katex
-//    <link>, making css+fonts reachable again and the sweep keeps them.
+//    files are deleted. Candidates now also cover public fonts (fonts/): a sans
+//    build drops the 47 unreferenced EarlySummer shards, while a serif build
+//    keeps fonts untouched (the shard faces are live there). Vite always emits
+//    literal chunk paths, so text search is a safe upper bound. Self-healing: a
+//    future math post renders the katex <link>, making css+fonts reachable
+//    again and the sweep keeps them.
 import fs from 'node:fs'
 import path from 'node:path'
 import process from 'node:process'
 
 const DIST = 'dist'
+const CONFIG = 'src/config.ts'
+
+// fontStyle 决定字体分片是否真的被页面引用：serif 构建的 earlysummer-shards.css
+// 会作为页面级 <link> 引用全部 47 个分片，sans 构建则一个都不需要。
+function fontStyle() {
+  const src = fs.readFileSync(CONFIG, 'utf8')
+  return src.match(/fontStyle:\s*'(sans|serif)'/)?.[1] ?? 'sans'
+}
 
 function* walk(dir) {
   if (!fs.existsSync(dir)) {
@@ -128,13 +139,26 @@ async function sweepUnreachableAssets() {
       return
     }
   }
+  const mode = fontStyle()
   const { unreachable, bytes } = analyze(DIST)
+  // [字体清扫保险] serif 模式下 47 个 EarlySummer 分片是正文真需要的，整类跳过字体：
+  // 只清扫 _astro 孤儿 chunk，字体一律保留（sans 模式则照常删不可达字体）。
+  const isFont = f => path.relative(DIST, f).replaceAll('\\', '/').startsWith('fonts/')
+  const targets = mode === 'serif' ? unreachable.filter(f => !isFont(f)) : unreachable
+  const keptFonts = mode === 'serif' ? unreachable.filter(isFont).length : 0
   let saved = 0
-  for (const f of unreachable) {
+  for (const f of targets) {
     saved += bytes(f)
     fs.unlinkSync(f)
   }
-  console.log(`[optimize-dist] sweep: removed ${unreachable.length} unreachable _astro assets (-${(saved / 1048576).toFixed(2)}MB)`)
+  const astroCount = targets.filter(f => !isFont(f)).length
+  const fontCount = targets.filter(isFont).length
+  if (keptFonts > 0) {
+    console.log(`[optimize-dist] sweep: fontStyle=serif — kept ${keptFonts} fonts (shards are live), removed ${astroCount} unreachable _astro assets (-${(saved / 1048576).toFixed(2)}MB)`)
+  }
+  else {
+    console.log(`[optimize-dist] sweep: removed ${targets.length} unreachable assets (${astroCount} _astro, ${fontCount} fonts) (-${(saved / 1048576).toFixed(2)}MB)`)
+  }
 }
 
 const results = await Promise.allSettled([optimizeOg(), trimKatexLegacyFonts()])

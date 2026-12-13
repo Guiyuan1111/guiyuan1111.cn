@@ -81,6 +81,9 @@ if (assertArg) {
   if (dw.orphanAstroAssets.bytes > 0) {
     violations.push(`${dw.orphanAstroAssets.files} unreachable _astro assets deployed: ${kb(dw.orphanAstroAssets.bytes)}KB (optimize-dist sweep skipped or failed)`)
   }
+  if (dw.mediaEmbedClosure.files > 0) {
+    violations.push(`mermaid runtime closure deployed: ${dw.mediaEmbedClosure.files} chunks ${kb(dw.mediaEmbedClosure.bytes)}KB (MediaEmbed mermaid runtime re-enabled?)`)
+  }
   const minCoverageFloor = 95
   if (fontTraffic.summary.minPageCoveragePct < minCoverageFloor) {
     violations.push(`font-traffic min page coverage ${fontTraffic.summary.minPageCoveragePct}% < ${minCoverageFloor}% floor (some page's visible chars are not covered by any declared face)`)

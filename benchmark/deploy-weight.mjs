@@ -10,8 +10,11 @@
 //   - originalUiFonts   Snell/STIX source fonts kept next to their subsets
 //   - katexLegacyFonts  KaTeX woff/ttf fallbacks (woff2 covers every browser
 //                       that can execute KaTeX)
-//   - mermaidChunks     mermaid lazy chunks; fetched only if a page embeds a
-//                       diagram, so dead weight unless such content exists
+//   - mediaEmbedClosure MediaEmbed's mermaid lazy-import closure (file count +
+//                       bytes). rehype-mermaid only emits <pre class="mermaid">
+//                       markers at build time; the chunk graph exists solely for
+//                       content no page uses, so it must be 0 after the runtime
+//                       is disabled (non-zero => alarm)
 //   - sounds            disabled SoundEffect WAVs (kept: documented restore path)
 //   - orphanAstroAssets unreachable-by-reference-closure _astro files (must be 0
 //                       after the optimize-dist sweep; >0 means sweep skipped)
@@ -55,6 +58,82 @@ function dirBytes(dir) {
   return { bytes: total, files }
 }
 
+// MediaEmbed 入口的懒加载闭包（只算 mermaid 分支）。rehype-mermaid 的
+// strategy: 'pre-mermaid' 只把 markdown 的 ```mermaid 变成 <pre class="mermaid">
+// 标记，真正渲染靠 MediaEmbed.astro 里的 `await import('mermaid')`；这段运行时一旦
+// 被注释停用，闭包必须恰好为空，所以本探针 dead: true（非零即报警）。
+// YouTube 那半的 lite-youtube-embed 是活依赖（页面有 lite-youtube 才懒加载），
+// 不属于 mermaid 死重，故只以入口直接 import 中 basename 含 mermaid 的 chunk 做种子。
+const JS_IMPORT_PATTERNS = [
+  /\bimport\s*\(\s*["']([^"']+)["']\s*\)/g, // 动态 import('./x.js')
+  /\bfrom\s*["']([^"']+)["']/g, // 静态 from './x.js'
+  /\bimport\s*["']([^"']+)["']/g, // 副作用 import './x.js'
+]
+
+function importTargets(file) {
+  if (!/\.(?:js|mjs)$/.test(file) || !fs.existsSync(file)) {
+    return []
+  }
+  const text = fs.readFileSync(file, 'utf8')
+  const out = new Set()
+  for (const re of JS_IMPORT_PATTERNS) {
+    for (const m of text.matchAll(re)) {
+      const spec = m[1]
+      if (!spec.startsWith('.')) {
+        continue
+      }
+      const target = path.resolve(path.dirname(file), spec)
+      if (target !== file && fs.existsSync(target)) {
+        out.add(target)
+      }
+    }
+  }
+  return [...out]
+}
+
+// 入口以 HTML 里的实际引用为准（chunk hash 每次构建都变，不能硬编码文件名）
+function findMediaEmbedEntry(dist) {
+  for (const p of walk(dist)) {
+    if (!p.endsWith('.html')) {
+      continue
+    }
+    const m = fs.readFileSync(p, 'utf8').match(/\/_astro\/(MediaEmbed[^"'\s]+\.js)/)
+    if (m) {
+      // 绝对路径：importTargets 解析出来的依赖是绝对路径，seen 里必须同形才能挡住
+      // mermaid.core 静态 import 回入口形成的环（否则入口会被再遍历一次，带进 YouTube chunk）
+      return path.resolve(dist, '_astro', m[1])
+    }
+  }
+  return null
+}
+
+function mediaEmbedMermaidClosure(dist) {
+  const entry = findMediaEmbedEntry(dist)
+  if (!entry || !fs.existsSync(entry)) {
+    return { present: false, dead: true, bytes: 0, files: 0 }
+  }
+  // 入口对 mermaid.core 有两次同名动态 import（初始化 + 主题重渲染），Set 去重且
+  // 入口自身不计入闭包；mermaid.core 会静态 import 回入口，seen 同时挡住这个环。
+  const seeded = importTargets(entry).filter(t => /mermaid/i.test(path.basename(t)))
+  const seen = new Set([entry, ...seeded])
+  const queue = [...seeded]
+  let bytes = 0
+  let files = 0
+  while (queue.length) {
+    const f = queue.pop()
+    files++
+    bytes += fs.statSync(f).size
+    for (const t of importTargets(f)) {
+      if (seen.has(t)) {
+        continue
+      }
+      seen.add(t)
+      queue.push(t)
+    }
+  }
+  return { present: files > 0, dead: true, bytes, files }
+}
+
 export function run({ dist = 'dist' } = {}) {
   const mode = fontStyle()
   const byType = {}
@@ -96,7 +175,7 @@ export function run({ dist = 'dist' } = {}) {
     earlysummerPages: sumDir('fonts/earlysummer-pages', sans),
     originalUiFonts: sumMatch(/^fonts\/(?:Snell-[A-Za-z]+-SF|STIX(?:-Italic)?-VF)\.woff2$/),
     katexLegacyFonts: sumMatch(/KaTeX_.+\.(?:ttf|woff)$/),
-    mermaidChunks: { ...sumMatch(/mermaid/i), dead: true },
+    mediaEmbedClosure: mediaEmbedMermaidClosure(dist),
     // disabled SoundEffect WAVs are intentionally kept (documented restore path)
     sounds: { ...sumDir('sounds', false), dead: false },
     // text-level reference closure over _astro: anything here is fetched by no

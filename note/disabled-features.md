@@ -110,3 +110,31 @@ v1.0.9 配置唯一化重构删除了 `src/i18n/`，评论组件依赖的三套 
 3. `pnpm add @waline/client@^3.13.0 twikoo@^1.7.7`。
 4. `git checkout v1.0.8 -- src/i18n/config.ts` 取回三套 locale map（或改组件内联语言判断）。
 5. `pnpm check && pnpm build` 验证。
+
+---
+
+## 4. Mermaid 运行时（停用，注释保留）
+
+### 停用信息
+
+| 项目 | 内容 |
+| --- | --- |
+| 停用日期 | 2026-12-13 |
+| 原因 | 全站 0 处 mermaid 图（无 ` ```mermaid `、无 `class="mermaid"`）；运行时闭包 57 个文件约 2.85MiB，每次部署都要上传/存储，纯死重 |
+| 影响 | mermaid 图不再渲染，会以 `<pre class="mermaid">` 原文呈现 |
+
+### 改动位置
+
+| 文件 | 改动 |
+| --- | --- |
+| `src/components/Widgets/MediaEmbed.astro` | `setupMermaidEmbeds()` 与主题切换重渲染 `updateMermaidTheme()` 整体注释；`setupMediaEmbeds` 里的调用与 `theme-changed` 监听一并注释（YouTube 那半保留） |
+
+### 说明
+
+- `astro.config.ts` 的 `rehype-mermaid` 仍以 `strategy: 'pre-mermaid'` 运行：它只负责把 markdown 的 ` ```mermaid ` 转成 `<pre class="mermaid">` 标记，真正的 SVG 渲染依赖 `MediaEmbed.astro` 里的运行时。运行时停用后，将来若有人写 mermaid 图，页面会显示源码原文而不是图。
+- 停用后构建不再产出 mermaid 运行时 chunk；`benchmark/deploy-weight.mjs` 的 `mediaEmbedClosure` 探针（MediaEmbed 入口的 mermaid 懒加载闭包）读数必须为 0，非零即报警。
+
+### 恢复方法
+
+1. `src/components/Widgets/MediaEmbed.astro`：取消 `setupMermaidEmbeds()`、`setupMediaEmbeds` 里的调用、`updateMermaidTheme()` 与文件末尾 `theme-changed` 监听四处注释。
+2. `pnpm build` 重新构建：Vite 会重新生成 mermaid 运行时 chunk，`mediaEmbedClosure` 探针读数随之回到约 2.85MiB。

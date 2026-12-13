@@ -10,8 +10,17 @@ import fs from 'node:fs'
 import path from 'node:path'
 
 const CAND_EXT = new Set(['.js', '.mjs', '.css', '.woff2', '.woff', '.ttf', '.otf'])
+const FONT_EXT = new Set(['.woff2', '.woff', '.ttf', '.otf'])
 const TEXT_EXT = new Set(['.html', '.css', '.js', '.mjs', '.xml', '.svg', '.txt', '.json'])
 const MAX_TEXT = 4e6
+
+// 候选 = `_astro/` 下的 js/css/字体 + `fonts/` 下的字体文件。fonts/ 是 public 直出目录，
+// 不经过 Vite 的 chunk 图；此前只扫 _astro 导致 sans 构建里 47 个零引用的 EarlySummer
+// 分片随每次部署上传。纳入后它们会落入不可达集合，而被 preload link 与 font.css url()
+// 引用的 EarlySummer-VF-Subset.woff2 仍是 root，不会被删。
+function isCandidate(rel, ext) {
+  return (rel.startsWith('_astro/') && CAND_EXT.has(ext)) || (rel.startsWith('fonts/') && FONT_EXT.has(ext))
+}
 
 /**
  * @param {string} dist 构建产物目录
@@ -31,10 +40,10 @@ export function analyze(dist) {
   }
   walk(dist)
 
-  const candidates = files.filter(f =>
-    path.relative(dist, f).replaceAll('\\', '/').startsWith('_astro/')
-    && CAND_EXT.has(path.extname(f)),
-  )
+  const candidates = files.filter((f) => {
+    const rel = path.relative(dist, f).replaceAll('\\', '/')
+    return isCandidate(rel, path.extname(f))
+  })
   const texts = new Map(files.map((f) => {
     const ext = path.extname(f)
     const ok = TEXT_EXT.has(ext) && fs.statSync(f).size < MAX_TEXT
