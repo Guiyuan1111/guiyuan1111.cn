@@ -16,11 +16,12 @@ const filteredHeadings = headings.filter(heading => heading.depth >= 2 && headin
     id="toc-container"
     class="mb-6 uno-round-border bg-secondary/5 2xl:(fixed left-0 top-44.5 max-w-[min(calc(50vw-38rem),13rem)] border-none bg-secondary/0)"
   >
-    {/* Hidden Checkbox */}
+    {/* 目录开关：原 hidden 属性会让复选框无法聚焦，改为视觉隐藏但仍留在 Tab 序列中 */}
     <input
       type="checkbox"
       id="toc-toggle"
-      hidden
+      class="toc-visually-hidden"
+      aria-label="目录"
     />
     {/* TOC Toggle */}
     <div class="relative h-12 w-full">
@@ -129,4 +130,73 @@ function cleanupAutoScroll() {
 
 document.addEventListener('astro:page-load', setupAutoScroll)
 document.addEventListener('astro:before-swap', cleanupAutoScroll)
+
+// —— 目录折叠态键盘可达性 ——
+// 折叠时给内容区加 inert，内部链接绝对不可聚焦；展开时再移除。
+// 两端断点的 checked 语义相反：移动端 checked 表示展开，2xl 桌面 checked 表示收起。
+function isTocCollapsed(toggle: HTMLInputElement) {
+  return is2xl.matches ? toggle.checked : !toggle.checked
+}
+
+function syncTocInert() {
+  const toggle = document.getElementById('toc-toggle')
+  const wrapper = document.getElementById('toc-accordion-wrapper')
+  if (!(toggle instanceof HTMLInputElement) || !wrapper) {
+    return
+  }
+
+  wrapper.toggleAttribute('inert', isTocCollapsed(toggle))
+}
+
+// 原生复选框只响应 Space，补上 Enter，保证 Enter/Space 都能切换展开态。
+function handleTocKeydown(event: KeyboardEvent) {
+  const target = event.target
+  if (event.key !== 'Enter' || !(target instanceof HTMLInputElement) || target.id !== 'toc-toggle') {
+    return
+  }
+
+  event.preventDefault()
+  target.click()
+}
+
+function handleTocChange(event: Event) {
+  const target = event.target
+  if (target instanceof HTMLInputElement && target.id === 'toc-toggle') {
+    syncTocInert()
+  }
+}
+
+// 与上方滚动监听一致：page-load 注册、before-swap 注销，并加一道幂等保护。
+// 监听叠加的关键后果是 Enter 被触发两次、开关来回切回原状态。
+let tocA11yBound = false
+
+function setupTocA11y() {
+  syncTocInert()
+
+  if (tocA11yBound) {
+    return
+  }
+
+  tocA11yBound = true
+  document.addEventListener('change', handleTocChange)
+  document.addEventListener('keydown', handleTocKeydown)
+  is2xl.addEventListener('change', syncTocInert)
+}
+
+function cleanupTocA11y() {
+  if (!tocA11yBound) {
+    return
+  }
+
+  tocA11yBound = false
+  document.removeEventListener('change', handleTocChange)
+  document.removeEventListener('keydown', handleTocKeydown)
+  is2xl.removeEventListener('change', syncTocInert)
+}
+
+document.addEventListener('astro:page-load', setupTocA11y)
+document.addEventListener('astro:before-swap', cleanupTocA11y)
+
+// 模块在 DOM 解析后即执行，这里先同步一次，避免等 load 前的短暂窗口里折叠态链接可聚焦。
+syncTocInert()
 </script>

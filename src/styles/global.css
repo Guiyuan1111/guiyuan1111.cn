@@ -61,6 +61,16 @@ h4:hover .heading-anchor-link svg:hover {
   --at-apply: 'fixed z-1000 cursor-zoom-out transition-transform duration-300';
 }
 
+/* Keyboard Focus >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> */
+/* [v1.0.28 键盘可达] 全站此前没有任何 :focus-visible 规则，键盘用户只能看到浏览器默认的 1px outline
+   （本仓库 reset 里只有 Firefox 的 :-moz-focusring{outline:auto}），在浅灰背景上偏弱。统一提到 2px + 2px
+   offset，颜色取主色 55% 透明度：浅色下合成 #8e8d90、对背景 3.1:1，暗色下 5.4:1，均满足 WCAG 2.2
+   SC 1.4.11 对焦点指示器 ≥3:1 的要求。:focus-visible 语义保证鼠标点击不触发，不影响现有观感。 */
+:where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid oklch(var(--un-preset-theme-colors-primary) / 0.55);
+  outline-offset: 2px;
+}
+
 /* Code Copy Button >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> */
 .code-copy-button {
   --at-apply: 'absolute right-2.2 top-2.2 z-99 grid aspect-square w-8 cursor-pointer place-items-center uno-round-border';
@@ -69,6 +79,12 @@ h4:hover .heading-anchor-link svg:hover {
 }
 .code-block-wrapper:hover .code-copy-button {
   --at-apply: 'op-100';
+}
+/* [v1.0.28 键盘可达] 复制按钮原本只在 :hover 时 op-100，键盘 Tab 到它时是隐形的（WCAG 2.4.7）。
+   :focus-visible 与 :focus-within 两条都要：前者是按钮自己获焦，后者覆盖将来套了 wrapper 的场景。 */
+.code-block-wrapper:focus-within .code-copy-button,
+.code-copy-button:focus-visible {
+  --at-apply: 'op-100 border-primary/40 c-primary';
 }
 .icon-copy,
 .icon-check {

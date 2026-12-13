@@ -224,3 +224,35 @@ a:target-current {
 #toc-toggle:checked ~ #toc-accordion-wrapper {
   --at-apply: '2xl:rows-[0fr]';
 }
+
+/* 键盘可达性 >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> */
+/* [键盘可达] 开关原本带 hidden 属性，Chrome 下复选框 tabIndex 虽是 0 却不可聚焦，键盘无法展开目录（WCAG 2.2 SC 2.1.1）。
+   这里改为视觉隐藏但仍留在焦点序列中的等效 sr-only 写法（本项目没有现成工具类）；
+   label 仍绝对定位覆盖整个可点击区域，鼠标交互与折叠动画均不受影响。 */
+.toc-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* [键盘可达] 焦点环必须画在可见的 label 上：隐藏复选框自身的 outline 会被 clip-path 一起裁掉。
+   颜色沿用 global.css 的全站 :focus-visible 约定（主色 55% 透明度），按同一配色换算浅色 3.3:1、暗色 4.6:1，
+   对 TOC 容器的 bg-secondary/5 底色仍 ≥3:1（WCAG 2.2 SC 1.4.11）。 */
+#toc-toggle:focus-visible ~ div > label {
+  outline: 2px solid oklch(var(--un-preset-theme-colors-primary) / 0.55);
+  outline-offset: 2px;
+}
+
+/* [键盘可达] 2xl 侧栏 fixed left-0 贴住视口左缘，+2px 外扩描边的左段会被视口裁掉；
+   该断点改为等效的内缩描边（-4px = 距边 2px 间隙 + 2px 线宽），四边都落在视口内。 */
+@media (min-width: 1536px) {
+  #toc-toggle:focus-visible ~ div > label {
+    outline-offset: -4px;
+  }
+}
