@@ -83,11 +83,10 @@ const postAuthor = postAuthors.join('、')
       </p>
     )}
 
-    <!-- Date -->
+    <!-- Date（不做共享元素动画：列表页日期是 YYYY-MM-DD 小字、位置与文章页不一致，仅标题做共享过渡） -->
     <div
       id="post-date"
       class="mb-17.2 block c-primary font-time"
-      transition:name={`time-${slug}`}
       data-disable-theme-toggle-transition
     >
       <PostDate

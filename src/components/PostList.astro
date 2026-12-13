@@ -49,10 +49,9 @@ const isHome = isHomePage(Astro.url.pathname)
           )}
         </h3>
 
-        {/* mobile post time */}
+        {/* mobile post time（不做共享元素动画：日期过渡收益低，每个名字还会多生成约 2.4KB 内联样式） */}
         <div
           class="py-0.8 text-3.5 font-time lg:hidden"
-          transition:name={`time-${slug}`}
           data-disable-theme-toggle-transition
         >
           <PostDate

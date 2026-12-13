@@ -20,11 +20,13 @@ const socialLinks = links.map(({ name, url }) => {
       ? localizedPath
       : localizedPath.slice(0, -1)
 
+    // RSS 订阅源体积远大于普通页面，且总在新标签页打开（target=_blank），退出 prefetchAll 预取
     return {
-      name,
-      href,
-      target: '_blank',
-      rel: 'noopener noreferrer',
+      'name': name,
+      'href': href,
+      'target': '_blank',
+      'rel': 'noopener noreferrer',
+      'data-astro-prefetch': 'false',
     }
   }
 
