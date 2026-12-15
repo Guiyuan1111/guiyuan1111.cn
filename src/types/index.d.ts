@@ -33,6 +33,7 @@ export interface ThemeConfig {
   }
   global: {
     fontStyle: 'sans' | 'serif'
+    paper: boolean
     dateFormat: 'YYYY-MM-DD' | 'MM-DD-YYYY' | 'DD-MM-YYYY' | 'MMM D YYYY' | 'D MMM YYYY'
     toc: boolean
     katex: boolean

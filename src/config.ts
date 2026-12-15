@@ -32,22 +32,28 @@ export const themeConfig: ThemeConfig = {
     mode: 'light', // light | dark | auto
     light: {
       // 主色：标题、链接悬停、强调元素
-      // 取色工具：https://oklch.com/
-      primary: 'oklch(25% 0.005 298)',
+      // [v1.0.29 纸质感] 墨色：由中性冷灰（hue 298）改为暖墨（hue 62），与米白纸色同源
+      primary: 'oklch(25% 0.014 62)',
       // 次要色：正文文字颜色
-      secondary: 'oklch(40% 0.005 298)',
+      // [v1.0.29 纸质感] 40% → 36.5%：纸纹最坏局部（透印条 + 颗粒 + 云斑，约变暗 10%）下，
+      // c-secondary/80（TOC 链接/图注/引用）须仍 ≥ 4.5:1；40% 时只有 4.19:1，36.5% 时 4.58:1
+      secondary: 'oklch(36.5% 0.014 62)',
       // 背景色
-      background: 'oklch(96% 0.005 298)',
+      // [v1.0.29 纸质感] 纸色：米白（宣纸/道林纸）。备选：旧纸 oklch(93.5% 0.018 88)、
+      // 冷灰纸 oklch(94.5% 0.004 250)；换色后须按 note/paper-texture.md 第 5 节复算对比度
+      background: 'oklch(95% 0.022 92)',
       // 高亮色：导航栏背景、文字选中效果等
       highlight: 'oklch(0.93 0.195089 103.2532 / 0.5)', // rgba(255,235,0,0.5)
     },
     dark: {
       // 主色（暗色模式）
-      primary: 'oklch(92% 0.005 298)',
+      // [v1.0.29 纸质感] 暖白墨色，配深色纸
+      primary: 'oklch(91% 0.012 80)',
       // 次要色（暗色模式）
-      secondary: 'oklch(77% 0.005 298)',
+      secondary: 'oklch(77% 0.012 80)',
       // 背景色（暗色模式）
-      background: 'oklch(22% 0.005 298)',
+      // [v1.0.29 纸质感] 深色纸（暖炭色）；暗色下不做透印，只留颗粒/帘纹
+      background: 'oklch(22.5% 0.012 75)',
       // 高亮色（暗色模式）
       highlight: 'oklch(0.93 0.195089 103.2532 / 0.2)', // rgba(255,235,0,0.2)
     },
@@ -58,6 +64,9 @@ export const themeConfig: ThemeConfig = {
   global: {
     // 正文字体风格：sans 无衬线（默认，页面轻）| serif 衬线（纸质书感，走 EarlySummer 字体）
     fontStyle: 'sans', // sans | serif
+    // [v1.0.29 纸质感] 仿纸质背景：颗粒 / 帘纹 / 透印五张内联 SVG 纹理 + 视口光层，零新增请求。
+    // 样式在 src/styles/paper.css，参数与调法见 note/paper-texture.md；false 时只剩上面的纸色，无纹理
+    paper: true, // true | false
     // 文章发布日期显示格式，作用于文章列表与文章页日期组件（PostDate.astro）
     dateFormat: 'YYYY-MM-DD', // YYYY-MM-DD | MM-DD-YYYY | DD-MM-YYYY | MMM D YYYY | D MMM YYYY
     // 全局是否显示文章目录（TOC），单篇文章可在 frontmatter 用 toc 字段覆盖

@@ -22,6 +22,8 @@ import { getPageInfo } from '@/utils/page'
 // 已移至对应页面按需加载：posts/[slug].astro（comment + extension + markdown）、about.astro（extension + markdown）、index.astro（markdown）
 import '@/styles/font.css'
 import '@/styles/global.css'
+// [v1.0.29 纸质感] 仿纸质背景，开关在 config.ts 的 themeConfig.global.paper
+import '@/styles/paper.css'
 import '@/styles/lqip.css'
 import '@/styles/transition.css'
 
@@ -36,6 +38,7 @@ interface Props {
 const { postTitle, postDescription, postSlug, postMath /* , supportedLangs = [] */ } = Astro.props
 const { isPost } = getPageInfo(Astro.url.pathname)
 const fontStyle = themeConfig.global.fontStyle === 'serif' ? 'font-serif' : 'font-sans'
+const paperClass = themeConfig.global.paper ? 'paper' : ''
 // [评论系统永久停用] 原本文章页有评论时用 mb-10、无评论用 mb-12；评论已停用后统一为 mb-12
 // 恢复方法：取消下面两行注释，并恢复 config.ts 与 types/index.d.ts 的 comment 字段
 // const MarginBottom = isPost && themeConfig.comment.enabled
@@ -47,6 +50,7 @@ const MarginBottom = 'mb-12'
 <html
   lang="zh-CN"
   class:list={[
+    paperClass,
     fontStyle,
     isPost ? 'scroll-smooth' : '',
   ]}
