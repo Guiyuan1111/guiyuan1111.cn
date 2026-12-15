@@ -35,8 +35,8 @@ export const themeConfig: ThemeConfig = {
       // [v1.0.29 纸质感] 墨色：由中性冷灰（hue 298）改为暖墨（hue 62），与米白纸色同源
       primary: 'oklch(25% 0.014 62)',
       // 次要色：正文文字颜色
-      // [v1.0.29 纸质感] 40% → 36.5%：换纸色后按「纸纹最坏局部」复算（scripts/paper-contrast.mjs），
-      // c-secondary/80（TOC 链接/图注/引用）在 40% 时最坏局部只有 4.43:1，不达 4.5；36.5% 时 4.96:1
+      // [v1.0.29 纸质感] 40% → 36.5%：换纸色后按「纸纹最坏局部」复算（scripts/paper-contrast.mjs，浅色变暗 5% 黑），
+      // c-secondary/80（TOC 链接/图注/引用）在 40% 时最坏局部只有 4.30:1，不达 4.5；36.5% 时 4.81:1
       secondary: 'oklch(36.5% 0.014 62)',
       // 背景色
       // [v1.0.29 纸质感] 纸色：取实拍纸纹源图的均值色（#f0e9db），瓦片由 scripts/gen-paper-tile.mjs 按这里归一，

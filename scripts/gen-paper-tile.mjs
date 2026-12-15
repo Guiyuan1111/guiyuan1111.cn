@@ -6,7 +6,8 @@
 //
 // 用法：node scripts/gen-paper-tile.mjs           重写两张瓦片
 //       node scripts/gen-paper-tile.mjs --check   只校验现有瓦片与配色是否同步（CI 用）。图片编码在不同平台的
-//                                                 libvips 下不保证逐字节一致，所以比的是均值色与亮度标准差
+//                                                 libvips 下不保证逐字节一致，所以比的是均值色与亮度标准差；
+//                                                 同时打印尾部偏离的分位数，paper-contrast.mjs 的「最坏局部」口径以此为据
 // 换纸色、换源图、改下面的 P 之后都要重跑，再跑一次 scripts/paper-contrast.mjs。
 //
 // 为什么要高通：实拍图有缓慢的明暗起伏，直接平铺会看出周期。减掉一张大半径模糊图，只剩纤维颗粒。
@@ -100,6 +101,23 @@ function hex(rgb) {
   return `#${rgb.map(v => Math.round(v).toString(16).padStart(2, '0')).join('')}`
 }
 
+// 尾部偏离：比均值暗 / 亮到 98%、99% 分位各是多少级。均匀颗粒的文字对比度由尾部决定，不看均值
+function tails(buf) {
+  const n = buf.length / 3
+  const y = new Float64Array(n)
+  let sum = 0
+  for (let i = 0; i < n; i++) {
+    y[i] = (buf[i * 3] + buf[i * 3 + 1] + buf[i * 3 + 2]) / 3
+    sum += y[i]
+  }
+  const mean = sum / n
+  y.sort()
+  const q = p => y[Math.min(n - 1, Math.floor(p * n))]
+  return { dark: [mean - q(0.01), mean - q(0.02)], light: [q(0.98) - mean, q(0.99) - mean] }
+}
+
+const tailLine = t => `偏离均值：暗侧 99% / 98% 分位 ${t.dark.map(v => v.toFixed(1)).join(' / ')} 级；亮侧 98% / 99% 分位 ${t.light.map(v => v.toFixed(1)).join(' / ')} 级`
+
 // 镜像 2×2：左上是原块，右上左右翻转，下面上下翻转
 function render(hpRGB, hpL, mean, gain, lumaOnly) {
   const U = P.unique
@@ -125,7 +143,7 @@ async function encode(buf) {
     .webp({ quality: P.quality, effort: 6 })
     .toBuffer()
   const { data } = await sharp(webp).raw().toBuffer({ resolveWithObject: true })
-  return { webp, ...measure(data) }
+  return { webp, ...measure(data), tails: tails(data) }
 }
 
 function renderAndEncode(hpRGB, hpL, mean, gain, lumaOnly) {
@@ -171,6 +189,7 @@ async function main() {
       if (!ok)
         failed++
       process.stdout.write(`${ok ? 'PASS' : 'FAIL'}  ${mode.padEnd(5)} 均值 ${hex(m.mean)}（配色 ${hex(target[mode])}，最大偏差 ${meanErr.toFixed(2)}）  标准差 ${m.sd.toFixed(2)}（目标 ${sdOf[mode]}）\n`)
+      process.stdout.write(`          ${tailLine(tails(data))}\n`)
     }
     process.stdout.write(failed ? '\n[gen-paper-tile] FAIL：瓦片与配色不同步，重跑 node scripts/gen-paper-tile.mjs\n' : '\n[gen-paper-tile] tiles in sync\n')
     process.exitCode = failed ? 1 : 0
@@ -201,6 +220,7 @@ async function main() {
     const r = await calibrate(hpRGB, hpL, target[mode], sdOf[mode], mode === 'dark')
     fs.writeFileSync(OUT[mode], r.webp)
     process.stdout.write(`[gen-paper-tile] ${mode.padEnd(5)} → ${path.relative(ROOT, OUT[mode])}  ${(r.webp.length / 1024).toFixed(1)}KB  均值 ${hex(r.mean)}  标准差 ${r.sd.toFixed(2)}  ${r.passes} 轮收敛\n`)
+    process.stdout.write(`                 ${tailLine(r.tails)}\n`)
   }
   if (info.channels !== 3)
     process.stdout.write(`（源图是 ${info.channels} 通道，已按去掉 alpha 处理）\n`)

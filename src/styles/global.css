@@ -66,8 +66,8 @@ h4:hover .heading-anchor-link svg:hover {
    （本仓库 reset 里只有 Firefox 的 :-moz-focusring{outline:auto}），在浅灰背景上偏弱。统一提到 2px + 2px
    offset，颜色取主色 55% 透明度：浅色下合成 #8e8d90、对背景 3.1:1，暗色下 5.4:1，均满足 WCAG 2.2
    SC 1.4.11 对焦点指示器 ≥3:1 的要求。:focus-visible 语义保证鼠标点击不触发，不影响现有观感。
-   [v1.0.29 纸质感换色 2026-12-15] 换纸色后复算：纯纸浅色 3.53:1、暗色 4.84:1；纸纹最坏局部（浅色变暗 10%、
-   暗色提亮 7%）3.29:1 / 4.37:1，仍过 3:1。 */
+   [v1.0.29 纸质感换色 2026-12-15，2026-12-16 按实拍瓦片复算] 换纸色后复算：纯纸浅色 3.49:1、暗色 4.84:1；
+   纸纹最坏局部（浅色变暗 5% 黑、暗色提亮 5% 白）3.37:1 / 4.52:1，仍过 3:1。 */
 :where(a, button, input, select, textarea, summary):focus-visible {
   outline: 2px solid oklch(var(--un-preset-theme-colors-primary) / 0.55);
   outline-offset: 2px;
