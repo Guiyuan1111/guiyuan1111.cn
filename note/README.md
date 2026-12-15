@@ -2,7 +2,7 @@
 
 guiyuan1111.cn（基于 astro-theme-retypeset 的静态博客）的全部项目笔记入口。
 
-> **当前版本：v1.0.28**（2026-12-13）。版本详情见 [release/](./release/)；
+> **当前版本：v1.0.29**（2026-12-15）。版本详情见 [release/](./release/)；
 > **多语言与评论系统已永久停用且代码已删除**（恢复需从 git 历史取回，见
 > [disabled-features.md](./disabled-features.md)），界面音效暂时禁用；
 > `src/config.ts` 已是全站唯一配置源，站点化已收尾。
@@ -18,6 +18,7 @@ guiyuan1111.cn（基于 astro-theme-retypeset 的静态博客）的全部项目�
 | 改站点标题 / 作者 / 域名 / 统计等个人信息 | [site-identity.md](./site-identity.md) |
 | 改了标题或 UI 文案，怕字体不对 | [font-subset.md](./font-subset.md) |
 | 想知道正文为什么是 17px/1.75，怎么调 | [typography.md](./typography.md) |
+| 想调纸纹强度 / 换纸色（仿纸质背景的参数与对比度复算） | [paper-texture.md](./paper-texture.md) |
 | 跑性能基准 / 字体门禁（优化只认访客加载成本，不认 dist 体积） | [../benchmark/README.md](../benchmark/README.md) |
 | 按版本查改动 | [release/](./release/) |
 | 做性能优化、看历史实测数据 | [report/perf/](./report/perf/) |
@@ -40,7 +41,7 @@ guiyuan1111.cn（基于 astro-theme-retypeset 的静态博客）的全部项目�
 
 > 性能类版本的「部署产物缩小」是部署卫生，不是访客性能成绩；优化目标与口径见 [../benchmark/README.md](../benchmark/README.md) 的「优化目标」一节。
 
-[release/](./release/) 共 26 版（`ls note/release/*.md | wc -l`，截至 2026-12-13），每版一份变更与实测记录：
+[release/](./release/) 共 29 份（`ls note/release/*.md | wc -l`，截至 2026-12-15，1.0.1–1.0.29 无缺号），每版一份变更与实测记录：
 
 | 版本 | 主题 |
 | --- | --- |
@@ -69,6 +70,7 @@ guiyuan1111.cn（基于 astro-theme-retypeset 的静态博客）的全部项目�
 | [1.0.23](./release/1.0.23.md) | **标签页分「主题 / 作者」两块**：`themeConfig.tags.authors` 白名单判定，非作者标签一律归「主题」；分组标题走 `font-navbar`，EarlySummer-Subset 补 4 字（+1 136B）；修正 font-subset.md 重建命令、writing-guide 登记作者标签规则 |
 | [1.0.24](./release/1.0.24.md) | **安全加固**：Astro 6.1.5→6.4.8（覆盖 6.4.6 XSS 修复）、CI 最小权限（`contents: read`+checkout 不持久凭据）、`edgeone.json` 统一 6 个安全响应头（HSTS/nosniff/X-Frame-Options/CSP 等）；控制台强制 HTTPS 与 DNSPod CAA 属账号侧待办，见 [security-hardening.md](./security-hardening.md) |
 | [1.0.25](./release/1.0.25.md) | **文章页纯阅读布局**：正文列水平居中（≥1024px `mx-auto`，移动端保留页边距）、隐藏右侧站点标题/导航/页脚、返回按钮全宽度可见；列表/标签/关于页不受影响 |
+| [1.0.29](./release/1.0.29.md) | **仿纸质阅读背景 + 纸色配色**：`body` 五张内联 SVG 纹理（颗粒/帘纹/透印×2，生成器产出）+ `body::before` 视口光层，零新增请求（每页 CSS gzip +1.3KB）；配色换米白纸/暖墨，正文色 40%→36.5%、署名行 .85→.86、返回按钮 60→70、宽屏目录标题 60→80（`paper-contrast.mjs` 门禁逐令牌把关）；`global.paper` 总开关；高对比偏好撤纹理、打印白纸黑字 |
 | [1.0.28](./release/1.0.28.md) | **审计 10 项代码级缺陷修复**：署名行对比度 4.98:1、TOC 键盘可达（inert + Enter/Space）、全站/复制按钮焦点可见、部署死重 10.22→3.31MB、RSS 误预取、VT 内联样式 -44.6%、字体 preload 按页条件化、`/fonts/*` 缓存头、mermaid 闭包探针修正；123/123 真浏览器验收 |
 | [1.0.27](./release/1.0.27.md) | **作者署名行**：标题下新增「文 / 作者」，作者按 `themeConfig.tags.authors` 白名单从标签挑出（不取 `tags[0]`）；「文」走 EarlySummer 子集、「/」走已 preload 的 Snell-Bold、名字走系统宋体，零新增字体请求；无作者的文章整行不渲染 |
 | [1.0.26](./release/1.0.26.md) | **正文排版基线**：字号 16→17px、行高 1.5→1.75、列宽 704→624px（每行 43→35 字）、段距 16→20.4px、中文保留两端对齐（clreq 均排）；文章页隐藏明暗切换按钮（侧栏收起后会压正文）；取值依据见 [typography.md](./typography.md) |
@@ -79,6 +81,7 @@ guiyuan1111.cn（基于 astro-theme-retypeset 的静态博客）的全部项目�
 
 | 文件 | 状态 |
 | --- | --- |
+| [2026-12-15-paper-texture.md](./report/perf/2026-12-15-paper-texture.md) | **v1.0.29 纸质感背景实测（终版纹理）**：每页 CSS gzip +1.3KB（immutable 缓存）、每页引用资产中位数 +2.4%；三组归因（无代码/代码在开关关/终版开启）——字节增量 FCP 零变化、+24ms 全部来自纹理光栅化（52→76ms，同时段对照）；预估 FCP 快网 +20.5%/慢网 +5.6%；GPU 进程内存 1440×900 视口 +16MB（纹理挂 `html` 的首版是 +51MB，故改挂 `body`）；对比度与断言门禁全过 |
 | [2026-12-13-v1028-audit-fixes.md](./report/perf/2026-12-13-v1028-audit-fixes.md) | **v1.0.28 审计修复实测**：部署 10.22→3.31MB（-67.6%，47 分片 + mermaid 闭包）；VT 内联样式 206→114 块（-44.6%）；preload 按页条件化与 page-weight 口径变化说明；123/123 真浏览器验收 |
 | [2026-09-30-page-timing-r10.md](./report/perf/2026-09-30-page-timing-r10.md) | **加载时序 R10 实测（v1.0.21 收录，对比端点 v1.0.20）**：page-timing/compare-timing 新基准；worktree 重建 v1.0.14 全战役前后对比——本页 wire -61.5%、Slow 4G 预估 FCP -60.5%（1.8s→0.7s） |
 | [2026-09-30-unreachable-sweep-r9.md](./report/perf/2026-09-30-unreachable-sweep-r9.md) | **v1.0.20 不可达清扫 R9 实测**：引用闭包清扫 KaTeX 死重 -0.27MB（自愈式），部署累计 -49.0%；含 HTML 压缩无潜力与 mermaid 图谱可达两项排查否决记录 |
