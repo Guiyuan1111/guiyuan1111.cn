@@ -1,0 +1,87 @@
+/* [v1.0.29 纸质感] 仿纸质阅读背景（参考：小红书「阅读背景⁹⁰·仿纸质背景」一类的仿纸底图）
+ *
+ * 分两层：
+ *   纸 = html 背景：纸色（config.ts 的 color.*.background）+ 三张平铺的内联 SVG 纹理，随文档滚动；
+ *   光 = html::before 定位层：云斑、暗角、顶部受光三组渐变，按视口定位。
+ * 渐变不能直接挂在 html 上用 100% 100% 定尺寸——桌面端短页面（/about、404）的根元素只有三百多像素高，
+ * 图会被压进根盒子、画布其余部分只剩底色，留下一条硬边（261215 原型期实测）。
+ *
+ * 零请求、零二进制：三张纹理合计约 4KB 源码，整文件 gzip 约 1.9KB，并进 Layout 的 CSS 走 immutable 缓存。
+ * 强度都烘在 SVG 里：颗粒/帘纹改末行 feColorMatrix 的增益 k，透印改 <g opacity>；关掉某层就从
+ * background-image 里删掉对应变量。逐层参数、配色备选与对比度实测见 note/paper-texture.md。
+ * 总开关：src/config.ts 的 themeConfig.global.paper（false 时只剩纸色，无纹理）。 */
+
+/* 纸纹瓦片 >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> */
+
+html.paper {
+  /* 颗粒：256×256 无缝瓦片。<feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="11"
+     stitchTiles="stitch"> 的 R 通道经 feColorMatrix 拆成互补的暗斑 A=k(R−.5)+（黑）与亮斑 A=k(.5−R)+（白），
+     k=0.26；R≈.5 处两者皆透明，底色不变 → 围绕纸色对称的细颗粒。 */
+  --paper-grain: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='256'%20height='256'%3E%3Cfilter%20id='g'%20x='0'%20y='0'%20width='100%25'%20height='100%25'%3E%20%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.8'%20numOctaves='2'%20seed='11'%20stitchTiles='stitch'%20result='t'/%3E%20%3CfeColorMatrix%20in='t'%20values='0%200%200%200%201%200%200%200%200%201%200%200%200%200%201%20-0.26%200%200%200%200.13'%20result='l'/%3E%20%3CfeColorMatrix%20in='t'%20values='0%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200.26%200%200%20-0.13%200'%20result='d'/%3E%20%3CfeComposite%20in='d'%20in2='l'%20operator='over'/%3E%3C/filter%3E%3Crect%20width='100%25'%20height='100%25'%20filter='url(%23g)'/%3E%3C/svg%3E");
+  /* 帘纹：512×128 瓦片，各向异性噪声 baseFrequency="0.011 0.42"（x 慢、y 快）→ 约 2px 高、近百分像素长的
+     横向短纤维，k=0.05。再大就像拉丝金属，k=0.2 时整页成木纹（261215 实测）。 */
+  --paper-fiber: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='128'%3E%3Cfilter%20id='f'%20x='0'%20y='0'%20width='100%25'%20height='100%25'%3E%20%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.011,0.42'%20numOctaves='2'%20seed='3'%20stitchTiles='stitch'%20result='t'/%3E%20%3CfeColorMatrix%20in='t'%20values='0%200%200%200%201%200%200%200%200%201%200%200%200%200%201%20-0.05%200%200%200%200.025'%20result='l'/%3E%20%3CfeColorMatrix%20in='t'%20values='0%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200.05%200%200%20-0.025%200'%20result='d'/%3E%20%3CfeComposite%20in='d'%20in2='l'%20operator='over'/%3E%3C/filter%3E%3Crect%20width='100%25'%20height='100%25'%20filter='url(%23f)'/%3E%3C/svg%3E");
+  /* 透印：880×2000 的「背面文字」——按段落排的伪文字条（行距 28、字高 15、偶有章标题），一条 <path>
+     画完再 feGaussianBlur(1.2)。行首随机、行尾环绕瓦片边缘，拼贴后无竖缝。SVG 声明尺寸是内容的 1/4
+     （模糊内容低采样无损观感），光栅化内存只有 1/16。opacity=0.05。 */
+  --paper-show: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='220'%20height='500'%20viewBox='0%200%20880%202000'%3E%3Cfilter%20id='b'%20x='-2%25'%20y='-2%25'%20width='104%25'%20height='104%25'%3E%3CfeGaussianBlur%20stdDeviation='4.8'/%3E%3C/filter%3E%3Cg%20filter='url(%23b)'%20stroke='%23000'%20opacity='0.05'%3E%3Cpath%20stroke-width='15'%20d='M103%2080h754M88%20108h689M67%20136h438M512%20136h168M687%20136h113M57%20164h764M64%20192h111M182%20192h180M110%20234h718M55%20262h461M523%20262h340M12%20290h358M377%20290h222M606%20290h259M52%20318h514M54%20360h421M482%20360h319M13%20388h355M375%20388h444M22%20416h410M439%20416h339M107%20444h306M420%20444h234M58%20486h419M484%20486h82M573%20486h215M66%20514h786M111%20542h186M304%20542h151M462%20542h351M91%20570h780M52%20598h411M73%20706h355M435%20706h349M35%20734h365M407%20734h139M553%20734h275M7%20762h755M9%20790h758M51%20818h388M446%20818h225M678%20818h183M26%20846h375M46%20888h748M58%20916h798M88%20944h252M347%20944h142M496%20944h268M15%20972h299M321%20972h508M59%201000h272M338%201000h462M38%201028h215M53%201070h495M555%201070h316M8%201098h274M289%201098h534M69%201126h754M40%201154h317M364%201154h413M111%201182h228M346%201182h424M30%201210h228M265%201210h218M490%201210h297M117%201238h198M17%201280h265M289%201280h562M73%201308h417M497%201308h265M48%201336h456M511%201336h360M14%201364h426M447%201364h387M72%201392h190M269%201392h317M56%201500h425M488%201500h312M66%201528h252M325%201528h503M104%201556h767M60%201584h336M403%201584h253M663%201584h203M48%201612h255M310%201612h550M41%201640h327M375%201640h477M54%201668h137M198%201668h68M273%201668h42M28%201710h516M551%201710h285M107%201738h732M32%201766h266M305%201766h567M68%201794h424M499%201794h347M47%201822h724M6%201850h377M390%201850h418M118%201878h642M50%201906h370'/%3E%3Cpath%20stroke-width='22'%20d='M373%20643h134M373%201437h134'/%3E%3C/g%3E%3C/svg%3E");
+  background-image: var(--paper-show), var(--paper-fiber), var(--paper-grain);
+}
+
+/* 光层 >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> */
+
+html.paper::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  /* 云斑（纸浆浓淡不匀，三团）+ 暗角 + 顶部受光/底部压暗 */
+  background-image:
+    radial-gradient(ellipse 70% 45% at 22% 12%, rgb(0 0 0 / 0.022), transparent 100%),
+    radial-gradient(ellipse 55% 38% at 84% 46%, rgb(0 0 0 / 0.018), transparent 100%),
+    radial-gradient(ellipse 80% 50% at 40% 88%, rgb(0 0 0 / 0.022), transparent 100%),
+    radial-gradient(ellipse 115% 80% at 50% 42%, transparent 68%, rgb(0 0 0 / 0.06) 100%),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0) 640px, rgb(0 0 0 / 0) 62%, rgb(0 0 0 / 0.05));
+}
+
+/* 暗色 = 深色纸：墨迹透印在深色纸上不可见，故不做；云斑改为提亮，压暗仍用黑 */
+html.paper.dark {
+  background-image: var(--paper-fiber), var(--paper-grain);
+}
+html.paper.dark::before {
+  background-image:
+    radial-gradient(ellipse 70% 45% at 22% 12%, rgb(255 255 255 / 0.022), transparent 100%),
+    radial-gradient(ellipse 55% 38% at 84% 46%, rgb(255 255 255 / 0.018), transparent 100%),
+    radial-gradient(ellipse 80% 50% at 40% 88%, rgb(255 255 255 / 0.022), transparent 100%),
+    radial-gradient(ellipse 115% 80% at 50% 42%, transparent 68%, rgb(0 0 0 / 0.06) 100%),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.05), rgb(255 255 255 / 0) 640px, rgb(0 0 0 / 0) 62%, rgb(0 0 0 / 0.05));
+}
+
+/* 无障碍与打印 >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> */
+
+/* 高对比偏好：纹理与光层全部撤掉，只留纸色 */
+@media (prefers-contrast: more) {
+  html.paper,
+  html.paper.dark {
+    background-image: none;
+  }
+  html.paper::before {
+    display: none;
+  }
+}
+
+/* 打印：白纸黑字（暗色模式下打印原本就是浅字落在白纸上，一并修正）。
+   选择器用 :root.paper 提高特异性，压过 UnoCSS 注入的 html:not(.dark) / html.dark 变量。 */
+@media print {
+  :root.paper,
+  :root.paper.dark {
+    --un-preset-theme-colors-background: 100% 0 0;
+    --un-preset-theme-colors-primary: 5% 0.01 62;
+    --un-preset-theme-colors-secondary: 20% 0.01 62;
+    background-image: none;
+  }
+  :root.paper::before {
+    display: none;
+  }
+}
