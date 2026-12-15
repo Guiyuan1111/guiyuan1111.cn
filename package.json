@@ -1,7 +1,7 @@
 {
   "name": "astro-theme-retypeset",
   "type": "module",
-  "version": "1.0.28",
+  "version": "1.0.29",
   "packageManager": "pnpm@10.33.0",
   "repository": "https://github.com/radishzzz/astro-theme-retypeset",
   "scripts": {
@@ -18,7 +18,9 @@
     "update-theme": "tsx scripts/update-theme.ts",
     "bench": "node benchmark/run-all.mjs --label=latest",
     "gen:pagefonts": "python scripts/gen-page-fonts.py",
-    "gen:uifonts": "python scripts/subset-ui-fonts.py"
+    "gen:uifonts": "python scripts/subset-ui-fonts.py",
+    "gen:paper": "node scripts/gen-paper-texture.mjs",
+    "check:contrast": "node scripts/paper-contrast.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^5.0.3",
