@@ -24,13 +24,11 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
       - run: pnpm check
-      # [v1.0.29 纸质感] 配色对比度门禁 + 生成物与生成器是否同步（纯 Node，零额外依赖）
+      # [v1.0.29 纸质感] 配色对比度门禁 + 纸纹瓦片与配色是否同步（只跑 Node 脚本；瓦片已入库，CI 不重新编码）
       - name: Paper contrast gate
         run: node scripts/paper-contrast.mjs
-      - name: Paper tiles in sync with generator
-        run: |
-          node scripts/gen-paper-texture.mjs
-          git diff --exit-code --stat src/styles/paper-tiles.css
+      - name: Paper tiles in sync with palette
+        run: node scripts/gen-paper-tile.mjs --check
 
   build:
     name: Build
