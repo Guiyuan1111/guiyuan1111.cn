@@ -30,17 +30,21 @@
 /* 不透明度不是审美参数，是 WCAG 门槛：文字色为 c-primary/78（alpha .78），元素 opacity 再乘一次，
    有效 alpha = .78 × opacity。实测浅色背景上 opacity .58 只有 2.72:1、.45 只有 2.10:1，均低于
    AA 的 4.5:1。取 .85 → 有效 alpha .663 → 浅色 4.99:1、暗色 6.65:1，过 AA 且仍明显淡于作者名（7.26:1）。
-   若要再调淡，必须先算对比度，浅色下 opacity 不得低于 .81（4.53:1，无余量）。 */
+   若要再调淡，必须先算对比度，浅色下 opacity 不得低于 .81（4.53:1，无余量）。
+   [v1.0.29 纸质感换色 2026-12-15] 纸色底 + 纸纹后按同一算法（WCAG 相对亮度，sRGB 空间合成）复算：
+   纯纸浅色 4.94:1、暗色 6.43:1，作者名 7.15:1 / 8.40:1。纸纹最坏局部（透印条心 + 颗粒暗斑均值 + 云斑峰值，
+   浅色约变暗 10%）在 .85 下只有 4.46:1，故提到 .86 → 纯纸 5.06:1、最坏 4.56:1；暗色最坏（提亮 7%）5.73:1。
+   复算口径见 note/paper-texture.md 第 5 节。 */
 .post-byline-lead {
   font-family: 'EarlySummer-Subset', 'EarlySummer', ui-serif, Georgia, serif;
   font-size: 15px;
   letter-spacing: 0.06em;
-  opacity: 0.85;
+  opacity: 0.86;
 }
 .post-byline-sep {
   font-family: 'Snell-Bold', ui-serif, Georgia, serif;
   font-size: 18px;
-  opacity: 0.85;
+  opacity: 0.86;
 }
 .post-byline-name {
   font-family: 'Songti SC', 'STSong', 'SimSun', 'Noto Serif CJK SC', ui-serif, Georgia, serif;

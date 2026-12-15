@@ -1,0 +1,121 @@
+#!/usr/bin/env node
+// 纸质感配色对比度门禁：读 src/config.ts 的 color.light / color.dark，按 WCAG 2.x 相对亮度法，
+// 把全站用到的每个文字/图标令牌算两遍——纯纸色、纸纹最坏局部——任一项低于阈值即非零退出。
+// 用法：node scripts/paper-contrast.mjs     （换纸色/墨色/纹理强度后必须跑）
+//
+// 「纸纹最坏局部」的口径：文字下方的底色不是纯色，而是纹理与光层叠加后的某个局部。取文字可能落到的
+// 最不利位置，各层按同向叠加后再放宽留余量：
+//   浅色：变暗 10% 黑 ≈ 透印条心 2.5% + 视口底部压暗 2.5% + 云斑峰值 1.5% + 颗粒暗斑均值 0.75%
+//         + 暗角 ≤1.5%（暗角只在视口四角，文字最多沾到边缘一点）≈ 8.75%，取 10%
+//   暗色：提亮 7% 白 ≈ 顶部受光 4% + 云斑峰值 1.5% + 颗粒亮斑均值 0.75% ≈ 6.25%，取 7%
+//         （暗色无透印；暗角与底部压暗是变暗，对浅色字有利，不计入）
+// 改了纹理强度或光层要同步改这两个数。合成在 sRGB（伽马）空间进行，与浏览器一致。
+import fs from 'node:fs'
+import process from 'node:process'
+
+const WORST = {
+  light: { mix: [0, 0, 0], k: 0.10, label: '变暗 10% 黑' },
+  dark: { mix: [255, 255, 255], k: 0.07, label: '提亮 7% 白' },
+}
+
+// 令牌 → 阈值。alpha 是令牌自身的透明度（UnoCSS 的 c-secondary/80 之类），elemAlpha 是元素再乘的 opacity
+const TOKENS = [
+  { name: 'primary（标题/强调）', base: 'primary', alpha: 1, min: 4.5 },
+  { name: 'secondary（正文）', base: 'secondary', alpha: 1, min: 4.5 },
+  { name: 'c-secondary/80（TOC 链接/图注/引用/2xl 目录标题）', base: 'secondary', alpha: 0.80, min: 4.5 },
+  { name: 'c-secondary/70（返回按钮图标）', base: 'secondary', alpha: 0.70, min: 3 },
+  { name: '署名 c-primary/78 × .86', base: 'primary', alpha: 0.78, elemAlpha: 0.86, min: 4.5 },
+  { name: '作者名 c-primary/78', base: 'primary', alpha: 0.78, min: 4.5 },
+  { name: '焦点环 primary/.55', base: 'primary', alpha: 0.55, min: 3 },
+]
+
+function readPalette() {
+  const src = fs.readFileSync(new URL('../src/config.ts', import.meta.url), 'utf8')
+  const block = (key) => {
+    const start = src.indexOf(`${key}: {`)
+    if (start < 0)
+      throw new Error(`src/config.ts 里找不到 ${key}: {`)
+    let depth = 0
+    for (let i = src.indexOf('{', start); i < src.length; i++) {
+      if (src[i] === '{')
+        depth++
+      else if (src[i] === '}' && --depth === 0)
+        return src.slice(start, i + 1)
+    }
+    throw new Error(`src/config.ts 的 ${key} 块没有闭合`)
+  }
+  const pick = (text, name) => {
+    const m = text.match(new RegExp(`${name}:\\s*'oklch\\(([^)]+)\\)'`))
+    if (!m)
+      throw new Error(`找不到 ${name} 的 oklch 值`)
+    // parseFloat 而不是 Number：亮度带百分号（'25%'）
+    const [L, C, h] = m[1].trim().split(/\s+/).map(v => Number.parseFloat(v))
+    return [L / 100, C, h]
+  }
+  return {
+    light: ['background', 'primary', 'secondary'].map(k => pick(block('light'), k)),
+    dark: ['background', 'primary', 'secondary'].map(k => pick(block('dark'), k)),
+  }
+}
+
+function srgbEncode(v) {
+  return v <= 0.0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - 0.055
+}
+
+function oklchToSrgb([L, C, h]) {
+  const a = C * Math.cos((h * Math.PI) / 180)
+  const b = C * Math.sin((h * Math.PI) / 180)
+  const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3
+  const m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3
+  const s = (L - 0.0894841775 * a - 1.291485548 * b) ** 3
+  const lin = [
+    4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+    -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+    -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s,
+  ]
+  const gamut = lin.every(v => v >= -0.0005 && v <= 1.0005)
+  return { rgb: lin.map(v => Math.min(1, Math.max(0, srgbEncode(v)))), gamut }
+}
+
+function toLin(c) {
+  return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
+}
+function luminance({ rgb }) {
+  return 0.2126 * toLin(rgb[0]) + 0.7152 * toLin(rgb[1]) + 0.0722 * toLin(rgb[2])
+}
+function ratio(x, y) {
+  const a = luminance(x)
+  const b = luminance(y)
+  return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)
+}
+function over(fg, bg, alpha) {
+  return { rgb: fg.rgb.map((v, i) => v * alpha + bg.rgb[i] * (1 - alpha)) }
+}
+function hex({ rgb }) {
+  return `#${rgb.map(v => Math.round(v * 255).toString(16).padStart(2, '0')).join('')}`
+}
+
+let failed = 0
+const palette = readPalette()
+for (const mode of ['light', 'dark']) {
+  const [bgL, pL, sL] = palette[mode]
+  const bg = oklchToSrgb(bgL)
+  const ink = { primary: oklchToSrgb(pL), secondary: oklchToSrgb(sL) }
+  const worst = over({ rgb: WORST[mode].mix.map(v => v / 255) }, bg, WORST[mode].k)
+  process.stdout.write(`\n== ${mode}  纸 ${hex(bg)}  primary ${hex(ink.primary)}  secondary ${hex(ink.secondary)}  最坏局部 ${hex(worst)}（${WORST[mode].label}） ==\n`)
+  if (![bg, ink.primary, ink.secondary].every(c => c.gamut)) {
+    process.stdout.write('  !! 有颜色超出 sRGB 色域，实际显示会被裁剪，下列数字失真\n')
+    failed++
+  }
+  for (const t of TOKENS) {
+    const a = t.alpha * (t.elemAlpha ?? 1)
+    const flat = ratio(over(ink[t.base], bg, a), bg)
+    const textured = ratio(over(ink[t.base], worst, a), worst)
+    const ok = flat >= t.min && textured >= t.min
+    if (!ok)
+      failed++
+    process.stdout.write(`  ${ok ? 'PASS' : 'FAIL'}  ${t.name.padEnd(38)}  纯纸 ${flat.toFixed(2).padStart(5)}  纸纹最坏 ${textured.toFixed(2).padStart(5)}  阈值 ≥${t.min}\n`)
+  }
+}
+process.stdout.write(failed ? `\n[paper-contrast] FAIL：${failed} 项不达标\n` : '\n[paper-contrast] all tokens pass\n')
+process.exitCode = failed ? 1 : 0
