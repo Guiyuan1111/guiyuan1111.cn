@@ -1,14 +1,14 @@
 {
   "label": "v1029",
-  "date": "2026-12-15T16:05:47.199Z",
-  "gitSha": "e68ae4c",
+  "date": "2026-12-15T18:13:33.360Z",
+  "gitSha": "898ecb8",
   "pageWeight": {
     "summary": {
       "totalPages": 45,
-      "maxPageGz": 83740,
+      "maxPageGz": 82678,
       "maxPage": "posts/红玫瑰与白玫瑰/index.html",
-      "medianPageGz": 55167,
-      "minHtmlGz": 6647,
+      "medianPageGz": 54105,
+      "minHtmlGz": 6651,
       "eagerJs": {
         "files": [
           "ClientRouter.astro_astro_type_script_index_0_lang.BxdNd8bP.js",
@@ -21,8 +21,8 @@
       "siteFootprint": {
         "css": {
           "files": 3,
-          "raw": 63054,
-          "gz": 14214
+          "raw": 58552,
+          "gz": 13151
         },
         "js": {
           "files": 3,
@@ -54,9 +54,9 @@
       {
         "page": "404.html",
         "html": {
-          "raw": 18042,
-          "gz": 6647,
-          "inlineScriptBytes": 6389
+          "raw": 18045,
+          "gz": 6651,
+          "inlineScriptBytes": 6390
         },
         "assets": {
           "font": {
@@ -70,10 +70,10 @@
             ]
           },
           "css": {
-            "raw": 40953,
-            "gz": 9034,
+            "raw": 36451,
+            "gz": 7971,
             "files": [
-              "dist\\_astro\\Layout.4SgydG0v.css"
+              "dist\\_astro\\Layout.CTu96znw.css"
             ]
           },
           "js": {
@@ -87,16 +87,16 @@
           }
         },
         "total": {
-          "raw": 107433,
-          "gz": 54152
+          "raw": 102934,
+          "gz": 53093
         }
       },
       {
         "page": "about/index.html",
         "html": {
-          "raw": 18545,
-          "gz": 6811,
-          "inlineScriptBytes": 6389
+          "raw": 18548,
+          "gz": 6812,
+          "inlineScriptBytes": 6390
         },
         "assets": {
           "font": {
@@ -110,10 +110,10 @@
             ]
           },
           "css": {
-            "raw": 63054,
-            "gz": 14214,
+            "raw": 58552,
+            "gz": 13151,
             "files": [
-              "dist\\_astro\\Layout.4SgydG0v.css",
+              "dist\\_astro\\Layout.CTu96znw.css",
               "dist\\_astro\\extension.B_pJIz0z.css",
               "dist\\_astro\\markdown.Ba6U73i7.css"
             ]
@@ -129,16 +129,16 @@
           }
         },
         "total": {
-          "raw": 130037,
-          "gz": 59496
+          "raw": 125538,
+          "gz": 58434
         }
       },
       {
         "page": "index.html",
         "html": {
-          "raw": 102387,
-          "gz": 15818,
-          "inlineScriptBytes": 6389
+          "raw": 102390,
+          "gz": 15819,
+          "inlineScriptBytes": 6390
         },
         "assets": {
           "font": {
@@ -152,10 +152,10 @@
             ]
           },
           "css": {
-            "raw": 50643,
-            "gz": 11212,
+            "raw": 46141,
+            "gz": 10149,
             "files": [
-              "dist\\_astro\\Layout.4SgydG0v.css",
+              "dist\\_astro\\Layout.CTu96znw.css",
               "dist\\_astro\\markdown.Ba6U73i7.css"
             ]
           },
@@ -170,16 +170,16 @@
           }
         },
         "total": {
-          "raw": 201468,
-          "gz": 65501
+          "raw": 196969,
+          "gz": 64439
         }
       },
       {
         "page": "posts/optimism-and-pessimism-are-both-human-self-deception/index.html",
         "html": {
-          "raw": 63607,
-          "gz": 24492,
-          "inlineScriptBytes": 6974
+          "raw": 63609,
+          "gz": 24494,
+          "inlineScriptBytes": 6975
         },
         "assets": {
           "font": {
@@ -191,10 +191,10 @@
             ]
           },
           "css": {
-            "raw": 63054,
-            "gz": 14214,
+            "raw": 58552,
+            "gz": 13151,
             "files": [
-              "dist\\_astro\\Layout.4SgydG0v.css",
+              "dist\\_astro\\Layout.CTu96znw.css",
               "dist\\_astro\\extension.B_pJIz0z.css",
               "dist\\_astro\\markdown.Ba6U73i7.css"
             ]
@@ -210,16 +210,16 @@
           }
         },
         "total": {
-          "raw": 157603,
-          "gz": 59635
+          "raw": 153103,
+          "gz": 58574
         }
       },
       {
         "page": "posts/一个陌生女人的来信/index.html",
         "html": {
-          "raw": 107212,
-          "gz": 46716,
-          "inlineScriptBytes": 6974
+          "raw": 107214,
+          "gz": 46718,
+          "inlineScriptBytes": 6975
         },
         "assets": {
           "font": {
@@ -231,10 +231,10 @@
             ]
           },
           "css": {
-            "raw": 63054,
-            "gz": 14214,
+            "raw": 58552,
+            "gz": 13151,
             "files": [
-              "dist\\_astro\\Layout.4SgydG0v.css",
+              "dist\\_astro\\Layout.CTu96znw.css",
               "dist\\_astro\\extension.B_pJIz0z.css",
               "dist\\_astro\\markdown.Ba6U73i7.css"
             ]
@@ -250,16 +250,16 @@
           }
         },
         "total": {
-          "raw": 201208,
-          "gz": 81859
+          "raw": 196708,
+          "gz": 80798
         }
       },
       {
         "page": "posts/加缪的日记/index.html",
         "html": {
-          "raw": 37229,
-          "gz": 16935,
-          "inlineScriptBytes": 6974
+          "raw": 37231,
+          "gz": 16937,
+          "inlineScriptBytes": 6975
         },
         "assets": {
           "font": {
@@ -271,10 +271,10 @@
             ]
           },
           "css": {
-            "raw": 63054,
-            "gz": 14214,
+            "raw": 58552,
+            "gz": 13151,
             "files": [
-              "dist\\_astro\\Layout.4SgydG0v.css",
+              "dist\\_astro\\Layout.CTu96znw.css",
               "dist\\_astro\\extension.B_pJIz0z.css",
               "dist\\_astro\\markdown.Ba6U73i7.css"
             ]
@@ -290,16 +290,16 @@
           }
         },
         "total": {
-          "raw": 131225,
-          "gz": 52078
+          "raw": 126725,
+          "gz": 51017
         }
       },
       {
         "page": "posts/匆匆/index.html",
         "html": {
-          "raw": 19786,
-          "gz": 7833,
-          "inlineScriptBytes": 6974
+          "raw": 19788,
+          "gz": 7835,
+          "inlineScriptBytes": 6975
         },
         "assets": {
           "font": {
@@ -311,10 +311,10 @@
             ]
           },
           "css": {
-            "raw": 63054,
-            "gz": 14214,
+            "raw": 58552,
+            "gz": 13151,
             "files": [
-              "dist\\_astro\\Layout.4SgydG0v.css",
+              "dist\\_astro\\Layout.CTu96znw.css",
               "dist\\_astro\\extension.B_pJIz0z.css",
               "dist\\_astro\\markdown.Ba6U73i7.css"
             ]
@@ -330,16 +330,16 @@
           }
         },
         "total": {
-          "raw": 113782,
-          "gz": 42976
+          "raw": 109282,
+          "gz": 41915
         }
       },
       {
         "page": "posts/合欢树/index.html",
         "html": {
-          "raw": 23725,
-          "gz": 10066,
-          "inlineScriptBytes": 6974
+          "raw": 23727,
+          "gz": 10067,
+          "inlineScriptBytes": 6975
         },
         "assets": {
           "font": {
@@ -351,10 +351,10 @@
             ]
           },
           "css": {
-            "raw": 63054,
-            "gz": 14214,
+            "raw": 58552,
+            "gz": 13151,
             "files": [
-              "dist\\_astro\\Layout.4SgydG0v.css",
+              "dist\\_astro\\Layout.CTu96znw.css",
               "dist\\_astro\\extension.B_pJIz0z.css",
               "dist\\_astro\\markdown.Ba6U73i7.css"
             ]
@@ -370,16 +370,16 @@
           }
         },
         "total": {
-          "raw": 117721,
-          "gz": 45209
+          "raw": 113221,
+          "gz": 44147
         }
       },
       {
         "page": "posts/在黑暗中并肩行走/index.html",
         "html": {
-          "raw": 21331,
-          "gz": 8639,
-          "inlineScriptBytes": 6974
+          "raw": 21333,
+          "gz": 8640,
+          "inlineScriptBytes": 6975
         },
         "assets": {
           "font": {
@@ -391,10 +391,10 @@
             ]
           },
           "css": {
-            "raw": 63054,
-            "gz": 14214,
+            "raw": 58552,
+            "gz": 13151,
             "files": [
-              "dist\\_astro\\Layout.4SgydG0v.css",
+              "dist\\_astro\\Layout.CTu96znw.css",
               "dist\\_astro\\extension.B_pJIz0z.css",
               "dist\\_astro\\markdown.Ba6U73i7.css"
             ]
@@ -410,16 +410,16 @@
           }
         },
         "total": {
-          "raw": 115327,
-          "gz": 43782
+          "raw": 110827,
+          "gz": 42720
         }
       },
       {
         "page": "posts/墓碣文/index.html",
         "html": {
-          "raw": 19106,
-          "gz": 7462,
-          "inlineScriptBytes": 6974
+          "raw": 19108,
+          "gz": 7464,
+          "inlineScriptBytes": 6975
         },
         "assets": {
           "font": {
@@ -431,10 +431,10 @@
             ]
           },
           "css": {
-            "raw": 63054,
-            "gz": 14214,
+            "raw": 58552,
+            "gz": 13151,
             "files": [
-              "dist\\_astro\\Layout.4SgydG0v.css",
+              "dist\\_astro\\Layout.CTu96znw.css",
               "dist\\_astro\\extension.B_pJIz0z.css",
               "dist\\_astro\\markdown.Ba6U73i7.css"
             ]
@@ -450,16 +450,16 @@
           }
         },
         "total": {
-          "raw": 113102,
-          "gz": 42605
+          "raw": 108602,
+          "gz": 41544
         }
       },
       {
         "page": "posts/多余的话/index.html",
         "html": {
-          "raw": 69435,
-          "gz": 30261,
-          "inlineScriptBytes": 6974
+          "raw": 69437,
+          "gz": 30262,
+          "inlineScriptBytes": 6975
         },
         "assets": {
           "font": {
@@ -471,10 +471,10 @@
             ]
           },
           "css": {
-            "raw": 63054,
-            "gz": 14214,
+            "raw": 58552,
+            "gz": 13151,
             "files": [
-              "dist\\_astro\\Layout.4SgydG0v.css",
+              "dist\\_astro\\Layout.CTu96znw.css",
               "dist\\_astro\\extension.B_pJIz0z.css",
               "dist\\_astro\\markdown.Ba6U73i7.css"
             ]
@@ -490,16 +490,16 @@
           }
         },
         "total": {
-          "raw": 163431,
-          "gz": 65404
+          "raw": 158931,
+          "gz": 64342
         }
       },
       {
         "page": "posts/大卫科波菲尔节选/index.html",
         "html": {
-          "raw": 44788,
-          "gz": 20105,
-          "inlineScriptBytes": 6974
+          "raw": 44790,
+          "gz": 20106,
+          "inlineScriptBytes": 6975
         },
         "assets": {
           "font": {
@@ -511,10 +511,10 @@
             ]
           },
           "css": {
-            "raw": 63054,
-            "gz": 14214,
+            "raw": 58552,
+            "gz": 13151,
             "files": [
-              "dist\\_astro\\Layout.4SgydG0v.css",
+              "dist\\_astro\\Layout.CTu96znw.css",
               "dist\\_astro\\extension.B_pJIz0z.css",
               "dist\\_astro\\markdown.Ba6U73i7.css"
             ]
@@ -530,16 +530,16 @@
           }
         },
         "total": {
-          "raw": 138784,
-          "gz": 55248
+          "raw": 134284,
+          "gz": 54186
         }
       },
       {
         "page": "posts/大学里绝对精致的利己主义者/index.html",
         "html": {
-          "raw": 33091,
+          "raw": 33093,
           "gz": 14012,
-          "inlineScriptBytes": 6974
+          "inlineScriptBytes": 6975
         },
         "assets": {
           "font": {
@@ -551,10 +551,10 @@
             ]
           },
           "css": {
-            "raw": 63054,
-            "gz": 14214,
+            "raw": 58552,
+            "gz": 13151,
             "files": [
-              "dist\\_astro\\Layout.4SgydG0v.css",
+              "dist\\_astro\\Layout.CTu96znw.css",
               "dist\\_astro\\extension.B_pJIz0z.css",
               "dist\\_astro\\markdown.Ba6U73i7.css"
             ]
@@ -570,16 +570,16 @@
           }
         },
         "total": {
-          "raw": 127087,
-          "gz": 49155
+          "raw": 122587,
+          "gz": 48092
         }
       },
       {
         "page": "posts/大暑/index.html",
         "html": {
-          "raw": 27490,
-          "gz": 12435,
-          "inlineScriptBytes": 6974
+          "raw": 27492,
+          "gz": 12438,
+          "inlineScriptBytes": 6975
         },
         "assets": {
           "font": {
@@ -591,10 +591,10 @@
             ]
           },
           "css": {
-            "raw": 63054,
-            "gz": 14214,
+            "raw": 58552,
+            "gz": 13151,
             "files": [
-              "dist\\_astro\\Layout.4SgydG0v.css",
+              "dist\\_astro\\Layout.CTu96znw.css",
               "dist\\_astro\\extension.B_pJIz0z.css",
               "dist\\_astro\\markdown.Ba6U73i7.css"
             ]
@@ -610,16 +610,16 @@
           }
         },
         "total": {
-          "raw": 121486,
-          "gz": 47578
+          "raw": 116986,
+          "gz": 46518
         }
       },
       {
         "page": "posts/怎么能一辈子保持赤子之心/index.html",
         "html": {
-          "raw": 29552,
-          "gz": 12323,
-          "inlineScriptBytes": 6974
+          "raw": 29554,
+          "gz": 12324,
+          "inlineScriptBytes": 6975
         },
         "assets": {
           "font": {
@@ -631,10 +631,10 @@
             ]
           },
           "css": {
-            "raw": 63054,
-            "gz": 14214,
+            "raw": 58552,
+            "gz": 13151,
             "files": [
-              "dist\\_astro\\Layout.4SgydG0v.css",
+              "dist\\_astro\\Layout.CTu96znw.css",
               "dist\\_astro\\extension.B_pJIz0z.css",
               "dist\\_astro\\markdown.Ba6U73i7.css"
             ]
@@ -650,16 +650,16 @@
           }
         },
         "total": {
-          "raw": 123548,
-          "gz": 47466
+          "raw": 119048,
+          "gz": 46404
         }
       },
       {
         "page": "posts/我二十一岁那年/index.html",
         "html": {
-          "raw": 45608,
-          "gz": 21200,
-          "inlineScriptBytes": 6974
+          "raw": 45610,
+          "gz": 21203,
+          "inlineScriptBytes": 6975
         },
         "assets": {
           "font": {
@@ -671,10 +671,10 @@
             ]
           },
           "css": {
-            "raw": 63054,
-            "gz": 14214,
+            "raw": 58552,
+            "gz": 13151,
             "files": [
-              "dist\\_astro\\Layout.4SgydG0v.css",
+              "dist\\_astro\\Layout.CTu96znw.css",
               "dist\\_astro\\extension.B_pJIz0z.css",
               "dist\\_astro\\markdown.Ba6U73i7.css"
             ]
@@ -690,16 +690,16 @@
           }
         },
         "total": {
-          "raw": 139604,
-          "gz": 56343
+          "raw": 135104,
+          "gz": 55283
         }
       },
       {
         "page": "posts/故都的秋/index.html",
         "html": {
-          "raw": 23610,
-          "gz": 10179,
-          "inlineScriptBytes": 6974
+          "raw": 23612,
+          "gz": 10180,
+          "inlineScriptBytes": 6975
         },
         "assets": {
           "font": {
@@ -711,10 +711,10 @@
             ]
           },
           "css": {
-            "raw": 63054,
-            "gz": 14214,
+            "raw": 58552,
+            "gz": 13151,
             "files": [
-              "dist\\_astro\\Layout.4SgydG0v.css",
+              "dist\\_astro\\Layout.CTu96znw.css",
               "dist\\_astro\\extension.B_pJIz0z.css",
               "dist\\_astro\\markdown.Ba6U73i7.css"
             ]
@@ -730,16 +730,16 @@
           }
         },
         "total": {
-          "raw": 117606,
-          "gz": 45322
+          "raw": 113106,
+          "gz": 44260
         }
       },
       {
         "page": "posts/热妮娅鲁勉采娃/index.html",
         "html": {
-          "raw": 33801,
-          "gz": 15629,
-          "inlineScriptBytes": 6974
+          "raw": 33803,
+          "gz": 15634,
+          "inlineScriptBytes": 6975
         },
         "assets": {
           "font": {
@@ -751,10 +751,10 @@
             ]
           },
           "css": {
-            "raw": 63054,
-            "gz": 14214,
+            "raw": 58552,
+            "gz": 13151,
             "files": [
-              "dist\\_astro\\Layout.4SgydG0v.css",
+              "dist\\_astro\\Layout.CTu96znw.css",
               "dist\\_astro\\extension.B_pJIz0z.css",
               "dist\\_astro\\markdown.Ba6U73i7.css"
             ]
@@ -770,16 +770,16 @@
           }
         },
         "total": {
-          "raw": 127797,
-          "gz": 50772
+          "raw": 123297,
+          "gz": 49714
         }
       },
       {
         "page": "posts/百无一用是深情不屑一顾最相思/index.html",
         "html": {
-          "raw": 52612,
-          "gz": 22206,
-          "inlineScriptBytes": 6974
+          "raw": 52614,
+          "gz": 22207,
+          "inlineScriptBytes": 6975
         },
         "assets": {
           "font": {
@@ -791,10 +791,10 @@
             ]
           },
           "css": {
-            "raw": 63054,
-            "gz": 14214,
+            "raw": 58552,
+            "gz": 13151,
             "files": [
-              "dist\\_astro\\Layout.4SgydG0v.css",
+              "dist\\_astro\\Layout.CTu96znw.css",
               "dist\\_astro\\extension.B_pJIz0z.css",
               "dist\\_astro\\markdown.Ba6U73i7.css"
             ]
@@ -817,16 +817,16 @@
           }
         },
         "total": {
-          "raw": 159594,
-          "gz": 70317
+          "raw": 155094,
+          "gz": 69255
         }
       },
       {
         "page": "posts/秋天的怀念/index.html",
         "html": {
-          "raw": 21188,
-          "gz": 8757,
-          "inlineScriptBytes": 6974
+          "raw": 21190,
+          "gz": 8759,
+          "inlineScriptBytes": 6975
         },
         "assets": {
           "font": {
@@ -838,10 +838,10 @@
             ]
           },
           "css": {
-            "raw": 63054,
-            "gz": 14214,
+            "raw": 58552,
+            "gz": 13151,
             "files": [
-              "dist\\_astro\\Layout.4SgydG0v.css",
+              "dist\\_astro\\Layout.CTu96znw.css",
               "dist\\_astro\\extension.B_pJIz0z.css",
               "dist\\_astro\\markdown.Ba6U73i7.css"
             ]
@@ -857,16 +857,16 @@
           }
         },
         "total": {
-          "raw": 115184,
-          "gz": 43900
+          "raw": 110684,
+          "gz": 42839
         }
       },
       {
         "page": "posts/红玫瑰与白玫瑰/index.html",
         "html": {
-          "raw": 107362,
-          "gz": 48597,
-          "inlineScriptBytes": 6974
+          "raw": 107364,
+          "gz": 48598,
+          "inlineScriptBytes": 6975
         },
         "assets": {
           "font": {
@@ -878,10 +878,10 @@
             ]
           },
           "css": {
-            "raw": 63054,
-            "gz": 14214,
+            "raw": 58552,
+            "gz": 13151,
             "files": [
-              "dist\\_astro\\Layout.4SgydG0v.css",
+              "dist\\_astro\\Layout.CTu96znw.css",
               "dist\\_astro\\extension.B_pJIz0z.css",
               "dist\\_astro\\markdown.Ba6U73i7.css"
             ]
@@ -897,16 +897,16 @@
           }
         },
         "total": {
-          "raw": 201358,
-          "gz": 83740
+          "raw": 196858,
+          "gz": 82678
         }
       },
       {
         "page": "posts/背影/index.html",
         "html": {
-          "raw": 21905,
-          "gz": 9196,
-          "inlineScriptBytes": 6974
+          "raw": 21907,
+          "gz": 9197,
+          "inlineScriptBytes": 6975
         },
         "assets": {
           "font": {
@@ -918,10 +918,10 @@
             ]
           },
           "css": {
-            "raw": 63054,
-            "gz": 14214,
+            "raw": 58552,
+            "gz": 13151,
             "files": [
-              "dist\\_astro\\Layout.4SgydG0v.css",
+              "dist\\_astro\\Layout.CTu96znw.css",
               "dist\\_astro\\extension.B_pJIz0z.css",
               "dist\\_astro\\markdown.Ba6U73i7.css"
             ]
@@ -937,16 +937,16 @@
           }
         },
         "total": {
-          "raw": 115901,
-          "gz": 44339
+          "raw": 111401,
+          "gz": 43277
         }
       },
       {
         "page": "posts/致恰达耶夫/index.html",
         "html": {
-          "raw": 18883,
-          "gz": 7345,
-          "inlineScriptBytes": 6974
+          "raw": 18885,
+          "gz": 7346,
+          "inlineScriptBytes": 6975
         },
         "assets": {
           "font": {
@@ -958,10 +958,10 @@
             ]
           },
           "css": {
-            "raw": 63054,
-            "gz": 14214,
+            "raw": 58552,
+            "gz": 13151,
             "files": [
-              "dist\\_astro\\Layout.4SgydG0v.css",
+              "dist\\_astro\\Layout.CTu96znw.css",
               "dist\\_astro\\extension.B_pJIz0z.css",
               "dist\\_astro\\markdown.Ba6U73i7.css"
             ]
@@ -977,16 +977,16 @@
           }
         },
         "total": {
-          "raw": 112879,
-          "gz": 42488
+          "raw": 108379,
+          "gz": 41426
         }
       },
       {
         "page": "posts/苦难的精神价值/index.html",
         "html": {
-          "raw": 22679,
-          "gz": 9526,
-          "inlineScriptBytes": 6974
+          "raw": 22681,
+          "gz": 9528,
+          "inlineScriptBytes": 6975
         },
         "assets": {
           "font": {
@@ -998,10 +998,10 @@
             ]
           },
           "css": {
-            "raw": 63054,
-            "gz": 14214,
+            "raw": 58552,
+            "gz": 13151,
             "files": [
-              "dist\\_astro\\Layout.4SgydG0v.css",
+              "dist\\_astro\\Layout.CTu96znw.css",
               "dist\\_astro\\extension.B_pJIz0z.css",
               "dist\\_astro\\markdown.Ba6U73i7.css"
             ]
@@ -1017,16 +1017,16 @@
           }
         },
         "total": {
-          "raw": 116675,
-          "gz": 44669
+          "raw": 112175,
+          "gz": 43608
         }
       },
       {
         "page": "posts/送东阳马生序/index.html",
         "html": {
-          "raw": 20227,
-          "gz": 8319,
-          "inlineScriptBytes": 6974
+          "raw": 20229,
+          "gz": 8320,
+          "inlineScriptBytes": 6975
         },
         "assets": {
           "font": {
@@ -1038,10 +1038,10 @@
             ]
           },
           "css": {
-            "raw": 63054,
-            "gz": 14214,
+            "raw": 58552,
+            "gz": 13151,
             "files": [
-              "dist\\_astro\\Layout.4SgydG0v.css",
+              "dist\\_astro\\Layout.CTu96znw.css",
               "dist\\_astro\\extension.B_pJIz0z.css",
               "dist\\_astro\\markdown.Ba6U73i7.css"
             ]
@@ -1057,16 +1057,16 @@
           }
         },
         "total": {
-          "raw": 114223,
-          "gz": 43462
+          "raw": 109723,
+          "gz": 42400
         }
       },
       {
         "page": "posts/遥远的高三八/index.html",
         "html": {
-          "raw": 60720,
-          "gz": 28969,
-          "inlineScriptBytes": 6974
+          "raw": 60722,
+          "gz": 28970,
+          "inlineScriptBytes": 6975
         },
         "assets": {
           "font": {
@@ -1078,10 +1078,10 @@
             ]
           },
           "css": {
-            "raw": 63054,
-            "gz": 14214,
+            "raw": 58552,
+            "gz": 13151,
             "files": [
-              "dist\\_astro\\Layout.4SgydG0v.css",
+              "dist\\_astro\\Layout.CTu96znw.css",
               "dist\\_astro\\extension.B_pJIz0z.css",
               "dist\\_astro\\markdown.Ba6U73i7.css"
             ]
@@ -1097,16 +1097,16 @@
           }
         },
         "total": {
-          "raw": 154716,
-          "gz": 64112
+          "raw": 150216,
+          "gz": 63050
         }
       },
       {
         "page": "tags/index.html",
         "html": {
-          "raw": 26699,
-          "gz": 7315,
-          "inlineScriptBytes": 6389
+          "raw": 26702,
+          "gz": 7316,
+          "inlineScriptBytes": 6390
         },
         "assets": {
           "font": {
@@ -1120,10 +1120,10 @@
             ]
           },
           "css": {
-            "raw": 40953,
-            "gz": 9034,
+            "raw": 36451,
+            "gz": 7971,
             "files": [
-              "dist\\_astro\\Layout.4SgydG0v.css"
+              "dist\\_astro\\Layout.CTu96znw.css"
             ]
           },
           "js": {
@@ -1137,16 +1137,16 @@
           }
         },
         "total": {
-          "raw": 116090,
-          "gz": 54820
+          "raw": 111591,
+          "gz": 53758
         }
       },
       {
         "page": "tags/史蒂芬·茨威格/index.html",
         "html": {
-          "raw": 30172,
-          "gz": 7723,
-          "inlineScriptBytes": 6389
+          "raw": 30175,
+          "gz": 7725,
+          "inlineScriptBytes": 6390
         },
         "assets": {
           "font": {
@@ -1160,10 +1160,10 @@
             ]
           },
           "css": {
-            "raw": 40953,
-            "gz": 9034,
+            "raw": 36451,
+            "gz": 7971,
             "files": [
-              "dist\\_astro\\Layout.4SgydG0v.css"
+              "dist\\_astro\\Layout.CTu96znw.css"
             ]
           },
           "js": {
@@ -1177,16 +1177,16 @@
           }
         },
         "total": {
-          "raw": 119563,
-          "gz": 55228
+          "raw": 115064,
+          "gz": 54167
         }
       },
       {
         "page": "tags/史铁生/index.html",
         "html": {
-          "raw": 36312,
-          "gz": 7927,
-          "inlineScriptBytes": 6389
+          "raw": 36315,
+          "gz": 7928,
+          "inlineScriptBytes": 6390
         },
         "assets": {
           "font": {
@@ -1200,10 +1200,10 @@
             ]
           },
           "css": {
-            "raw": 40953,
-            "gz": 9034,
+            "raw": 36451,
+            "gz": 7971,
             "files": [
-              "dist\\_astro\\Layout.4SgydG0v.css"
+              "dist\\_astro\\Layout.CTu96znw.css"
             ]
           },
           "js": {
@@ -1217,16 +1217,16 @@
           }
         },
         "total": {
-          "raw": 125703,
-          "gz": 55432
+          "raw": 121204,
+          "gz": 54370
         }
       },
       {
         "page": "tags/周国平/index.html",
         "html": {
-          "raw": 33299,
-          "gz": 7841,
-          "inlineScriptBytes": 6389
+          "raw": 33302,
+          "gz": 7842,
+          "inlineScriptBytes": 6390
         },
         "assets": {
           "font": {
@@ -1240,10 +1240,10 @@
             ]
           },
           "css": {
-            "raw": 40953,
-            "gz": 9034,
+            "raw": 36451,
+            "gz": 7971,
             "files": [
-              "dist\\_astro\\Layout.4SgydG0v.css"
+              "dist\\_astro\\Layout.CTu96znw.css"
             ]
           },
           "js": {
@@ -1257,16 +1257,16 @@
           }
         },
         "total": {
-          "raw": 122690,
-          "gz": 55346
+          "raw": 118191,
+          "gz": 54284
         }
       },
       {
         "page": "tags/孔庆东/index.html",
         "html": {
-          "raw": 30013,
-          "gz": 7669,
-          "inlineScriptBytes": 6389
+          "raw": 30016,
+          "gz": 7670,
+          "inlineScriptBytes": 6390
         },
         "assets": {
           "font": {
@@ -1280,10 +1280,10 @@
             ]
           },
           "css": {
-            "raw": 40953,
-            "gz": 9034,
+            "raw": 36451,
+            "gz": 7971,
             "files": [
-              "dist\\_astro\\Layout.4SgydG0v.css"
+              "dist\\_astro\\Layout.CTu96znw.css"
             ]
           },
           "js": {
@@ -1297,16 +1297,16 @@
           }
         },
         "total": {
-          "raw": 119404,
-          "gz": 55174
+          "raw": 114905,
+          "gz": 54112
         }
       },
       {
         "page": "tags/宋濂/index.html",
         "html": {
-          "raw": 29991,
-          "gz": 7663,
-          "inlineScriptBytes": 6389
+          "raw": 29994,
+          "gz": 7664,
+          "inlineScriptBytes": 6390
         },
         "assets": {
           "font": {
@@ -1320,10 +1320,10 @@
             ]
           },
           "css": {
-            "raw": 40953,
-            "gz": 9034,
+            "raw": 36451,
+            "gz": 7971,
             "files": [
-              "dist\\_astro\\Layout.4SgydG0v.css"
+              "dist\\_astro\\Layout.CTu96znw.css"
             ]
           },
           "js": {
@@ -1337,16 +1337,16 @@
           }
         },
         "total": {
-          "raw": 119382,
-          "gz": 55168
+          "raw": 114883,
+          "gz": 54106
         }
       },
       {
         "page": "tags/尤里·纳吉宾/index.html",
         "html": {
-          "raw": 30092,
-          "gz": 7704,
-          "inlineScriptBytes": 6389
+          "raw": 30095,
+          "gz": 7701,
+          "inlineScriptBytes": 6390
         },
         "assets": {
           "font": {
@@ -1360,10 +1360,10 @@
             ]
           },
           "css": {
-            "raw": 40953,
-            "gz": 9034,
+            "raw": 36451,
+            "gz": 7971,
             "files": [
-              "dist\\_astro\\Layout.4SgydG0v.css"
+              "dist\\_astro\\Layout.CTu96znw.css"
             ]
           },
           "js": {
@@ -1377,16 +1377,16 @@
           }
         },
         "total": {
-          "raw": 119483,
-          "gz": 55209
+          "raw": 114984,
+          "gz": 54143
         }
       },
       {
         "page": "tags/张爱玲/index.html",
         "html": {
-          "raw": 30044,
-          "gz": 7662,
-          "inlineScriptBytes": 6389
+          "raw": 30047,
+          "gz": 7663,
+          "inlineScriptBytes": 6390
         },
         "assets": {
           "font": {
@@ -1400,10 +1400,10 @@
             ]
           },
           "css": {
-            "raw": 40953,
-            "gz": 9034,
+            "raw": 36451,
+            "gz": 7971,
             "files": [
-              "dist\\_astro\\Layout.4SgydG0v.css"
+              "dist\\_astro\\Layout.CTu96znw.css"
             ]
           },
           "js": {
@@ -1417,16 +1417,16 @@
           }
         },
         "total": {
-          "raw": 119435,
-          "gz": 55167
+          "raw": 114936,
+          "gz": 54105
         }
       },
       {
         "page": "tags/徐可加/index.html",
         "html": {
-          "raw": 29887,
-          "gz": 7627,
-          "inlineScriptBytes": 6389
+          "raw": 29890,
+          "gz": 7626,
+          "inlineScriptBytes": 6390
         },
         "assets": {
           "font": {
@@ -1440,10 +1440,10 @@
             ]
           },
           "css": {
-            "raw": 40953,
-            "gz": 9034,
+            "raw": 36451,
+            "gz": 7971,
             "files": [
-              "dist\\_astro\\Layout.4SgydG0v.css"
+              "dist\\_astro\\Layout.CTu96znw.css"
             ]
           },
           "js": {
@@ -1457,16 +1457,16 @@
           }
         },
         "total": {
-          "raw": 119278,
-          "gz": 55132
+          "raw": 114779,
+          "gz": 54068
         }
       },
       {
         "page": "tags/摘抄/index.html",
         "html": {
-          "raw": 33621,
-          "gz": 7837,
-          "inlineScriptBytes": 6389
+          "raw": 33624,
+          "gz": 7836,
+          "inlineScriptBytes": 6390
         },
         "assets": {
           "font": {
@@ -1480,10 +1480,10 @@
             ]
           },
           "css": {
-            "raw": 40953,
-            "gz": 9034,
+            "raw": 36451,
+            "gz": 7971,
             "files": [
-              "dist\\_astro\\Layout.4SgydG0v.css"
+              "dist\\_astro\\Layout.CTu96znw.css"
             ]
           },
           "js": {
@@ -1497,16 +1497,16 @@
           }
         },
         "total": {
-          "raw": 123012,
-          "gz": 55342
+          "raw": 118513,
+          "gz": 54278
         }
       },
       {
         "page": "tags/文哲/index.html",
         "html": {
-          "raw": 100918,
+          "raw": 100921,
           "gz": 11023,
-          "inlineScriptBytes": 6389
+          "inlineScriptBytes": 6390
         },
         "assets": {
           "font": {
@@ -1520,10 +1520,10 @@
             ]
           },
           "css": {
-            "raw": 40953,
-            "gz": 9034,
+            "raw": 36451,
+            "gz": 7971,
             "files": [
-              "dist\\_astro\\Layout.4SgydG0v.css"
+              "dist\\_astro\\Layout.CTu96znw.css"
             ]
           },
           "js": {
@@ -1537,16 +1537,16 @@
           }
         },
         "total": {
-          "raw": 190309,
-          "gz": 58528
+          "raw": 185810,
+          "gz": 57465
         }
       },
       {
         "page": "tags/普希金/index.html",
         "html": {
-          "raw": 29978,
-          "gz": 7656,
-          "inlineScriptBytes": 6389
+          "raw": 29981,
+          "gz": 7657,
+          "inlineScriptBytes": 6390
         },
         "assets": {
           "font": {
@@ -1560,10 +1560,10 @@
             ]
           },
           "css": {
-            "raw": 40953,
-            "gz": 9034,
+            "raw": 36451,
+            "gz": 7971,
             "files": [
-              "dist\\_astro\\Layout.4SgydG0v.css"
+              "dist\\_astro\\Layout.CTu96znw.css"
             ]
           },
           "js": {
@@ -1577,16 +1577,16 @@
           }
         },
         "total": {
-          "raw": 119369,
-          "gz": 55161
+          "raw": 114870,
+          "gz": 54099
         }
       },
       {
         "page": "tags/朱自清/index.html",
         "html": {
-          "raw": 32958,
-          "gz": 7746,
-          "inlineScriptBytes": 6389
+          "raw": 32961,
+          "gz": 7747,
+          "inlineScriptBytes": 6390
         },
         "assets": {
           "font": {
@@ -1600,10 +1600,10 @@
             ]
           },
           "css": {
-            "raw": 40953,
-            "gz": 9034,
+            "raw": 36451,
+            "gz": 7971,
             "files": [
-              "dist\\_astro\\Layout.4SgydG0v.css"
+              "dist\\_astro\\Layout.CTu96znw.css"
             ]
           },
           "js": {
@@ -1617,16 +1617,16 @@
           }
         },
         "total": {
-          "raw": 122349,
-          "gz": 55251
+          "raw": 117850,
+          "gz": 54189
         }
       },
       {
         "page": "tags/查尔斯·狄更斯/index.html",
         "html": {
-          "raw": 30147,
-          "gz": 7719,
-          "inlineScriptBytes": 6389
+          "raw": 30150,
+          "gz": 7720,
+          "inlineScriptBytes": 6390
         },
         "assets": {
           "font": {
@@ -1640,10 +1640,10 @@
             ]
           },
           "css": {
-            "raw": 40953,
-            "gz": 9034,
+            "raw": 36451,
+            "gz": 7971,
             "files": [
-              "dist\\_astro\\Layout.4SgydG0v.css"
+              "dist\\_astro\\Layout.CTu96znw.css"
             ]
           },
           "js": {
@@ -1657,16 +1657,16 @@
           }
         },
         "total": {
-          "raw": 119538,
-          "gz": 55224
+          "raw": 115039,
+          "gz": 54162
         }
       },
       {
         "page": "tags/瞿秋白/index.html",
         "html": {
-          "raw": 29949,
-          "gz": 7645,
-          "inlineScriptBytes": 6389
+          "raw": 29952,
+          "gz": 7647,
+          "inlineScriptBytes": 6390
         },
         "assets": {
           "font": {
@@ -1680,10 +1680,10 @@
             ]
           },
           "css": {
-            "raw": 40953,
-            "gz": 9034,
+            "raw": 36451,
+            "gz": 7971,
             "files": [
-              "dist\\_astro\\Layout.4SgydG0v.css"
+              "dist\\_astro\\Layout.CTu96znw.css"
             ]
           },
           "js": {
@@ -1697,16 +1697,16 @@
           }
         },
         "total": {
-          "raw": 119340,
-          "gz": 55150
+          "raw": 114841,
+          "gz": 54089
         }
       },
       {
         "page": "tags/苏珊·桑塔格/index.html",
         "html": {
-          "raw": 30028,
-          "gz": 7678,
-          "inlineScriptBytes": 6389
+          "raw": 30031,
+          "gz": 7680,
+          "inlineScriptBytes": 6390
         },
         "assets": {
           "font": {
@@ -1720,10 +1720,10 @@
             ]
           },
           "css": {
-            "raw": 40953,
-            "gz": 9034,
+            "raw": 36451,
+            "gz": 7971,
             "files": [
-              "dist\\_astro\\Layout.4SgydG0v.css"
+              "dist\\_astro\\Layout.CTu96znw.css"
             ]
           },
           "js": {
@@ -1737,16 +1737,16 @@
           }
         },
         "total": {
-          "raw": 119419,
-          "gz": 55183
+          "raw": 114920,
+          "gz": 54122
         }
       },
       {
         "page": "tags/郁达夫/index.html",
         "html": {
-          "raw": 29947,
-          "gz": 7649,
-          "inlineScriptBytes": 6389
+          "raw": 29950,
+          "gz": 7650,
+          "inlineScriptBytes": 6390
         },
         "assets": {
           "font": {
@@ -1760,10 +1760,10 @@
             ]
           },
           "css": {
-            "raw": 40953,
-            "gz": 9034,
+            "raw": 36451,
+            "gz": 7971,
             "files": [
-              "dist\\_astro\\Layout.4SgydG0v.css"
+              "dist\\_astro\\Layout.CTu96znw.css"
             ]
           },
           "js": {
@@ -1777,16 +1777,16 @@
           }
         },
         "total": {
-          "raw": 119338,
-          "gz": 55154
+          "raw": 114839,
+          "gz": 54092
         }
       },
       {
         "page": "tags/钱理群/index.html",
         "html": {
-          "raw": 33616,
-          "gz": 7921,
-          "inlineScriptBytes": 6389
+          "raw": 33619,
+          "gz": 7922,
+          "inlineScriptBytes": 6390
         },
         "assets": {
           "font": {
@@ -1800,10 +1800,10 @@
             ]
           },
           "css": {
-            "raw": 40953,
-            "gz": 9034,
+            "raw": 36451,
+            "gz": 7971,
             "files": [
-              "dist\\_astro\\Layout.4SgydG0v.css"
+              "dist\\_astro\\Layout.CTu96znw.css"
             ]
           },
           "js": {
@@ -1817,16 +1817,16 @@
           }
         },
         "total": {
-          "raw": 123007,
-          "gz": 55426
+          "raw": 118508,
+          "gz": 54364
         }
       },
       {
         "page": "tags/鲁迅/index.html",
         "html": {
-          "raw": 29898,
-          "gz": 7632,
-          "inlineScriptBytes": 6389
+          "raw": 29901,
+          "gz": 7631,
+          "inlineScriptBytes": 6390
         },
         "assets": {
           "font": {
@@ -1840,10 +1840,10 @@
             ]
           },
           "css": {
-            "raw": 40953,
-            "gz": 9034,
+            "raw": 36451,
+            "gz": 7971,
             "files": [
-              "dist\\_astro\\Layout.4SgydG0v.css"
+              "dist\\_astro\\Layout.CTu96znw.css"
             ]
           },
           "js": {
@@ -1857,8 +1857,8 @@
           }
         },
         "total": {
-          "raw": 119289,
-          "gz": 55137
+          "raw": 114790,
+          "gz": 54073
         }
       }
     ]
@@ -3314,15 +3314,15 @@
   },
   "deployWeight": {
     "summary": {
-      "totalBytes": 3478718,
-      "fileCount": 107,
+      "totalBytes": 3489032,
+      "fileCount": 109,
       "byType": {
-        "html": 1721490,
+        "html": 1721602,
         "other": 1080140,
         "font": 50040,
-        "image": 542225,
+        "image": 556929,
         "js": 21769,
-        "css": 63054
+        "css": 58552
       },
       "probes": {
         "mode": "sans",
@@ -3373,52 +3373,52 @@
       },
       {
         "file": "posts/红玫瑰与白玫瑰/index.html",
-        "bytes": 107362,
+        "bytes": 107364,
         "type": "html"
       },
       {
         "file": "posts/一个陌生女人的来信/index.html",
-        "bytes": 107212,
+        "bytes": 107214,
         "type": "html"
       },
       {
         "file": "index.html",
-        "bytes": 102387,
+        "bytes": 102390,
         "type": "html"
       },
       {
         "file": "tags/文哲/index.html",
-        "bytes": 100918,
+        "bytes": 100921,
         "type": "html"
       },
       {
         "file": "posts/多余的话/index.html",
-        "bytes": 69435,
+        "bytes": 69437,
         "type": "html"
       },
       {
         "file": "posts/optimism-and-pessimism-are-both-human-self-deception/index.html",
-        "bytes": 63607,
+        "bytes": 63609,
         "type": "html"
       },
       {
         "file": "posts/遥远的高三八/index.html",
-        "bytes": 60720,
+        "bytes": 60722,
         "type": "html"
       },
       {
         "file": "posts/百无一用是深情不屑一顾最相思/index.html",
-        "bytes": 52612,
+        "bytes": 52614,
         "type": "html"
       },
       {
         "file": "posts/我二十一岁那年/index.html",
-        "bytes": 45608,
+        "bytes": 45610,
         "type": "html"
       },
       {
         "file": "posts/大卫科波菲尔节选/index.html",
-        "bytes": 44788,
+        "bytes": 44790,
         "type": "html"
       }
     ]
