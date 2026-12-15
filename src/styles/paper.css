@@ -1,126 +1,73 @@
-/* [v1.0.29 纸质感] 仿纸质阅读背景（参考：小红书「阅读背景⁹⁰·仿纸质背景」一类的仿纸底图）
+/* [v1.0.29 纸质感] 仿纸质阅读背景：一张实拍纸纹做成的无缝小瓦片，平铺在 body 上。
  *
- * 分三块，画序从下到上：
- *   画布 = html 背景色：只露在滚动条槽里，调成「纸面的平均色」（原因见下）；
- *   纸   = body 背景：不透明的纸色（config.ts 的 color.*.background）+ 五张平铺的内联 SVG 纹理，随文档滚动；
- *   光   = body::before 定位层：云斑、暗角、顶部受光三组渐变，按视口定位。
+ *   纸 = body 背景：paper-tile-light.webp / paper-tile-dark.webp，384×384，随文档滚动。
+ *   瓦片的均值色就是 config.ts 的 color.*.background，所以画布（html 的纸色）只在滚动条槽里露出来时也看不出边界。
  *
- * 纹理挂 body 而不挂 html：根元素背景一旦带图，Chrome 的 GPU 进程会多占一大块光栅内存——261215 实测（本机 Chrome 156、
- * 硬件 GPU，臂顺序随机、每臂 8 个样本）1440×900 视口下挂 html 是 +51~56MB，挂 body 是 +16MB；390×844@3 是 +11MB 对 +6MB。
- * 代价是滚动条槽（scrollbar-gutter: stable 给 html 预留的那条）只有画布背景画得到，body 的纹理进不去。三个配套：
- *   · 画布底色调到纸面叠完纹理与光层后的整屏平均色，这条 10px 的槽就与旁边的纸面同亮度。比例取「槽与相邻纸面的均值差」
- *     在屏幕上下两半的折中（261215 实测 1440×900：浅色相邻纸面上半 #eee9da、下半 #e8e2d4，取 3.4% 黑后两半各差约 3 级，
- *     落在纹理自身约 3.5 级的噪声以内；暗色上半 #26221d、下半 #211d18，取 2.2% 白）。只按上半屏配色会让下半屏差到 5 级以上。
- *     改纹理强度、光层或配色后要重量这两个比例。
- *     浏览器不认 color-mix 时这条声明被忽略，槽回落成纯纸色，只是右边缘多一条 10px 的浅边。
- *   · body 要撑满画布，否则短页面（/about、404）的纹理会在半屏处断掉：display: flow-root 让子元素的外边距不再穿透 body
- *     （首屏容器的 my-20 原本塌到 body 外面，body 只剩三百多像素高）；min-height 让内容不足一屏时也占满视口
- *     （svh 取移动端地址栏展开时的高度，避免多出一段可滚动区域）。
- *   · body 铺不透明纸色会盖住画在它下面的层，所以光层挪进 body 自己的层叠上下文（isolation: isolate + body::before）。
- * 光层不能做成背景渐变直接铺在 body 上，也不能挂在 html 上用 100% 100% 定尺寸——桌面端短页面的根元素只有三百多像素高，
- * 图会被压进根盒子、画布其余部分只剩底色，留下一条硬边（261215 原型期实测）。
+ * 挂 body 而不挂 html：根元素背景一旦带图，Chrome 的 GPU 进程会多占一大块光栅内存（261215 本机 Chrome 156 实测，
+ * 1440×900 视口下约 50MB，挂 body 约 16MB）。body 因此要撑满画布，否则短页面（/about、404）的纹理会在半屏处断掉：
+ * 首屏容器的 my-20 外边距原本塌到 body 外面，body 只剩三百多像素高——display: flow-root 让外边距留在 body 里，
+ * min-height 让内容不足一屏时也占满视口（svh 取移动端地址栏展开时的高度，避免多出一段可滚动区域）。
  *
- * 零请求、零二进制：五张纹理合计约 3.4KB 源码，并进 Layout 的 CSS 走 immutable 缓存。
- * 纹理瓦片在 paper-tiles.css，由 scripts/gen-paper-texture.mjs 生成（勿手改）：
- *   --paper-grain    颗粒  256×256   各向同性 fractalNoise，opacity 0.11
- *   --paper-fiber    帘纹  512×128   各向异性 fractalNoise（x 0.011 / y 0.42），opacity 0.05
- *   --paper-show-a   透印  196×504   伪文字条 + 高斯模糊，opacity 0.025，行距 28
- *   --paper-show-b   透印  228×570   同上另一张，行距 30；与 a 尺寸互质，叠出不重复的「背面文字」
- * 关掉某层：从下面两处 background-image 里删掉对应变量。逐层参数、配色备选与对比度实测见 note/paper-texture.md。
+ * 瓦片按设备像素显示：瓦片是 384px 见方，DPR 越高 background-size 越小，颗粒在各档 DPR 下都约 1~2 个设备像素。
+ * 瓦片由 scripts/gen-paper-tile.mjs 从 scripts/paper/source.webp 生成（勿手改），换纸色后重跑。
  * 总开关：src/config.ts 的 themeConfig.global.paper（false 时只剩纸色，无纹理）。 */
-@import './paper-tiles.css';
-
-/* 画布 >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> */
-
-html.paper {
-  background-color: color-mix(in srgb, black 3.4%, oklch(var(--un-preset-theme-colors-background) / 1));
-}
-
-html.paper.dark {
-  background-color: color-mix(in srgb, white 2.2%, oklch(var(--un-preset-theme-colors-background) / 1));
-}
 
 /* 纸纹 >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> */
 
 html.paper body {
-  /* body 是层叠上下文：光层（body::before，负 z-index）才画在纸面之上、正文之下 */
-  isolation: isolate;
-  /* 铺不透明纸色盖住画布 */
-  background-color: oklch(var(--un-preset-theme-colors-background) / 1);
   display: flow-root;
   min-height: 100vh;
   min-height: 100svh;
-  /* 透印在最上：它是「背面文字」，不该被颗粒和纤维压住 */
-  background-image: var(--paper-show-a), var(--paper-show-b), var(--paper-fiber), var(--paper-grain);
+  background-image: url('./paper-tile-light.webp');
+  background-size: 384px;
 }
 
-/* 暗色 = 深色纸：墨迹透印在深色纸上不可见，故不做，只留颗粒与帘纹 */
 html.paper.dark body {
-  background-image: var(--paper-fiber), var(--paper-grain);
+  background-image: url('./paper-tile-dark.webp');
 }
 
-/* 光层 >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> */
-
-html.paper body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  /* 负 z-index：在 body 的层叠上下文里画在纸面之上、正文之下；不拦截指针 */
-  z-index: -1;
-  pointer-events: none;
-  /* 云斑（纸浆浓淡不匀，三团）+ 暗角 + 顶部受光 / 底部压暗。
-     云斑用黑：浅色纸上浓处更暗；暗色纸上改为提亮（见 html.paper.dark body::before） */
-  background-image:
-    radial-gradient(ellipse 70% 45% at 22% 12%, rgb(0 0 0 / 0.015), transparent 100%),
-    radial-gradient(ellipse 55% 38% at 84% 46%, rgb(0 0 0 / 0.012), transparent 100%),
-    radial-gradient(ellipse 80% 50% at 40% 88%, rgb(0 0 0 / 0.015), transparent 100%),
-    radial-gradient(ellipse 115% 80% at 50% 42%, transparent 68%, rgb(0 0 0 / 0.05) 100%),
-    linear-gradient(to bottom, rgb(255 255 255 / 0.06), rgb(255 255 255 / 0) 640px, rgb(0 0 0 / 0) 62%, rgb(0 0 0 / 0.04));
+@media (min-resolution: 1.5dppx) {
+  html.paper body {
+    background-size: 256px;
+  }
 }
-html.paper.dark body::before {
-  background-image:
-    radial-gradient(ellipse 70% 45% at 22% 12%, rgb(255 255 255 / 0.015), transparent 100%),
-    radial-gradient(ellipse 55% 38% at 84% 46%, rgb(255 255 255 / 0.012), transparent 100%),
-    radial-gradient(ellipse 80% 50% at 40% 88%, rgb(255 255 255 / 0.015), transparent 100%),
-    radial-gradient(ellipse 115% 80% at 50% 42%, transparent 68%, rgb(0 0 0 / 0.05) 100%),
-    linear-gradient(to bottom, rgb(255 255 255 / 0.04), rgb(255 255 255 / 0) 640px, rgb(0 0 0 / 0) 62%, rgb(0 0 0 / 0.04));
+
+@media (min-resolution: 2dppx) {
+  html.paper body {
+    background-size: 192px;
+  }
+}
+
+@media (min-resolution: 3dppx) {
+  html.paper body {
+    background-size: 128px;
+  }
 }
 
 /* 无障碍与打印 >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> */
 
-/* 高对比偏好：纹理与光层全部撤掉，只留纸色；画布也回到纯纸色（槽与纸面本来就同色了） */
+/* 高对比偏好：纹理撤掉，只留纸色 */
 @media (prefers-contrast: more) {
-  html.paper,
-  html.paper.dark {
-    background-color: oklch(var(--un-preset-theme-colors-background) / 1);
-  }
   html.paper body,
   html.paper.dark body {
     background-image: none;
-  }
-  html.paper body::before {
-    display: none;
   }
 }
 
 /* 打印：白纸黑字（暗色模式下打印原本就是浅字落在白纸上，一并修正）。
    选择器用 :root.paper 提高特异性，压过 UnoCSS 注入的 html:not(.dark) / html.dark 变量；
-   body 还原成默认流（取消 flow-root 与视口最小高度），不留纹理与光层。 */
+   body 还原成默认流（取消 flow-root 与视口最小高度），不留纹理。 */
 @media print {
   :root.paper,
   :root.paper.dark {
     --un-preset-theme-colors-background: 100% 0 0;
     --un-preset-theme-colors-primary: 5% 0.01 62;
     --un-preset-theme-colors-secondary: 20% 0.01 62;
-    background-color: oklch(100% 0 0);
   }
   :root.paper body,
   :root.paper.dark body {
     display: block;
     min-height: 0;
     background-image: none;
-  }
-  :root.paper body::before {
-    display: none;
   }
 }
