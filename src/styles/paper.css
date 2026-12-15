@@ -8,8 +8,10 @@
  * 纹理挂 body 而不挂 html：根元素背景一旦带图，Chrome 的 GPU 进程会多占一大块光栅内存——261215 实测（本机 Chrome 156、
  * 硬件 GPU，臂顺序随机、每臂 8 个样本）1440×900 视口下挂 html 是 +51~56MB，挂 body 是 +16MB；390×844@3 是 +11MB 对 +6MB。
  * 代价是滚动条槽（scrollbar-gutter: stable 给 html 预留的那条）只有画布背景画得到，body 的纹理进不去。三个配套：
- *   · 画布底色调到纸面叠完纹理与光层后的平均色，这条 10px 的槽就与旁边的纸面同亮度（261215 实测：浅色相邻纸面均值
- *     #eee9da，比纸色 #f4eede 暗 2.4%；暗色 #26221d，比 #1f1b16 亮 3.2%）。改纹理强度、光层或配色后要重量这两个比例。
+ *   · 画布底色调到纸面叠完纹理与光层后的整屏平均色，这条 10px 的槽就与旁边的纸面同亮度。比例取「槽与相邻纸面的均值差」
+ *     在屏幕上下两半的折中（261215 实测 1440×900：浅色相邻纸面上半 #eee9da、下半 #e8e2d4，取 3.4% 黑后两半各差约 3 级，
+ *     落在纹理自身约 3.5 级的噪声以内；暗色上半 #26221d、下半 #211d18，取 2.2% 白）。只按上半屏配色会让下半屏差到 5 级以上。
+ *     改纹理强度、光层或配色后要重量这两个比例。
  *     浏览器不认 color-mix 时这条声明被忽略，槽回落成纯纸色，只是右边缘多一条 10px 的浅边。
  *   · body 要撑满画布，否则短页面（/about、404）的纹理会在半屏处断掉：display: flow-root 让子元素的外边距不再穿透 body
  *     （首屏容器的 my-20 原本塌到 body 外面，body 只剩三百多像素高）；min-height 让内容不足一屏时也占满视口
@@ -31,11 +33,11 @@
 /* 画布 >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> */
 
 html.paper {
-  background-color: color-mix(in srgb, black 2.4%, oklch(var(--un-preset-theme-colors-background) / 1));
+  background-color: color-mix(in srgb, black 3.4%, oklch(var(--un-preset-theme-colors-background) / 1));
 }
 
 html.paper.dark {
-  background-color: color-mix(in srgb, white 3.2%, oklch(var(--un-preset-theme-colors-background) / 1));
+  background-color: color-mix(in srgb, white 2.2%, oklch(var(--un-preset-theme-colors-background) / 1));
 }
 
 /* 纸纹 >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> */
