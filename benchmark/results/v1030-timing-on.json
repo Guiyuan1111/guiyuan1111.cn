@@ -1,0 +1,1454 @@
+{
+  "dist": "dist",
+  "date": "2026-12-16T11:08:44.009Z",
+  "summary": {
+    "pages": 44,
+    "medianFcpMs": 48,
+    "medianLcpMs": 48,
+    "medianDclMs": 45,
+    "medianLoadMs": 45,
+    "medianTransferKB": 168.7,
+    "worstLcp": {
+      "page": "posts/一个陌生女人的来信/index.html",
+      "fcpMs": 360,
+      "lcpMs": 360,
+      "dclMs": 466,
+      "loadMs": 467,
+      "transferKB": 497,
+      "requests": 12,
+      "wireWithPrefetchKB": 497,
+      "topUrls": [
+        {
+          "url": "/fonts/fzshusong-pages/6ed8cc4cc40de568.woff2",
+          "kb": 291.2
+        },
+        {
+          "url": "/posts/%E4%B8%80%E4%B8%AA%E9%99%8C%E7%94%9F%E5%A5%B3%E4%BA%BA%E7%9A%84%E6%9D%A5%E4%BF%A1/index.html",
+          "kb": 105.1
+        },
+        {
+          "url": "/_astro/Layout.SFf_dInH.css",
+          "kb": 35.9
+        },
+        {
+          "url": "/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BxdNd8bP.js",
+          "kb": 13.5
+        },
+        {
+          "url": "/_astro/extension.B_pJIz0z.css",
+          "kb": 12.3
+        }
+      ]
+    }
+  },
+  "pages": [
+    {
+      "page": "about/index.html",
+      "fcpMs": 148,
+      "lcpMs": 148,
+      "dclMs": 150,
+      "loadMs": 151,
+      "transferKB": 136.4,
+      "requests": 13,
+      "wireWithPrefetchKB": 284.1,
+      "topUrls": [
+        {
+          "url": "/",
+          "kb": 100.2
+        },
+        {
+          "url": "/_astro/Layout.SFf_dInH.css",
+          "kb": 35.9
+        },
+        {
+          "url": "/tags/",
+          "kb": 26.3
+        },
+        {
+          "url": "/about/index.html",
+          "kb": 18.3
+        },
+        {
+          "url": "/about/",
+          "kb": 18.3
+        }
+      ]
+    },
+    {
+      "page": "index.html",
+      "fcpMs": 60,
+      "lcpMs": 60,
+      "dclMs": 54,
+      "loadMs": 55,
+      "transferKB": 206,
+      "requests": 12,
+      "wireWithPrefetchKB": 440.2,
+      "topUrls": [
+        {
+          "url": "/index.html",
+          "kb": 100.2
+        },
+        {
+          "url": "/",
+          "kb": 100.2
+        },
+        {
+          "url": "/posts/%E6%88%91%E4%BA%8C%E5%8D%81%E4%B8%80%E5%B2%81%E9%82%A3%E5%B9%B4/",
+          "kb": 44.9
+        },
+        {
+          "url": "/_astro/Layout.SFf_dInH.css",
+          "kb": 35.9
+        },
+        {
+          "url": "/tags/",
+          "kb": 26.3
+        }
+      ]
+    },
+    {
+      "page": "posts/optimism-and-pessimism-are-both-human-self-deception/index.html",
+      "fcpMs": 304,
+      "lcpMs": 304,
+      "dclMs": 286,
+      "loadMs": 287,
+      "transferKB": 389.1,
+      "requests": 12,
+      "wireWithPrefetchKB": 389.1,
+      "topUrls": [
+        {
+          "url": "/fonts/fzshusong-pages/6d25e3a42bd42e1b.woff2",
+          "kb": 226
+        },
+        {
+          "url": "/posts/optimism-and-pessimism-are-both-human-self-deception/index.html",
+          "kb": 62.5
+        },
+        {
+          "url": "/_astro/Layout.SFf_dInH.css",
+          "kb": 35.9
+        },
+        {
+          "url": "/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BxdNd8bP.js",
+          "kb": 13.5
+        },
+        {
+          "url": "/_astro/extension.B_pJIz0z.css",
+          "kb": 12.3
+        }
+      ]
+    },
+    {
+      "page": "posts/一个陌生女人的来信/index.html",
+      "fcpMs": 360,
+      "lcpMs": 360,
+      "dclMs": 466,
+      "loadMs": 467,
+      "transferKB": 497,
+      "requests": 12,
+      "wireWithPrefetchKB": 497,
+      "topUrls": [
+        {
+          "url": "/fonts/fzshusong-pages/6ed8cc4cc40de568.woff2",
+          "kb": 291.2
+        },
+        {
+          "url": "/posts/%E4%B8%80%E4%B8%AA%E9%99%8C%E7%94%9F%E5%A5%B3%E4%BA%BA%E7%9A%84%E6%9D%A5%E4%BF%A1/index.html",
+          "kb": 105.1
+        },
+        {
+          "url": "/_astro/Layout.SFf_dInH.css",
+          "kb": 35.9
+        },
+        {
+          "url": "/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BxdNd8bP.js",
+          "kb": 13.5
+        },
+        {
+          "url": "/_astro/extension.B_pJIz0z.css",
+          "kb": 12.3
+        }
+      ]
+    },
+    {
+      "page": "posts/加缪的日记/index.html",
+      "fcpMs": 132,
+      "lcpMs": 132,
+      "dclMs": 119,
+      "loadMs": 120,
+      "transferKB": 284.1,
+      "requests": 12,
+      "wireWithPrefetchKB": 284.1,
+      "topUrls": [
+        {
+          "url": "/fonts/fzshusong-pages/222be72bb45e31f4.woff2",
+          "kb": 146.6
+        },
+        {
+          "url": "/posts/%E5%8A%A0%E7%BC%AA%E7%9A%84%E6%97%A5%E8%AE%B0/index.html",
+          "kb": 36.7
+        },
+        {
+          "url": "/_astro/Layout.SFf_dInH.css",
+          "kb": 35.9
+        },
+        {
+          "url": "/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BxdNd8bP.js",
+          "kb": 13.5
+        },
+        {
+          "url": "/_astro/extension.B_pJIz0z.css",
+          "kb": 12.3
+        }
+      ]
+    },
+    {
+      "page": "posts/匆匆/index.html",
+      "fcpMs": 48,
+      "lcpMs": 48,
+      "dclMs": 53,
+      "loadMs": 54,
+      "transferKB": 154.6,
+      "requests": 12,
+      "wireWithPrefetchKB": 154.6,
+      "topUrls": [
+        {
+          "url": "/_astro/Layout.SFf_dInH.css",
+          "kb": 35.9
+        },
+        {
+          "url": "/fonts/fzshusong-pages/fb0d26b174640714.woff2",
+          "kb": 34.2
+        },
+        {
+          "url": "/posts/%E5%8C%86%E5%8C%86/index.html",
+          "kb": 19.7
+        },
+        {
+          "url": "/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BxdNd8bP.js",
+          "kb": 13.5
+        },
+        {
+          "url": "/_astro/extension.B_pJIz0z.css",
+          "kb": 12.3
+        }
+      ]
+    },
+    {
+      "page": "posts/合欢树/index.html",
+      "fcpMs": 36,
+      "lcpMs": 36,
+      "dclMs": 26,
+      "loadMs": 28,
+      "transferKB": 191.4,
+      "requests": 12,
+      "wireWithPrefetchKB": 191.4,
+      "topUrls": [
+        {
+          "url": "/fonts/fzshusong-pages/863c033628238e27.woff2",
+          "kb": 67.2
+        },
+        {
+          "url": "/_astro/Layout.SFf_dInH.css",
+          "kb": 35.9
+        },
+        {
+          "url": "/posts/%E5%90%88%E6%AC%A2%E6%A0%91/index.html",
+          "kb": 23.6
+        },
+        {
+          "url": "/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BxdNd8bP.js",
+          "kb": 13.5
+        },
+        {
+          "url": "/_astro/extension.B_pJIz0z.css",
+          "kb": 12.3
+        }
+      ]
+    },
+    {
+      "page": "posts/在黑暗中并肩行走/index.html",
+      "fcpMs": 48,
+      "lcpMs": 48,
+      "dclMs": 45,
+      "loadMs": 45,
+      "transferKB": 168.7,
+      "requests": 12,
+      "wireWithPrefetchKB": 168.7,
+      "topUrls": [
+        {
+          "url": "/fonts/fzshusong-pages/79cb095426878896.woff2",
+          "kb": 46.8
+        },
+        {
+          "url": "/_astro/Layout.SFf_dInH.css",
+          "kb": 35.9
+        },
+        {
+          "url": "/posts/%E5%9C%A8%E9%BB%91%E6%9A%97%E4%B8%AD%E5%B9%B6%E8%82%A9%E8%A1%8C%E8%B5%B0/index.html",
+          "kb": 21.2
+        },
+        {
+          "url": "/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BxdNd8bP.js",
+          "kb": 13.5
+        },
+        {
+          "url": "/_astro/extension.B_pJIz0z.css",
+          "kb": 12.3
+        }
+      ]
+    },
+    {
+      "page": "posts/墓碣文/index.html",
+      "fcpMs": 36,
+      "lcpMs": 36,
+      "dclMs": 41,
+      "loadMs": 41,
+      "transferKB": 147.3,
+      "requests": 12,
+      "wireWithPrefetchKB": 147.3,
+      "topUrls": [
+        {
+          "url": "/_astro/Layout.SFf_dInH.css",
+          "kb": 35.9
+        },
+        {
+          "url": "/fonts/fzshusong-pages/d4c0cabbc28d506d.woff2",
+          "kb": 27.6
+        },
+        {
+          "url": "/posts/%E5%A2%93%E7%A2%A3%E6%96%87/index.html",
+          "kb": 19
+        },
+        {
+          "url": "/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BxdNd8bP.js",
+          "kb": 13.5
+        },
+        {
+          "url": "/_astro/extension.B_pJIz0z.css",
+          "kb": 12.3
+        }
+      ]
+    },
+    {
+      "page": "posts/多余的话/index.html",
+      "fcpMs": 72,
+      "lcpMs": 72,
+      "dclMs": 174,
+      "loadMs": 174,
+      "transferKB": 374,
+      "requests": 12,
+      "wireWithPrefetchKB": 374,
+      "topUrls": [
+        {
+          "url": "/fonts/fzshusong-pages/f746642b45885155.woff2",
+          "kb": 205.1
+        },
+        {
+          "url": "/posts/%E5%A4%9A%E4%BD%99%E7%9A%84%E8%AF%9D/index.html",
+          "kb": 68.2
+        },
+        {
+          "url": "/_astro/Layout.SFf_dInH.css",
+          "kb": 35.9
+        },
+        {
+          "url": "/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BxdNd8bP.js",
+          "kb": 13.5
+        },
+        {
+          "url": "/_astro/extension.B_pJIz0z.css",
+          "kb": 12.3
+        }
+      ]
+    },
+    {
+      "page": "posts/大卫科波菲尔节选/index.html",
+      "fcpMs": 60,
+      "lcpMs": 60,
+      "dclMs": 120,
+      "loadMs": 120,
+      "transferKB": 315.5,
+      "requests": 12,
+      "wireWithPrefetchKB": 315.5,
+      "topUrls": [
+        {
+          "url": "/fonts/fzshusong-pages/479f2115305ee349.woff2",
+          "kb": 170.7
+        },
+        {
+          "url": "/posts/%E5%A4%A7%E5%8D%AB%E7%A7%91%E6%B3%A2%E8%8F%B2%E5%B0%94%E8%8A%82%E9%80%89/index.html",
+          "kb": 44.1
+        },
+        {
+          "url": "/_astro/Layout.SFf_dInH.css",
+          "kb": 35.9
+        },
+        {
+          "url": "/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BxdNd8bP.js",
+          "kb": 13.5
+        },
+        {
+          "url": "/_astro/extension.B_pJIz0z.css",
+          "kb": 12.3
+        }
+      ]
+    },
+    {
+      "page": "posts/大学里绝对精致的利己主义者/index.html",
+      "fcpMs": 48,
+      "lcpMs": 48,
+      "dclMs": 85,
+      "loadMs": 86,
+      "transferKB": 234,
+      "requests": 12,
+      "wireWithPrefetchKB": 234,
+      "topUrls": [
+        {
+          "url": "/fonts/fzshusong-pages/ed5ed90f3000aabf.woff2",
+          "kb": 100.6
+        },
+        {
+          "url": "/_astro/Layout.SFf_dInH.css",
+          "kb": 35.9
+        },
+        {
+          "url": "/posts/%E5%A4%A7%E5%AD%A6%E9%87%8C%E7%BB%9D%E5%AF%B9%E7%B2%BE%E8%87%B4%E7%9A%84%E5%88%A9%E5%B7%B1%E4%B8%BB%E4%B9%89%E8%80%85/index.html",
+          "kb": 32.7
+        },
+        {
+          "url": "/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BxdNd8bP.js",
+          "kb": 13.5
+        },
+        {
+          "url": "/_astro/extension.B_pJIz0z.css",
+          "kb": 12.3
+        }
+      ]
+    },
+    {
+      "page": "posts/大暑/index.html",
+      "fcpMs": 44,
+      "lcpMs": 44,
+      "dclMs": 95,
+      "loadMs": 96,
+      "transferKB": 262.5,
+      "requests": 12,
+      "wireWithPrefetchKB": 262.5,
+      "topUrls": [
+        {
+          "url": "/fonts/fzshusong-pages/887c7c6f39e48da6.woff2",
+          "kb": 134.6
+        },
+        {
+          "url": "/_astro/Layout.SFf_dInH.css",
+          "kb": 35.9
+        },
+        {
+          "url": "/posts/%E5%A4%A7%E6%9A%91/index.html",
+          "kb": 27.2
+        },
+        {
+          "url": "/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BxdNd8bP.js",
+          "kb": 13.5
+        },
+        {
+          "url": "/_astro/extension.B_pJIz0z.css",
+          "kb": 12.3
+        }
+      ]
+    },
+    {
+      "page": "posts/怎么能一辈子保持赤子之心/index.html",
+      "fcpMs": 56,
+      "lcpMs": 56,
+      "dclMs": 36,
+      "loadMs": 37,
+      "transferKB": 218.1,
+      "requests": 12,
+      "wireWithPrefetchKB": 218.1,
+      "topUrls": [
+        {
+          "url": "/fonts/fzshusong-pages/07eaa508eb819082.woff2",
+          "kb": 88.2
+        },
+        {
+          "url": "/_astro/Layout.SFf_dInH.css",
+          "kb": 35.9
+        },
+        {
+          "url": "/posts/%E6%80%8E%E4%B9%88%E8%83%BD%E4%B8%80%E8%BE%88%E5%AD%90%E4%BF%9D%E6%8C%81%E8%B5%A4%E5%AD%90%E4%B9%8B%E5%BF%83/index.html",
+          "kb": 29.2
+        },
+        {
+          "url": "/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BxdNd8bP.js",
+          "kb": 13.5
+        },
+        {
+          "url": "/_astro/extension.B_pJIz0z.css",
+          "kb": 12.3
+        }
+      ]
+    },
+    {
+      "page": "posts/我二十一岁那年/index.html",
+      "fcpMs": 128,
+      "lcpMs": 128,
+      "dclMs": 210,
+      "loadMs": 210,
+      "transferKB": 325.5,
+      "requests": 12,
+      "wireWithPrefetchKB": 325.5,
+      "topUrls": [
+        {
+          "url": "/fonts/fzshusong-pages/6ff4150c551d8232.woff2",
+          "kb": 179.9
+        },
+        {
+          "url": "/posts/%E6%88%91%E4%BA%8C%E5%8D%81%E4%B8%80%E5%B2%81%E9%82%A3%E5%B9%B4/index.html",
+          "kb": 44.9
+        },
+        {
+          "url": "/_astro/Layout.SFf_dInH.css",
+          "kb": 35.9
+        },
+        {
+          "url": "/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BxdNd8bP.js",
+          "kb": 13.5
+        },
+        {
+          "url": "/_astro/extension.B_pJIz0z.css",
+          "kb": 12.3
+        }
+      ]
+    },
+    {
+      "page": "posts/故都的秋/index.html",
+      "fcpMs": 60,
+      "lcpMs": 60,
+      "dclMs": 91,
+      "loadMs": 91,
+      "transferKB": 205.2,
+      "requests": 12,
+      "wireWithPrefetchKB": 205.2,
+      "topUrls": [
+        {
+          "url": "/fonts/fzshusong-pages/333b0e3b6eb401f2.woff2",
+          "kb": 81.1
+        },
+        {
+          "url": "/_astro/Layout.SFf_dInH.css",
+          "kb": 35.9
+        },
+        {
+          "url": "/posts/%E6%95%85%E9%83%BD%E7%9A%84%E7%A7%8B/index.html",
+          "kb": 23.4
+        },
+        {
+          "url": "/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BxdNd8bP.js",
+          "kb": 13.5
+        },
+        {
+          "url": "/_astro/extension.B_pJIz0z.css",
+          "kb": 12.3
+        }
+      ]
+    },
+    {
+      "page": "posts/热妮娅鲁勉采娃/index.html",
+      "fcpMs": 56,
+      "lcpMs": 56,
+      "dclMs": 120,
+      "loadMs": 120,
+      "transferKB": 295.1,
+      "requests": 12,
+      "wireWithPrefetchKB": 295.1,
+      "topUrls": [
+        {
+          "url": "/fonts/fzshusong-pages/c339db36cf6bb87a.woff2",
+          "kb": 161
+        },
+        {
+          "url": "/_astro/Layout.SFf_dInH.css",
+          "kb": 35.9
+        },
+        {
+          "url": "/posts/%E7%83%AD%E5%A6%AE%E5%A8%85%E9%B2%81%E5%8B%89%E9%87%87%E5%A8%83/index.html",
+          "kb": 33.4
+        },
+        {
+          "url": "/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BxdNd8bP.js",
+          "kb": 13.5
+        },
+        {
+          "url": "/_astro/extension.B_pJIz0z.css",
+          "kb": 12.3
+        }
+      ]
+    },
+    {
+      "page": "posts/百无一用是深情不屑一顾最相思/index.html",
+      "fcpMs": 144,
+      "lcpMs": 144,
+      "dclMs": 243,
+      "loadMs": 243,
+      "transferKB": 372.1,
+      "requests": 12,
+      "wireWithPrefetchKB": 372.1,
+      "topUrls": [
+        {
+          "url": "/fonts/fzshusong-pages/ffd88e15cbee37b8.woff2",
+          "kb": 219.7
+        },
+        {
+          "url": "/posts/%E7%99%BE%E6%97%A0%E4%B8%80%E7%94%A8%E6%98%AF%E6%B7%B1%E6%83%85%E4%B8%8D%E5%B1%91%E4%B8%80%E9%A1%BE%E6%9C%80%E7%9B%B8%E6%80%9D/index.html",
+          "kb": 51.8
+        },
+        {
+          "url": "/_astro/Layout.SFf_dInH.css",
+          "kb": 35.9
+        },
+        {
+          "url": "/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BxdNd8bP.js",
+          "kb": 13.5
+        },
+        {
+          "url": "/_astro/extension.B_pJIz0z.css",
+          "kb": 12.3
+        }
+      ]
+    },
+    {
+      "page": "posts/秋天的怀念/index.html",
+      "fcpMs": 68,
+      "lcpMs": 68,
+      "dclMs": 62,
+      "loadMs": 62,
+      "transferKB": 178.8,
+      "requests": 12,
+      "wireWithPrefetchKB": 178.8,
+      "topUrls": [
+        {
+          "url": "/fonts/fzshusong-pages/cac6ea0b722f1b26.woff2",
+          "kb": 57
+        },
+        {
+          "url": "/_astro/Layout.SFf_dInH.css",
+          "kb": 35.9
+        },
+        {
+          "url": "/posts/%E7%A7%8B%E5%A4%A9%E7%9A%84%E6%80%80%E5%BF%B5/index.html",
+          "kb": 21.1
+        },
+        {
+          "url": "/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BxdNd8bP.js",
+          "kb": 13.5
+        },
+        {
+          "url": "/_astro/extension.B_pJIz0z.css",
+          "kb": 12.3
+        }
+      ]
+    },
+    {
+      "page": "posts/红玫瑰与白玫瑰/index.html",
+      "fcpMs": 128,
+      "lcpMs": 128,
+      "dclMs": 243,
+      "loadMs": 244,
+      "transferKB": 530.8,
+      "requests": 12,
+      "wireWithPrefetchKB": 530.8,
+      "topUrls": [
+        {
+          "url": "/fonts/fzshusong-pages/53096f7da09baf7b.woff2",
+          "kb": 324.9
+        },
+        {
+          "url": "/posts/%E7%BA%A2%E7%8E%AB%E7%91%B0%E4%B8%8E%E7%99%BD%E7%8E%AB%E7%91%B0/index.html",
+          "kb": 105.2
+        },
+        {
+          "url": "/_astro/Layout.SFf_dInH.css",
+          "kb": 35.9
+        },
+        {
+          "url": "/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BxdNd8bP.js",
+          "kb": 13.5
+        },
+        {
+          "url": "/_astro/extension.B_pJIz0z.css",
+          "kb": 12.3
+        }
+      ]
+    },
+    {
+      "page": "posts/背影/index.html",
+      "fcpMs": 44,
+      "lcpMs": 44,
+      "dclMs": 60,
+      "loadMs": 60,
+      "transferKB": 183.1,
+      "requests": 12,
+      "wireWithPrefetchKB": 183.1,
+      "topUrls": [
+        {
+          "url": "/fonts/fzshusong-pages/587a3a5628c258e1.woff2",
+          "kb": 60.7
+        },
+        {
+          "url": "/_astro/Layout.SFf_dInH.css",
+          "kb": 35.9
+        },
+        {
+          "url": "/posts/%E8%83%8C%E5%BD%B1/index.html",
+          "kb": 21.8
+        },
+        {
+          "url": "/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BxdNd8bP.js",
+          "kb": 13.5
+        },
+        {
+          "url": "/_astro/extension.B_pJIz0z.css",
+          "kb": 12.3
+        }
+      ]
+    },
+    {
+      "page": "posts/致恰达耶夫/index.html",
+      "fcpMs": 36,
+      "lcpMs": 36,
+      "dclMs": 40,
+      "loadMs": 41,
+      "transferKB": 144,
+      "requests": 12,
+      "wireWithPrefetchKB": 144,
+      "topUrls": [
+        {
+          "url": "/_astro/Layout.SFf_dInH.css",
+          "kb": 35.9
+        },
+        {
+          "url": "/fonts/fzshusong-pages/5dc8a6d3895bf0b2.woff2",
+          "kb": 24.5
+        },
+        {
+          "url": "/posts/%E8%87%B4%E6%81%B0%E8%BE%BE%E8%80%B6%E5%A4%AB/index.html",
+          "kb": 18.8
+        },
+        {
+          "url": "/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BxdNd8bP.js",
+          "kb": 13.5
+        },
+        {
+          "url": "/_astro/extension.B_pJIz0z.css",
+          "kb": 12.3
+        }
+      ]
+    },
+    {
+      "page": "posts/苦难的精神价值/index.html",
+      "fcpMs": 48,
+      "lcpMs": 48,
+      "dclMs": 68,
+      "loadMs": 68,
+      "transferKB": 190.4,
+      "requests": 12,
+      "wireWithPrefetchKB": 190.4,
+      "topUrls": [
+        {
+          "url": "/fonts/fzshusong-pages/706454be99558794.woff2",
+          "kb": 67.2
+        },
+        {
+          "url": "/_astro/Layout.SFf_dInH.css",
+          "kb": 35.9
+        },
+        {
+          "url": "/posts/%E8%8B%A6%E9%9A%BE%E7%9A%84%E7%B2%BE%E7%A5%9E%E4%BB%B7%E5%80%BC/index.html",
+          "kb": 22.5
+        },
+        {
+          "url": "/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BxdNd8bP.js",
+          "kb": 13.5
+        },
+        {
+          "url": "/_astro/extension.B_pJIz0z.css",
+          "kb": 12.3
+        }
+      ]
+    },
+    {
+      "page": "posts/送东阳马生序/index.html",
+      "fcpMs": 44,
+      "lcpMs": 44,
+      "dclMs": 62,
+      "loadMs": 63,
+      "transferKB": 174.1,
+      "requests": 12,
+      "wireWithPrefetchKB": 174.1,
+      "topUrls": [
+        {
+          "url": "/fonts/fzshusong-pages/6eca04228d7680fb.woff2",
+          "kb": 53.3
+        },
+        {
+          "url": "/_astro/Layout.SFf_dInH.css",
+          "kb": 35.9
+        },
+        {
+          "url": "/posts/%E9%80%81%E4%B8%9C%E9%98%B3%E9%A9%AC%E7%94%9F%E5%BA%8F/index.html",
+          "kb": 20.1
+        },
+        {
+          "url": "/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BxdNd8bP.js",
+          "kb": 13.5
+        },
+        {
+          "url": "/_astro/extension.B_pJIz0z.css",
+          "kb": 12.3
+        }
+      ]
+    },
+    {
+      "page": "posts/遥远的高三八/index.html",
+      "fcpMs": 52,
+      "lcpMs": 52,
+      "dclMs": 145,
+      "loadMs": 146,
+      "transferKB": 403.1,
+      "requests": 12,
+      "wireWithPrefetchKB": 403.1,
+      "topUrls": [
+        {
+          "url": "/fonts/fzshusong-pages/904c0d1ac4a92931.woff2",
+          "kb": 242.8
+        },
+        {
+          "url": "/posts/%E9%81%A5%E8%BF%9C%E7%9A%84%E9%AB%98%E4%B8%89%E5%85%AB/index.html",
+          "kb": 59.7
+        },
+        {
+          "url": "/_astro/Layout.SFf_dInH.css",
+          "kb": 35.9
+        },
+        {
+          "url": "/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BxdNd8bP.js",
+          "kb": 13.5
+        },
+        {
+          "url": "/_astro/extension.B_pJIz0z.css",
+          "kb": 12.3
+        }
+      ]
+    },
+    {
+      "page": "tags/index.html",
+      "fcpMs": 44,
+      "lcpMs": 44,
+      "dclMs": 41,
+      "loadMs": 42,
+      "transferKB": 122.2,
+      "requests": 11,
+      "wireWithPrefetchKB": 398.6,
+      "topUrls": [
+        {
+          "url": "/",
+          "kb": 100.2
+        },
+        {
+          "url": "/tags/%E6%96%87%E5%93%B2/",
+          "kb": 98.7
+        },
+        {
+          "url": "/_astro/Layout.SFf_dInH.css",
+          "kb": 35.9
+        },
+        {
+          "url": "/tags/%E6%91%98%E6%8A%84/",
+          "kb": 33
+        },
+        {
+          "url": "/tags/index.html",
+          "kb": 26.3
+        }
+      ]
+    },
+    {
+      "page": "tags/史蒂芬·茨威格/index.html",
+      "fcpMs": 48,
+      "lcpMs": 48,
+      "dclMs": 47,
+      "loadMs": 48,
+      "transferKB": 125.6,
+      "requests": 11,
+      "wireWithPrefetchKB": 402,
+      "topUrls": [
+        {
+          "url": "/",
+          "kb": 100.2
+        },
+        {
+          "url": "/tags/%E6%96%87%E5%93%B2/",
+          "kb": 98.7
+        },
+        {
+          "url": "/_astro/Layout.SFf_dInH.css",
+          "kb": 35.9
+        },
+        {
+          "url": "/tags/%E6%91%98%E6%8A%84/",
+          "kb": 33
+        },
+        {
+          "url": "/tags/%E5%8F%B2%E8%92%82%E8%8A%AC%C2%B7%E8%8C%A8%E5%A8%81%E6%A0%BC/index.html",
+          "kb": 29.6
+        }
+      ]
+    },
+    {
+      "page": "tags/史铁生/index.html",
+      "fcpMs": 40,
+      "lcpMs": 40,
+      "dclMs": 43,
+      "loadMs": 43,
+      "transferKB": 131.6,
+      "requests": 11,
+      "wireWithPrefetchKB": 408,
+      "topUrls": [
+        {
+          "url": "/",
+          "kb": 100.2
+        },
+        {
+          "url": "/tags/%E6%96%87%E5%93%B2/",
+          "kb": 98.7
+        },
+        {
+          "url": "/_astro/Layout.SFf_dInH.css",
+          "kb": 35.9
+        },
+        {
+          "url": "/tags/%E5%8F%B2%E9%93%81%E7%94%9F/index.html",
+          "kb": 35.6
+        },
+        {
+          "url": "/tags/%E6%91%98%E6%8A%84/",
+          "kb": 33
+        }
+      ]
+    },
+    {
+      "page": "tags/周国平/index.html",
+      "fcpMs": 40,
+      "lcpMs": 40,
+      "dclMs": 38,
+      "loadMs": 38,
+      "transferKB": 128.6,
+      "requests": 11,
+      "wireWithPrefetchKB": 405.1,
+      "topUrls": [
+        {
+          "url": "/",
+          "kb": 100.2
+        },
+        {
+          "url": "/tags/%E6%96%87%E5%93%B2/",
+          "kb": 98.7
+        },
+        {
+          "url": "/_astro/Layout.SFf_dInH.css",
+          "kb": 35.9
+        },
+        {
+          "url": "/tags/%E6%91%98%E6%8A%84/",
+          "kb": 33
+        },
+        {
+          "url": "/tags/%E5%91%A8%E5%9B%BD%E5%B9%B3/index.html",
+          "kb": 32.7
+        }
+      ]
+    },
+    {
+      "page": "tags/孔庆东/index.html",
+      "fcpMs": 44,
+      "lcpMs": 44,
+      "dclMs": 37,
+      "loadMs": 38,
+      "transferKB": 125.4,
+      "requests": 11,
+      "wireWithPrefetchKB": 401.9,
+      "topUrls": [
+        {
+          "url": "/",
+          "kb": 100.2
+        },
+        {
+          "url": "/tags/%E6%96%87%E5%93%B2/",
+          "kb": 98.7
+        },
+        {
+          "url": "/_astro/Layout.SFf_dInH.css",
+          "kb": 35.9
+        },
+        {
+          "url": "/tags/%E6%91%98%E6%8A%84/",
+          "kb": 33
+        },
+        {
+          "url": "/tags/%E5%AD%94%E5%BA%86%E4%B8%9C/index.html",
+          "kb": 29.5
+        }
+      ]
+    },
+    {
+      "page": "tags/宋濂/index.html",
+      "fcpMs": 40,
+      "lcpMs": 40,
+      "dclMs": 35,
+      "loadMs": 35,
+      "transferKB": 125.4,
+      "requests": 11,
+      "wireWithPrefetchKB": 401.9,
+      "topUrls": [
+        {
+          "url": "/",
+          "kb": 100.2
+        },
+        {
+          "url": "/tags/%E6%96%87%E5%93%B2/",
+          "kb": 98.7
+        },
+        {
+          "url": "/_astro/Layout.SFf_dInH.css",
+          "kb": 35.9
+        },
+        {
+          "url": "/tags/%E6%91%98%E6%8A%84/",
+          "kb": 33
+        },
+        {
+          "url": "/tags/%E5%AE%8B%E6%BF%82/index.html",
+          "kb": 29.5
+        }
+      ]
+    },
+    {
+      "page": "tags/尤里·纳吉宾/index.html",
+      "fcpMs": 52,
+      "lcpMs": 52,
+      "dclMs": 38,
+      "loadMs": 38,
+      "transferKB": 125.5,
+      "requests": 11,
+      "wireWithPrefetchKB": 402,
+      "topUrls": [
+        {
+          "url": "/",
+          "kb": 100.2
+        },
+        {
+          "url": "/tags/%E6%96%87%E5%93%B2/",
+          "kb": 98.7
+        },
+        {
+          "url": "/_astro/Layout.SFf_dInH.css",
+          "kb": 35.9
+        },
+        {
+          "url": "/tags/%E6%91%98%E6%8A%84/",
+          "kb": 33
+        },
+        {
+          "url": "/tags/%E5%B0%A4%E9%87%8C%C2%B7%E7%BA%B3%E5%90%89%E5%AE%BE/index.html",
+          "kb": 29.6
+        }
+      ]
+    },
+    {
+      "page": "tags/张爱玲/index.html",
+      "fcpMs": 60,
+      "lcpMs": 60,
+      "dclMs": 39,
+      "loadMs": 40,
+      "transferKB": 125.4,
+      "requests": 11,
+      "wireWithPrefetchKB": 401.9,
+      "topUrls": [
+        {
+          "url": "/",
+          "kb": 100.2
+        },
+        {
+          "url": "/tags/%E6%96%87%E5%93%B2/",
+          "kb": 98.7
+        },
+        {
+          "url": "/_astro/Layout.SFf_dInH.css",
+          "kb": 35.9
+        },
+        {
+          "url": "/tags/%E6%91%98%E6%8A%84/",
+          "kb": 33
+        },
+        {
+          "url": "/tags/%E5%BC%A0%E7%88%B1%E7%8E%B2/index.html",
+          "kb": 29.5
+        }
+      ]
+    },
+    {
+      "page": "tags/徐可加/index.html",
+      "fcpMs": 32,
+      "lcpMs": 32,
+      "dclMs": 32,
+      "loadMs": 32,
+      "transferKB": 125.3,
+      "requests": 11,
+      "wireWithPrefetchKB": 401.8,
+      "topUrls": [
+        {
+          "url": "/",
+          "kb": 100.2
+        },
+        {
+          "url": "/tags/%E6%96%87%E5%93%B2/",
+          "kb": 98.7
+        },
+        {
+          "url": "/_astro/Layout.SFf_dInH.css",
+          "kb": 35.9
+        },
+        {
+          "url": "/tags/%E6%91%98%E6%8A%84/",
+          "kb": 33
+        },
+        {
+          "url": "/tags/%E5%BE%90%E5%8F%AF%E5%8A%A0/index.html",
+          "kb": 29.4
+        }
+      ]
+    },
+    {
+      "page": "tags/摘抄/index.html",
+      "fcpMs": 40,
+      "lcpMs": 40,
+      "dclMs": 36,
+      "loadMs": 36,
+      "transferKB": 128.9,
+      "requests": 11,
+      "wireWithPrefetchKB": 405.4,
+      "topUrls": [
+        {
+          "url": "/",
+          "kb": 100.2
+        },
+        {
+          "url": "/tags/%E6%96%87%E5%93%B2/",
+          "kb": 98.7
+        },
+        {
+          "url": "/_astro/Layout.SFf_dInH.css",
+          "kb": 35.9
+        },
+        {
+          "url": "/tags/%E6%91%98%E6%8A%84/index.html",
+          "kb": 33
+        },
+        {
+          "url": "/tags/%E6%91%98%E6%8A%84/",
+          "kb": 33
+        }
+      ]
+    },
+    {
+      "page": "tags/文哲/index.html",
+      "fcpMs": 44,
+      "lcpMs": 44,
+      "dclMs": 40,
+      "loadMs": 40,
+      "transferKB": 194.7,
+      "requests": 11,
+      "wireWithPrefetchKB": 471.1,
+      "topUrls": [
+        {
+          "url": "/",
+          "kb": 100.2
+        },
+        {
+          "url": "/tags/%E6%96%87%E5%93%B2/index.html",
+          "kb": 98.7
+        },
+        {
+          "url": "/tags/%E6%96%87%E5%93%B2/",
+          "kb": 98.7
+        },
+        {
+          "url": "/_astro/Layout.SFf_dInH.css",
+          "kb": 35.9
+        },
+        {
+          "url": "/tags/%E6%91%98%E6%8A%84/",
+          "kb": 33
+        }
+      ]
+    },
+    {
+      "page": "tags/普希金/index.html",
+      "fcpMs": 36,
+      "lcpMs": 36,
+      "dclMs": 36,
+      "loadMs": 36,
+      "transferKB": 125.4,
+      "requests": 11,
+      "wireWithPrefetchKB": 401.8,
+      "topUrls": [
+        {
+          "url": "/",
+          "kb": 100.2
+        },
+        {
+          "url": "/tags/%E6%96%87%E5%93%B2/",
+          "kb": 98.7
+        },
+        {
+          "url": "/_astro/Layout.SFf_dInH.css",
+          "kb": 35.9
+        },
+        {
+          "url": "/tags/%E6%91%98%E6%8A%84/",
+          "kb": 33
+        },
+        {
+          "url": "/tags/%E6%99%AE%E5%B8%8C%E9%87%91/index.html",
+          "kb": 29.5
+        }
+      ]
+    },
+    {
+      "page": "tags/朱自清/index.html",
+      "fcpMs": 32,
+      "lcpMs": 32,
+      "dclMs": 28,
+      "loadMs": 29,
+      "transferKB": 128.3,
+      "requests": 11,
+      "wireWithPrefetchKB": 404.8,
+      "topUrls": [
+        {
+          "url": "/",
+          "kb": 100.2
+        },
+        {
+          "url": "/tags/%E6%96%87%E5%93%B2/",
+          "kb": 98.7
+        },
+        {
+          "url": "/_astro/Layout.SFf_dInH.css",
+          "kb": 35.9
+        },
+        {
+          "url": "/tags/%E6%91%98%E6%8A%84/",
+          "kb": 33
+        },
+        {
+          "url": "/tags/%E6%9C%B1%E8%87%AA%E6%B8%85/index.html",
+          "kb": 32.4
+        }
+      ]
+    },
+    {
+      "page": "tags/查尔斯·狄更斯/index.html",
+      "fcpMs": 44,
+      "lcpMs": 44,
+      "dclMs": 44,
+      "loadMs": 44,
+      "transferKB": 125.5,
+      "requests": 11,
+      "wireWithPrefetchKB": 402,
+      "topUrls": [
+        {
+          "url": "/",
+          "kb": 100.2
+        },
+        {
+          "url": "/tags/%E6%96%87%E5%93%B2/",
+          "kb": 98.7
+        },
+        {
+          "url": "/_astro/Layout.SFf_dInH.css",
+          "kb": 35.9
+        },
+        {
+          "url": "/tags/%E6%91%98%E6%8A%84/",
+          "kb": 33
+        },
+        {
+          "url": "/tags/%E6%9F%A5%E5%B0%94%E6%96%AF%C2%B7%E7%8B%84%E6%9B%B4%E6%96%AF/index.html",
+          "kb": 29.6
+        }
+      ]
+    },
+    {
+      "page": "tags/瞿秋白/index.html",
+      "fcpMs": 36,
+      "lcpMs": 36,
+      "dclMs": 30,
+      "loadMs": 30,
+      "transferKB": 125.3,
+      "requests": 11,
+      "wireWithPrefetchKB": 401.8,
+      "topUrls": [
+        {
+          "url": "/",
+          "kb": 100.2
+        },
+        {
+          "url": "/tags/%E6%96%87%E5%93%B2/",
+          "kb": 98.7
+        },
+        {
+          "url": "/_astro/Layout.SFf_dInH.css",
+          "kb": 35.9
+        },
+        {
+          "url": "/tags/%E6%91%98%E6%8A%84/",
+          "kb": 33
+        },
+        {
+          "url": "/tags/%E7%9E%BF%E7%A7%8B%E7%99%BD/index.html",
+          "kb": 29.4
+        }
+      ]
+    },
+    {
+      "page": "tags/苏珊·桑塔格/index.html",
+      "fcpMs": 52,
+      "lcpMs": 52,
+      "dclMs": 37,
+      "loadMs": 37,
+      "transferKB": 125.4,
+      "requests": 11,
+      "wireWithPrefetchKB": 401.9,
+      "topUrls": [
+        {
+          "url": "/",
+          "kb": 100.2
+        },
+        {
+          "url": "/tags/%E6%96%87%E5%93%B2/",
+          "kb": 98.7
+        },
+        {
+          "url": "/_astro/Layout.SFf_dInH.css",
+          "kb": 35.9
+        },
+        {
+          "url": "/tags/%E6%91%98%E6%8A%84/",
+          "kb": 33
+        },
+        {
+          "url": "/tags/%E8%8B%8F%E7%8F%8A%C2%B7%E6%A1%91%E5%A1%94%E6%A0%BC/index.html",
+          "kb": 29.5
+        }
+      ]
+    },
+    {
+      "page": "tags/郁达夫/index.html",
+      "fcpMs": 40,
+      "lcpMs": 40,
+      "dclMs": 34,
+      "loadMs": 35,
+      "transferKB": 125.3,
+      "requests": 11,
+      "wireWithPrefetchKB": 401.8,
+      "topUrls": [
+        {
+          "url": "/",
+          "kb": 100.2
+        },
+        {
+          "url": "/tags/%E6%96%87%E5%93%B2/",
+          "kb": 98.7
+        },
+        {
+          "url": "/_astro/Layout.SFf_dInH.css",
+          "kb": 35.9
+        },
+        {
+          "url": "/tags/%E6%91%98%E6%8A%84/",
+          "kb": 33
+        },
+        {
+          "url": "/tags/%E9%83%81%E8%BE%BE%E5%A4%AB/index.html",
+          "kb": 29.4
+        }
+      ]
+    },
+    {
+      "page": "tags/钱理群/index.html",
+      "fcpMs": 32,
+      "lcpMs": 32,
+      "dclMs": 30,
+      "loadMs": 30,
+      "transferKB": 128.9,
+      "requests": 11,
+      "wireWithPrefetchKB": 405.4,
+      "topUrls": [
+        {
+          "url": "/",
+          "kb": 100.2
+        },
+        {
+          "url": "/tags/%E6%96%87%E5%93%B2/",
+          "kb": 98.7
+        },
+        {
+          "url": "/_astro/Layout.SFf_dInH.css",
+          "kb": 35.9
+        },
+        {
+          "url": "/tags/%E9%92%B1%E7%90%86%E7%BE%A4/index.html",
+          "kb": 33
+        },
+        {
+          "url": "/tags/%E6%91%98%E6%8A%84/",
+          "kb": 33
+        }
+      ]
+    },
+    {
+      "page": "tags/鲁迅/index.html",
+      "fcpMs": 40,
+      "lcpMs": 40,
+      "dclMs": 37,
+      "loadMs": 38,
+      "transferKB": 125.3,
+      "requests": 11,
+      "wireWithPrefetchKB": 401.8,
+      "topUrls": [
+        {
+          "url": "/",
+          "kb": 100.2
+        },
+        {
+          "url": "/tags/%E6%96%87%E5%93%B2/",
+          "kb": 98.7
+        },
+        {
+          "url": "/_astro/Layout.SFf_dInH.css",
+          "kb": 35.9
+        },
+        {
+          "url": "/tags/%E6%91%98%E6%8A%84/",
+          "kb": 33
+        },
+        {
+          "url": "/tags/%E9%B2%81%E8%BF%85/index.html",
+          "kb": 29.4
+        }
+      ]
+    }
+  ]
+}
