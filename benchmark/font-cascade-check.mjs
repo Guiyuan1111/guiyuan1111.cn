@@ -483,6 +483,132 @@ async function main() {
         }
       }
     }
+
+    // [v1.0.31 正文字体切换] shusong 模式：文章页日期行的「默认 / 书宋」开关必须真的生效——
+    // 点「默认」→ html[data-font-pref]=sans、正文计算字体不再是 FZShuSong、偏好写入 localStorage；
+    // 带着该偏好重载 → 0 个 /fonts/fzshusong-pages/ 请求、正文仍不是 FZShuSong（首屏前已切换，不下载子集）；
+    // 点回「书宋」→ 恢复 FZShuSong 并在下次加载请求子集。非文章页不得渲染开关。
+    if (mode === 'shusong') {
+      const postPage = pages.find(p => p.replace(/^\/+/, '').startsWith('posts/'))
+      if (postPage) {
+        const switchProblems = []
+        const urlPath = postPage.replace(/\/index\.html$/, '/')
+        const url = `http://127.0.0.1:${HTTP_PORT}/${encodeURI(urlPath).replace(/^\/+/, '')}`
+        const readState = () => cdp.send('Runtime.evaluate', {
+          awaitPromise: true,
+          returnByValue: true,
+          expression: `document.fonts.ready.then(() => {
+            const p = document.querySelector('#post-content p');
+            const sw = document.querySelector('[data-font-switch]');
+            const active = sw ? [...sw.querySelectorAll('[data-font-option]')].filter(b => b.getAttribute('aria-pressed') === 'true').map(b => b.dataset.fontOption) : null;
+            return {
+              pref: document.documentElement.dataset.fontPref ?? null,
+              family: p ? getComputedStyle(p).fontFamily : '',
+              switchPresent: !!sw,
+              active,
+              stored: localStorage.getItem('bodyFont'),
+            };
+          })`,
+        }).then(r => r.result.value)
+        const click = option => cdp.send('Runtime.evaluate', {
+          returnByValue: true,
+          expression: `(() => { const b = document.querySelector('[data-font-switch] [data-font-option="${option}"]'); if (!b) return false; b.click(); return true; })()`,
+        }).then(r => r.result.value)
+        const platformProse = async () => {
+          const { root } = await cdp.send('DOM.getDocument', { depth: -1 })
+          const { nodeIds } = await cdp.send('DOM.querySelectorAll', { nodeId: root.nodeId, selector: '#post-content p' })
+          const agg = new Map()
+          for (const id of nodeIds) {
+            const { fonts } = await cdp.send('CSS.getPlatformFontsForNode', { nodeId: id })
+            for (const f of fonts) {
+              const key = `${f.familyName}${f.isCustomFont ? '|web' : '|sys'}`
+              agg.set(key, (agg.get(key) ?? 0) + (f.glyphCount ?? 0))
+            }
+          }
+          return Object.fromEntries(agg)
+        }
+        // fresh default (localStorage clean from previous page loads in this profile)
+        await cdp.send('Runtime.evaluate', { expression: `localStorage.removeItem('bodyFont')` })
+        await loadPage(cdp, url, mode, true)
+        let st = await readState()
+        if (!st.switchPresent) {
+          switchProblems.push('switch: post page renders no [data-font-switch]')
+        }
+        if (st.pref !== 'shusong') {
+          switchProblems.push(`switch: default html[data-font-pref] is ${st.pref}, expected shusong`)
+        }
+        if (!/FZShuSong/.test(st.family)) {
+          switchProblems.push(`switch: default prose family is ${st.family}`)
+        }
+        const clickedSans = await click('sans')
+        st = await readState()
+        if (!clickedSans) {
+          switchProblems.push('switch: sans option button missing')
+        }
+        else {
+          if (st.pref !== 'sans') {
+            switchProblems.push(`switch: after clicking 默认 html[data-font-pref] is ${st.pref}, expected sans`)
+          }
+          if (/FZShuSong/.test(st.family)) {
+            switchProblems.push(`switch: after clicking 默认 prose family still ${st.family}`)
+          }
+          if (JSON.stringify(st.active) !== JSON.stringify(['sans'])) {
+            switchProblems.push(`switch: aria-pressed after clicking 默认 is ${JSON.stringify(st.active)}`)
+          }
+          if (st.stored !== 'sans') {
+            switchProblems.push(`switch: localStorage.bodyFont after clicking 默认 is ${st.stored}, expected sans`)
+          }
+        }
+        // reload with stored sans preference: must not fetch the shusong subset
+        const afterReload = await loadPage(cdp, url, mode, true)
+        const sansFontReqs = afterReload.fontRequests.filter(u => u.includes('fzshusong-pages'))
+        if (sansFontReqs.length > 0) {
+          switchProblems.push(`switch: sans preference reload still fetched ${sansFontReqs.length} 书宋 subset(s)`)
+        }
+        const sansPlatform = await platformProse()
+        if (Object.keys(sansPlatform).some(k => /FZShuSong/i.test(k))) {
+          switchProblems.push(`switch: sans preference reload still renders FZShuSong (${JSON.stringify(sansPlatform)})`)
+        }
+        st = await readState()
+        if (st.pref !== 'sans' || /FZShuSong/.test(st.family)) {
+          switchProblems.push(`switch: sans preference reload state pref=${st.pref} family=${st.family}`)
+        }
+        const clickedShusong = await click('shusong')
+        await new Promise(r => setTimeout(r, 400))
+        const back = await loadPage(cdp, url, mode, true)
+        const backFonts = back.fontRequests.filter(u => u.includes('fzshusong-pages'))
+        st = await readState()
+        if (!clickedShusong || st.pref !== 'shusong' || !/FZShuSong/.test(st.family)) {
+          switchProblems.push(`switch: clicking back to 书宋 did not restore FZShuSong (clicked=${clickedShusong} pref=${st.pref} family=${st.family})`)
+        }
+        if (backFonts.length === 0) {
+          switchProblems.push('switch: clicking back to 书宋 did not request the 书宋 subset on reload')
+        }
+        console.log(`[${switchProblems.length === 0 ? 'PASS' : 'FAIL'}] font-switch (${urlPath})`)
+        for (const p of switchProblems) {
+          console.log(`        ${p}`)
+          failures.push({ page: `${urlPath}#font-switch`, problems: [p] })
+        }
+        // leave the shared profile clean for any later run
+        await cdp.send('Runtime.evaluate', { expression: `localStorage.removeItem('bodyFont')` })
+      }
+      for (const extra of ['index.html', 'about/index.html', 'tags/index.html']) {
+        if (!fs.existsSync(path.join(dist, extra))) {
+          continue
+        }
+        const urlPath = extra.replace(/\/index\.html$/, '/')
+        const url = `http://127.0.0.1:${HTTP_PORT}/${encodeURI(urlPath).replace(/^\/+/, '')}`
+        await loadPage(cdp, url, mode, false)
+        const hasSwitch = (await cdp.send('Runtime.evaluate', {
+          returnByValue: true,
+          expression: `!!document.querySelector('[data-font-switch]')`,
+        })).result.value
+        if (hasSwitch) {
+          console.log(`[FAIL] ${urlPath} renders a font switch on a non-post page`)
+          failures.push({ page: `${urlPath}#font-switch`, problems: ['non-post page must not render [data-font-switch]'] })
+        }
+      }
+    }
   }
   finally {
     if (cdp) {

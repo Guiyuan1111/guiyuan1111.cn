@@ -28,6 +28,10 @@ const TOKENS = [
   { name: '署名 c-primary/78 × .86', base: 'primary', alpha: 0.78, elemAlpha: 0.86, min: 4.5 },
   { name: '作者名 c-primary/78', base: 'primary', alpha: 0.78, min: 4.5 },
   { name: '焦点环 primary/.55', base: 'primary', alpha: 0.55, min: 3 },
+  // [v1.0.31 正文字体切换] 文章页「默认 / 书宋」开关：未选中 label 是 c-secondary/85，底是父容器 bg-secondary/5；
+  // 选中 label 是 c-primary（font-medium 同色），底是 bg-secondary/15 叠在父容器 bg-secondary/5 上。
+  { name: '字体开关未选中 c-secondary/85 on secondary/5', base: 'secondary', alpha: 0.85, bgTint: [{ base: 'secondary', alpha: 0.05 }], min: 4.5 },
+  { name: '字体开关选中 c-primary on secondary/15×/5', base: 'primary', alpha: 1, bgTint: [{ base: 'secondary', alpha: 0.05 }, { base: 'secondary', alpha: 0.15 }], min: 4.5 },
 ]
 
 function readPalette() {
@@ -110,12 +114,20 @@ for (const mode of ['light', 'dark']) {
   }
   for (const t of TOKENS) {
     const a = t.alpha * (t.elemAlpha ?? 1)
-    const flat = ratio(over(ink[t.base], bg, a), bg)
-    const textured = ratio(over(ink[t.base], worst, a), worst)
+    // bgTint：背景先叠一层或多层半透明底色（例如开关容器的 bg-secondary/5），文字再叠在其上
+    let flatBg = bg
+    let texturedBg = worst
+    for (const tint of t.bgTint ?? []) {
+      flatBg = over(ink[tint.base], flatBg, tint.alpha)
+      texturedBg = over(ink[tint.base], texturedBg, tint.alpha)
+    }
+    const flat = ratio(over(ink[t.base], flatBg, a), flatBg)
+    const textured = ratio(over(ink[t.base], texturedBg, a), texturedBg)
     const ok = flat >= t.min && textured >= t.min
     if (!ok)
       failed++
-    process.stdout.write(`  ${ok ? 'PASS' : 'FAIL'}  ${t.name.padEnd(38)}  纯纸 ${flat.toFixed(2).padStart(5)}  纸纹最坏 ${textured.toFixed(2).padStart(5)}  阈值 ≥${t.min}\n`)
+    process.stdout.write(`  ${ok ? 'PASS' : 'FAIL'}  ${t.name.padEnd(38)}  纯纸 ${flat.toFixed(2).padStart(5)}  纸纹最坏 ${textured.toFixed(2).padStart(5)}  阈值 ≥${t.min}
+`)
   }
 }
 process.stdout.write(failed ? `\n[paper-contrast] FAIL：${failed} 项不达标\n` : '\n[paper-contrast] all tokens pass\n')
