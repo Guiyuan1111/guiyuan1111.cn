@@ -7,7 +7,8 @@ interface Props {
 }
 
 const { headings = [] } = Astro.props
-const filteredHeadings = headings.filter(heading => heading.depth >= 2 && heading.depth <= 4)
+// [v1.0.32 脚注] remark-rehype 生成的脚注区标题（id=footnote-label）不是文章小标题，不进目录
+const filteredHeadings = headings.filter(heading => heading.depth >= 2 && heading.depth <= 4 && heading.slug !== 'footnote-label')
 ---
 
 {filteredHeadings.length > 0 && (

@@ -3,7 +3,8 @@ import { SKIP, visit } from 'unist-util-visit'
 export function rehypeHeadingAnchor() {
   return (tree) => {
     visit(tree, 'element', (node) => {
-      if (['h1', 'h2', 'h3', 'h4'].includes(node.tagName) && node.properties?.id) {
+      // [v1.0.32 脚注] 脚注区标题（id=footnote-label）由 remark-rehype 生成，不加锚点链接
+      if (['h1', 'h2', 'h3', 'h4'].includes(node.tagName) && node.properties?.id && node.properties.id !== 'footnote-label') {
         // Extract heading text
         let headingText = ''
         visit(node, 'text', (textNode) => {

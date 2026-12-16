@@ -322,6 +322,21 @@ html.dark .heti :where(u) {
 .heti .data-footnote-backref {
   --at-apply: 'font-serif no-underline';
 }
+/* [v1.0.32 脚注] remark-rehype 的脚注区标题带 class="sr-only"（视觉隐藏、读屏可读）；本项目用 UnoCSS，
+   产物里类名只出现在生成的 HTML、源码没有引用，不会生成工具类，这里补等效样式（同 extension.css 的
+   .toc-visually-hidden）。脚注区标题是英文提示时也靠这条藏起来，中文标签由 astro.config.ts 的
+   remarkRehype 提供。 */
+.heti .footnotes .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
 
 /* Horizontal Rules */
 .heti :where(hr) {

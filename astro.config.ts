@@ -47,6 +47,9 @@ export default defineConfig({
     sitemap(),
   ],
   markdown: {
+    // [v1.0.32 脚注] remark-rehype 默认脚注标签/回链 aria-label 是英文（Footnotes / Back to reference 1），
+    // 本站正文是中文：脚注区标题与回链提示改为中文（v1.0.32 起《越野滑雪》首次用到脚注）。
+    remarkRehype: { footnoteLabel: '注释', footnoteBackLabel: '返回正文' },
     remarkPlugins: [
       remarkDirective,
       remarkMath,
