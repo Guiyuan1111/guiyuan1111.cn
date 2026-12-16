@@ -1,0 +1,79 @@
+---
+// [v1.0.31 正文字体切换] 文章页日期行右侧的「默认 / 书宋」切换。
+// 偏好存 localStorage['bodyFont']（sans | shusong，缺省 shusong）；Head.astro 的同步内联脚本在首屏前把偏好
+// 写到 html[data-font-pref]，CSS（markdown.css）据此覆盖 #post-content.font-shusong——选了「默认」的访客
+// 首屏渲染时就不走 FZShuSong，浏览器不会下载注入的书宋子集。
+// 只在 shusong 模式的文章页渲染：sans / serif 模式没有「两种正文形态」可切。
+---
+
+<div
+  class="font-switch"
+  role="group"
+  aria-label="正文字体"
+  data-font-switch
+>
+  <button
+    type="button"
+    class="font-switch-option"
+    data-font-option="sans"
+    aria-pressed="false"
+  >
+    默认
+  </button>
+  <button
+    type="button"
+    class="font-switch-option"
+    data-font-option="shusong"
+    aria-pressed="true"
+  >
+    书宋
+  </button>
+</div>
+
+<script>
+// 与 Head.astro 的内联初始化脚本共用 localStorage['bodyFont']；这里负责点击切换与 aria-pressed 状态。
+const STORAGE_KEY = 'bodyFont'
+const DEFAULT_PREF = 'shusong'
+
+function getPref(): 'sans' | 'shusong' {
+  try {
+    return localStorage.getItem(STORAGE_KEY) === 'sans' ? 'sans' : DEFAULT_PREF
+  }
+  catch {
+    return DEFAULT_PREF
+  }
+}
+
+function syncFontSwitch(pref: 'sans' | 'shusong' = getPref()) {
+  document.querySelectorAll('[data-font-switch] [data-font-option]').forEach((btn) => {
+    btn.setAttribute('aria-pressed', String(btn.getAttribute('data-font-option') === pref))
+  })
+}
+
+function setPref(pref: 'sans' | 'shusong') {
+  document.documentElement.dataset.fontPref = pref
+  try {
+    localStorage.setItem(STORAGE_KEY, pref)
+  }
+  catch {}
+  syncFontSwitch(pref)
+}
+
+function handleFontSwitchClick(e: MouseEvent) {
+  if (!(e.target instanceof Element)) {
+    return
+  }
+  const el = e.target.closest('[data-font-switch] [data-font-option]')
+  if (!(el instanceof HTMLButtonElement)) {
+    return
+  }
+  setPref(el.getAttribute('data-font-option') === 'sans' ? 'sans' : 'shusong')
+}
+
+// 监听挂在 document 上：ClientRouter 对内容相同的内联脚本只执行一次（data-astro-exec 去重），
+// 首次加载绑定的监听在 SPA 换页后仍有效；astro:page-load 负责把新 DOM 的 aria-pressed 对齐。
+document.addEventListener('click', handleFontSwitchClick)
+document.addEventListener('astro:page-load', () => syncFontSwitch())
+// 模块在 DOM 解析后即执行：先同步一次 aria-pressed（视觉激活态由 html[data-font-pref] 的 CSS 决定）
+syncFontSwitch()
+</script>

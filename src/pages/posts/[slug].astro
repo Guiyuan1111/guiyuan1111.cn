@@ -6,6 +6,7 @@ import { getCollection, render } from 'astro:content'
 import PostDate from '@/components/PostDate.astro'
 import TagList from '@/components/TagList.astro'
 import BackButton from '@/components/Widgets/BackButton.astro'
+import FontSwitch from '@/components/Widgets/FontSwitch.astro'
 import TOC from '@/components/Widgets/TOC.astro'
 import { themeConfig } from '@/config'
 import Layout from '@/layouts/Layout.astro'
@@ -59,6 +60,9 @@ const postAuthor = postAuthors.join('、')
 // - #post-content 不包新容器：markdown.css 有依赖直接子元素关系的规则（如 #post-content > p 首行缩进）。
 // - #post-copyright 与 TagList 属于站点界面而非正文，shusong 模式下显式回 sans；sans/serif 不加，渲染不变。
 // - TagList 的 class prop 默认值是 mb-10.5（TagList.astro），传值时必须带上它；undefined 时默认值生效、行为同旧。
+// [v1.0.31 正文字体切换] shusong 模式日期行右侧渲染「默认 / 书宋」开关（Widgets/FontSwitch.astro）：
+// 读者可在无衬线与书宋之间切换，偏好存 localStorage['bodyFont']、跨页记住；sans/serif 模式没有可切项，
+// 不渲染开关。模板里同样不写该说明的 HTML 注释（v1.0.30 已实测注释会随每页进产物）。
 const isShusong = themeConfig.global.fontStyle === 'shusong'
 ---
 
@@ -95,14 +99,20 @@ const isShusong = themeConfig.global.fontStyle === 'shusong'
     <!-- Date（不做共享元素动画：列表页日期是 YYYY-MM-DD 小字、位置与文章页不一致，仅标题做共享过渡） -->
     <div
       id="post-date"
-      class="mb-17.2 block c-primary font-time"
+      class:list={[
+        'mb-17.2 c-primary font-time',
+        isShusong ? 'flex items-center justify-between gap-4' : 'block',
+      ]}
       data-disable-theme-toggle-transition
     >
-      <PostDate
-        date={post.data.published}
-        updatedDate={post.data.updated}
-        minutes={remarkPluginFrontmatter.minutes}
-      />
+      <span>
+        <PostDate
+          date={post.data.published}
+          updatedDate={post.data.updated}
+          minutes={remarkPluginFrontmatter.minutes}
+        />
+      </span>
+      {isShusong && <FontSwitch />}
     </div>
     <!-- TOC -->
     {post.data.toc && <TOC headings={headings} />}

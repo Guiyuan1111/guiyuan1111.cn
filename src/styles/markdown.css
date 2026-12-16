@@ -87,6 +87,30 @@
   --at-apply: 'font-sans';
 }
 
+/* [v1.0.31 正文字体切换] 文章页日期行右侧的「默认 / 书宋」开关（components/Widgets/FontSwitch.astro）。
+   状态以 html[data-font-pref] 为准：Head.astro 的内联脚本在首屏渲染前写入 sans | shusong（缺省 shusong），
+   选「默认」时把 #post-content 的 font-shusong 覆盖回 sans 栈——字体不再被使用，浏览器不会下载书宋子集。
+   选择器 html[data-font-pref="sans"] #post-content.font-shusong 比 .font-shusong 多一个属性前缀，
+   同一文件内后写也能压过它；未选择过的访客没有该属性，维持书宋默认。 */
+html[data-font-pref="sans"] #post-content.font-shusong {
+  --at-apply: 'font-sans';
+}
+.font-switch {
+  --at-apply: 'inline-flex items-center rounded-full border border-secondary/25 border-solid bg-secondary/5 p-0.5 font-sans';
+}
+.font-switch-option {
+  --at-apply: 'cursor-pointer rounded-full px-2.5 py-0.5 text-3.5 leading-normal transition-colors ease-out c-secondary/85 hover:c-primary';
+}
+html[data-font-pref="sans"] .font-switch-option[data-font-option="sans"],
+html:not([data-font-pref="sans"]) .font-switch-option[data-font-option="shusong"] {
+  --at-apply: 'c-primary font-medium bg-secondary/15';
+}
+@media print {
+  .font-switch {
+    display: none;
+  }
+}
+
 /* Paragraphs */
 .heti :where(p:not(.no-heti):not(.no-heti *)) {
   --at-apply: 'mb-[1.2em] text-pretty cjk:text-justify';

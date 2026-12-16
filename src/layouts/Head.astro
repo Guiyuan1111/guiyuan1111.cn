@@ -21,6 +21,8 @@ const { postTitle, postDescription, postSlug, postMath, serifShardsHref, isPost 
 const { title, subtitle, description, author, favicon } = themeConfig.site
 const { mode: defaultMode, light: { background: lightMode }, dark: { background: darkMode } } = themeConfig.color
 const { katex: katexEnabled, reduceMotion } = themeConfig.global
+// [v1.0.31 正文字体切换] 只有 shusong 模式才有「默认 / 书宋」两种正文形态可切
+const bodyFontSwitch = themeConfig.global.fontStyle === 'shusong'
 const { verification = {}, twitterID = '', googleAnalyticsID = '', umamiAnalyticsID = '' } = themeConfig.seo ?? {}
 const { google = '', bing = '', yandex = '', baidu = '' } = verification
 const { customGoogleAnalyticsJS = '', customUmamiAnalyticsJS = '' } = themeConfig.preload ?? {}
@@ -108,6 +110,7 @@ const pageImage = new URL(`${base}/og/${postSlug ?? 'home'}.png`, Astro.url.orig
     lightMode,
     darkMode,
     reduceMotion,
+    bodyFontSwitch,
  }}
 >
 (function () {
@@ -149,15 +152,33 @@ const pageImage = new URL(`${base}/og/${postSlug ?? 'home'}.png`, Astro.url.orig
     doc.documentElement.classList.toggle('reduce-motion', shouldReduceMotion)
   }
 
+  // [v1.0.31] 正文「默认 / 书宋」偏好（localStorage bodyFont，缺省 shusong）写到 html[data-font-pref]，
+  // 首屏前就位：选了「默认」的访客不会下载书宋子集。详见 note/body-font.md
+  function initFontPref(doc = document) {
+    if (!bodyFontSwitch) {
+      return
+    }
+    let pref = 'shusong'
+    try {
+      if (localStorage.getItem('bodyFont') === 'sans') {
+        pref = 'sans'
+      }
+    }
+    catch {}
+    doc.documentElement.dataset.fontPref = pref
+  }
+
   // Update theme before page transition to prevent flashing
   document.addEventListener('astro:before-swap', ({ newDocument }) => {
     initTheme(newDocument)
     initMotionPref(newDocument)
+    initFontPref(newDocument)
   })
 
   // Initialize theme on first load
   initTheme()
   initMotionPref()
+  initFontPref()
 })()
 </script>
 
