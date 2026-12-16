@@ -45,6 +45,8 @@
   - `isPost` 分支列宽上限 `44rem`（704px）→ `39rem`（624px）。
   - 文章页不再渲染明暗切换按钮：原来无条件的 `<Button />` 改为 `{!isPost && <Button />}`
     （侧栏收起后按钮会压在正文上）。
+- 正文字体：v1.0.30 起默认 `fontStyle: 'shusong'`，`#post-content` 正文改用方正书宋按页子集
+  （文内 `h1–h6` 重置回 sans），字号/行高/列宽基线不变；见 [body-font.md](./body-font.md)。
 
 ## 实测数据
 
