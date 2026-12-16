@@ -48,6 +48,9 @@ node benchmark/font-cascade-check.mjs        # 真浏览器红线门禁（本地
   261216 实测 23 篇文章子集中位 100.4KB / 最坏 324.8KB，非文章页零变化。
   新增/改文章后必须 `pnpm build && pnpm gen:bodyfonts && pnpm build`（`check:bodyfonts` 与
   `run-all --assert` 会拦 stale/unlisted）。设计说明见 [note/body-font.md](../note/body-font.md)。
+  v1.0.31 起文章页有「默认 / 书宋」运行期切换（`localStorage['bodyFont']` → `html[data-font-pref]`）：
+  选「默认」的访客在首屏前就被 CSS 覆盖回 sans，`font-cascade-check` 的 `font-switch` 断言验证其
+  重载后 0 个 `/fonts/fzshusong-pages/` 请求、CDP 平台字体无 FZShuSong。
 - **`sans`（v1.0.29 及之前的站点默认）**：正文走系统无衬线栈，任何页面都不会请求
   EarlySummer 分片或页面字体；261203 实测每页字体流量 = 2 个预载（Snell-Black 4.4KB +
   Snell-Bold 2.7KB）+ EarlySummer-Subset 12.3KB（导航/副标题/标签分组标题 CJK）+ STIX-Italic
@@ -69,7 +72,7 @@ node benchmark/font-cascade-check.mjs        # 真浏览器红线门禁（本地
   - serif 模式：每页恰好 1 个 `/fonts/earlysummer-pages/` 请求、0 个
     `EarlySummer-VF-Split/` 分片请求（预载的 11.2KB Subset 除外）、宽度探针证明
     文本由 webfont 渲染而非系统回退；
-  - shusong 模式：文章页恰好 1 个 `/fonts/fzshusong-pages/` 请求（且必须是 manifest 里本页那个）、0 个 EarlySummer 页面字体、0 个分片，CDP `CSS.getPlatformFontsForNode` 证明 `#post-content p` 由 FZShuSong 渲染且文内 `h1–h6` 不是，非文章页 0 个书宋请求；
+  - shusong 模式：文章页恰好 1 个 `/fonts/fzshusong-pages/` 请求（且必须是 manifest 里本页那个）、0 个 EarlySummer 页面字体、0 个分片，CDP `CSS.getPlatformFontsForNode` 证明 `#post-content p` 由 FZShuSong 渲染且文内 `h1–h6` 不是，非文章页 0 个书宋请求；文章页必须渲染 `[data-font-switch]` 且 `font-switch` 断言通过（默认书宋 → 点「默认」正文变 sans 且写 `localStorage` → 重载 0 个书宋请求、CDP 无 FZShuSong → 点回「书宋」恢复；非文章页不得有开关）；
   - sans 模式：0 个 EarlySummer 家族请求（页面字体与分片都不该被触碰）；
   - 三种模式：无 console 错误、无 JS 异常。
   探针说明：`document.fonts.check()` 在多 unicode-range 分片的家族上恒为

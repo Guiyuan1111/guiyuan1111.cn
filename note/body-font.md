@@ -1,8 +1,9 @@
 # 文章正文方正书宋（v1.0.30）
 
-文章正文（`#post-content` 里的段落文字）自 v1.0.30 起使用**方正书宋简体**（FZShuSong-Z01S v5.30）。
+文章正文（`#post-content` 里的段落文字）自 v1.0.30 起默认使用**方正书宋简体**（FZShuSong-Z01S v5.30）。
 每个文章页在构建末尾被注入一条只含该页正文用字的 `@font-face`（`<style data-body-font>`），
 浏览器每篇文章只下载自己的子集（261216 实测：中位 100.4 KB、最长 324.8 KB）。
+v1.0.31 起文章页日期行右侧有「默认 / 书宋」开关，读者可切回系统无衬线（见下文「读者切换」）。
 
 正文模式由 `src/config.ts` 的 `themeConfig.global.fontStyle` 三选一：
 
@@ -64,6 +65,31 @@ pnpm build                → astro build → apply-lqip → apply-page-fonts �
    `<style data-body-font>` 指向的正是 manifest 里那个文件。状态枚举 `ok | stale | missing |
    unlisted | not-injected | no-content`；`run-all --assert` 在 shusong 模式下要求全部文章页 `ok`
    （任何 `stale/missing/unlisted/not-injected` 都判红线）。
+
+## 读者切换（v1.0.31）
+
+文章页日期行右侧的「默认 / 书宋」两态开关（`src/components/Widgets/FontSwitch.astro`）只在
+`fontStyle === 'shusong'` 时渲染；`sans` / `serif` 模式没有两种正文形态可切，不渲染。
+
+- **状态**：`localStorage['bodyFont']` 取 `sans` | `shusong`，缺省 `shusong`（站点默认书宋）；
+  同时写到 `html[data-font-pref]`。`Head.astro` 的同步内联脚本在首屏渲染前写入该属性
+  （`astro:before-swap` 也在新文档上执行），所以选了「默认」的访客**不会下载书宋子集**。
+- **CSS**：`markdown.css` 的 `html[data-font-pref="sans"] #post-content.font-shusong { --at-apply: 'font-sans' }`
+  覆盖默认的书宋栈——DOM 上的 `font-shusong` 类不删，切换即时生效、不重建页面；未选过的访客
+  没有该属性，维持书宋默认。开关视觉激活态也由 `html[data-font-pref]` 的 CSS 决定，`aria-pressed`
+  由组件脚本同步（点击写偏好 + 同步；`astro:page-load` 对齐新 DOM）。
+- **无障碍 / 打印**：`role="group" aria-label="正文字体"`、两个 `<button type="button" aria-pressed>`，
+  Tab 可达、Enter/Space 可切、复用全站 `:focus-visible` 2px 轮廓；`@media print` 下 `.font-switch { display: none }`。
+  对比度（`scripts/paper-contrast.mjs` 两条令牌）：未选中 `c-secondary/85` on `bg-secondary/5`、
+  选中 `c-primary` on `bg-secondary/15 × /5`，纯纸 / 纸纹最坏浅色 5.57/5.14 与 9.64/8.74、
+  暗色 5.87/5.19 与 8.85/7.68，均过 4.5。
+- **门禁**：`benchmark/font-cascade-check.mjs` 的 `font-switch` 断言：默认 = 书宋且 CDP 平台字体是
+  FZShuSong；点「默认」后 `data-font-pref=sans`、正文不再是 FZShuSong、`aria-pressed`/`localStorage`
+  同步；带 sans 偏好重载 **0 个 `/fonts/fzshusong-pages/` 请求**且 CDP 无 FZShuSong；点回「书宋」
+  恢复并在重载时请求子集；非文章页（index / about / tags）不得渲染开关。
+- **代价**（v1030 → v1031 快照）：文章页 HTML 原始 +1,680 B / gzip +640 B（开关脚本 701 B、
+  `Head.astro` 内联脚本增量、markup 314 B）、首页 HTML gzip +254 B、全站 CSS gzip +180 B；
+  page-weight 中位 66,612 → 67,302 B；部署 6,573,244 → 6,626,510 B（132 文件不变）；书宋子集流量不变。
 
 ## 改文章 / 换字体 / 调模式之后
 

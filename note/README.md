@@ -2,7 +2,7 @@
 
 guiyuan1111.cn（基于 astro-theme-retypeset 的静态博客）的全部项目笔记入口。
 
-> **当前版本：v1.0.30**（2026-12-16）。版本详情见 [release/](./release/)；
+> **当前版本：v1.0.31**（2026-12-16）。版本详情见 [release/](./release/)；
 > **多语言与评论系统已永久停用且代码已删除**（恢复需从 git 历史取回，见
 > [disabled-features.md](./disabled-features.md)），界面音效暂时禁用；
 > `src/config.ts` 已是全站唯一配置源，站点化已收尾。
@@ -17,7 +17,7 @@ guiyuan1111.cn（基于 astro-theme-retypeset 的静态博客）的全部项目�
 | 知道哪些功能被禁用了、怎么恢复 | [disabled-features.md](./disabled-features.md) |
 | 改站点标题 / 作者 / 域名 / 统计等个人信息 | [site-identity.md](./site-identity.md) |
 | 改了标题或 UI 文案，怕字体不对 | [font-subset.md](./font-subset.md) |
-| 换文章正文字体 / 改正文模式（`fontStyle: 'shusong' \| 'sans' \| 'serif'`） / 新文章缺字 | [body-font.md](./body-font.md) |
+| 换文章正文字体 / 改正文模式（`fontStyle: 'shusong' \| 'sans' \| 'serif'`） / 读者切换开关 / 新文章缺字 | [body-font.md](./body-font.md) |
 | 想知道正文为什么是 17px/1.75，怎么调 | [typography.md](./typography.md) |
 | 想换源图 / 调纸纹强度 / 换纸色（纸纹瓦片的参数与对比度复算） | [paper-texture.md](./paper-texture.md) |
 | 跑性能基准 / 字体门禁（优化只认访客加载成本，不认 dist 体积） | [../benchmark/README.md](../benchmark/README.md) |
@@ -37,13 +37,13 @@ guiyuan1111.cn（基于 astro-theme-retypeset 的静态博客）的全部项目�
 | [disabled-features.md](./disabled-features.md) | **功能停用总账**。多语言（5 阶段：性能裁剪 → 内容归档 → 文件备份 → 路由去 i18n → **v1.0.9 配置唯一化删除 i18n 层**）、评论系统、界面音效的改动位置与恢复方法 |
 | [site-identity.md](./site-identity.md) | **个人信息位置清单**。站点化已收尾：标题/描述单源生效，作者遗留（统计/验证码/页脚/图床）已清空或替换 |
 | [font-subset.md](./font-subset.md) | **EarlySummer 显示字体子集重建方法**。改标题/副标题必看：版本对齐、子集命令、unicode-range 同步与自检 |
-| [body-font.md](./body-font.md) | **文章正文方正书宋**。三种 `fontStyle`（默认 `shusong`）、范围（只换 `#post-content` 正文）、按页子集生成（`pnpm gen:bodyfonts`）与一致性核对（`pnpm check:bodyfonts`）、缺字与出处授权 |
+| [body-font.md](./body-font.md) | **文章正文方正书宋**。三种 `fontStyle`（默认 `shusong`）、范围（只换 `#post-content` 正文）、按页子集生成（`pnpm gen:bodyfonts`）与一致性核对（`pnpm check:bodyfonts`）、读者「默认 / 书宋」切换（`localStorage['bodyFont']`、首屏前覆盖、0 子集请求）、缺字与出处授权 |
 
 ## 版本履历
 
 > 性能类版本的「部署产物缩小」是部署卫生，不是访客性能成绩；优化目标与口径见 [../benchmark/README.md](../benchmark/README.md) 的「优化目标」一节。
 
-[release/](./release/) 共 30 份（`ls note/release/*.md | wc -l`，截至 2026-12-16，1.0.1–1.0.30 无缺号），每版一份变更与实测记录：
+[release/](./release/) 共 31 份（`ls note/release/*.md | wc -l`，截至 2026-12-16，1.0.1–1.0.31 无缺号），每版一份变更与实测记录：
 
 | 版本 | 主题 |
 | --- | --- |
@@ -73,6 +73,7 @@ guiyuan1111.cn（基于 astro-theme-retypeset 的静态博客）的全部项目�
 | [1.0.24](./release/1.0.24.md) | **安全加固**：Astro 6.1.5→6.4.8（覆盖 6.4.6 XSS 修复）、CI 最小权限（`contents: read`+checkout 不持久凭据）、`edgeone.json` 统一 6 个安全响应头（HSTS/nosniff/X-Frame-Options/CSP 等）；控制台强制 HTTPS 与 DNSPod CAA 属账号侧待办，见 [security-hardening.md](./security-hardening.md) |
 | [1.0.25](./release/1.0.25.md) | **文章页纯阅读布局**：正文列水平居中（≥1024px `mx-auto`，移动端保留页边距）、隐藏右侧站点标题/导航/页脚、返回按钮全宽度可见；列表/标签/关于页不受影响 |
 | [1.0.30](./release/1.0.30.md) | **文章正文换方正书宋**：新增 `fontStyle: 'shusong'` 并设为默认，`#post-content` 正文走方正书宋简体按页子集（23 篇 3.0 MB 入库，单页 24–325 KB），标题/代码/版权/标签/站点其余页面不换；`gen:bodyfonts` / `check:bodyfonts` / `run-all --assert` 逐页 `textHash` 门禁；文章页多一个请求、gzip 中位 +118 KB，本地 FCP/LCP 差中位 0 ms、CLS 0；sans/serif 行为不变 |
+| [1.0.31](./release/1.0.31.md) | **文章正文「默认 / 书宋」切换**：文章页日期行右侧两态开关（`FontSwitch.astro`），偏好存 `localStorage['bodyFont']`、首屏前写 `html[data-font-pref]`，选「默认」时正文回无衬线且 0 个书宋子集请求；`Head.astro` 内联初始化、`markdown.css` 覆盖、打印隐藏、对比度门禁两条令牌、`font-cascade-check` 的 `font-switch` 断言 |
 | [1.0.29](./release/1.0.29.md) | **仿纸质阅读背景 + 纸色配色**：实拍纸纹照片做成 384×384 无缝小瓦片（生成器高通/归一/镜像拼接，明暗各一张 9.1KB/5.6KB）平铺在 `body`（按 DPR 定尺寸，首访 +9.1KB）；配色换实拍纸纹均值纸色/暖墨（暗色暖炭纸），正文色 40%→36.5%、署名行 .86、返回按钮 /70、宽屏目录标题 /80（`paper-contrast.mjs` 按「最坏局部」口径逐令牌把关）；`global.paper` 总开关；高对比偏好撤纹理、打印白纸黑字；首版程序生成 SVG 纹理被否决后重做 |
 | [1.0.28](./release/1.0.28.md) | **审计 10 项代码级缺陷修复**：署名行对比度 4.98:1、TOC 键盘可达（inert + Enter/Space）、全站/复制按钮焦点可见、部署死重 10.22→3.31MB、RSS 误预取、VT 内联样式 -44.6%、字体 preload 按页条件化、`/fonts/*` 缓存头、mermaid 闭包探针修正；123/123 真浏览器验收 |
 | [1.0.27](./release/1.0.27.md) | **作者署名行**：标题下新增「文 / 作者」，作者按 `themeConfig.tags.authors` 白名单从标签挑出（不取 `tags[0]`）；「文」走 EarlySummer 子集、「/」走已 preload 的 Snell-Bold、名字走系统宋体，零新增字体请求；无作者的文章整行不渲染 |
