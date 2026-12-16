@@ -103,6 +103,7 @@ export const themeConfig: ThemeConfig = {
       '尤里·纳吉宾',
       '郁达夫',
       '张爱玲',
+      '海明威',
     ],
     // 两块的标题文案：走导航同款显示字体，改字后必须重建 EarlySummer-Subset（note/font-subset.md）
     themeLabel: '主题',
