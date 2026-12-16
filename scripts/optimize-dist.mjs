@@ -32,7 +32,7 @@ const CONFIG = 'src/config.ts'
 // 会作为页面级 <link> 引用全部 47 个分片，sans 构建则一个都不需要。
 function fontStyle() {
   const src = fs.readFileSync(CONFIG, 'utf8')
-  return src.match(/fontStyle:\s*'(sans|serif)'/)?.[1] ?? 'sans'
+  return src.match(/fontStyle:\s*'(sans|serif|shusong)'/)?.[1] ?? 'sans'
 }
 
 function* walk(dir) {

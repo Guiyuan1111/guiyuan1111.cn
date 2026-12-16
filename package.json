@@ -1,12 +1,12 @@
 {
   "name": "astro-theme-retypeset",
   "type": "module",
-  "version": "1.0.29",
+  "version": "1.0.30",
   "packageManager": "pnpm@10.33.0",
   "repository": "https://github.com/radishzzz/astro-theme-retypeset",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && pnpm apply-lqip && node scripts/apply-page-fonts.mjs && node scripts/optimize-dist.mjs",
+    "build": "astro build && pnpm apply-lqip && node scripts/apply-page-fonts.mjs && node scripts/apply-body-font.mjs && node scripts/optimize-dist.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "check": "astro check",
@@ -20,6 +20,8 @@
     "gen:pagefonts": "python scripts/gen-page-fonts.py",
     "gen:uifonts": "python scripts/subset-ui-fonts.py",
     "gen:paper": "node scripts/gen-paper-tile.mjs",
+    "gen:bodyfonts": "node scripts/apply-body-font.mjs generate",
+    "check:bodyfonts": "node scripts/apply-body-font.mjs check",
     "check:contrast": "node scripts/paper-contrast.mjs"
   },
   "dependencies": {

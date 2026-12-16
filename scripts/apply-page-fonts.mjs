@@ -17,11 +17,11 @@ const CONFIG = 'src/config.ts'
 const MARKER = 'data-page-font'
 
 // The serif body style is what routes prose text into the EarlySummer family.
-// With themeConfig.global.fontStyle = 'sans' (site default) no element ever
+// With themeConfig.global.fontStyle != 'serif' (sans / shusong) no element ever
 // consults that family, so injecting page faces would only add dead bytes to
 // every page — skip entirely and let the shards stay the serif-mode fallback.
 const configSrc = fs.readFileSync(CONFIG, 'utf8')
-const mode = configSrc.match(/fontStyle:\s*'(sans|serif)'/)?.[1]
+const mode = configSrc.match(/fontStyle:\s*'(sans|serif|shusong)'/)?.[1]
 if (mode !== 'serif') {
   // Page fonts in a sans build are dead deploy weight: no page references them,
   // but Astro still copies public/fonts/earlysummer-pages/ into dist. Remove
