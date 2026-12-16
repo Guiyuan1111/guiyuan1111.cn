@@ -112,7 +112,8 @@ export function run(cfg = {}) {
       }
     }
     // per-page exact font subsets are referenced from an inline <style>
-    for (const m of html.matchAll(/<style[^>]*data-page-font[^>]*>[\s\S]*?<\/style>/gi)) {
+    // (serif: EarlySummer data-page-font, shusong: FZShuSong data-body-font)
+    for (const m of html.matchAll(/<style[^>]*data-(?:page|body)-font[^>]*>[\s\S]*?<\/style>/gi)) {
       const u = /url\(([^)]+)\)/.exec(m[0])
       if (u) {
         refs.push({ kind: 'font', href: u[1].replace(/["']/g, '') })

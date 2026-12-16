@@ -6,15 +6,20 @@
 //   - serif mode (fontStyle='serif'): the page requests exactly its own
 //     /fonts/earlysummer-pages/ subset, zero EarlySummer-VF-Split shard
 //     requests, and document.fonts.check() passes for chars of the page title;
-//   - sans mode (fontStyle='sans', site default): prose never consults the
-//     EarlySummer family, so neither page fonts nor shards may be requested —
-//     the only webfonts allowed are the Snell/STIX/Subset preloads+cascade;
+//   - shusong mode (fontStyle='shusong', site default since v1.0.30): post
+//     pages request exactly one /fonts/fzshusong-pages/ subset (the article's
+//     own 方正书宋 face), zero EarlySummer page fonts, zero shards, and CDP
+//     CSS.getPlatformFontsForNode proves #post-content p actually renders in
+//     the FZShuSong webfont; non-post pages request no 书宋 subset;
+//   - sans mode (fontStyle='sans'): prose never consults the EarlySummer
+//     family, so neither page fonts nor shards may be requested — the only
+//     webfonts allowed are the Snell/STIX/Subset preloads+cascade;
 //   - page-type gate: post pages (/posts/…) render no Header/Navbar/Footer/
 //     TagGroupList, so Snell-Black (font-title) and STIX-Italic (font-navbar)
 //     are neither probed nor allowed to appear in their font requests (a
 //     request on a post page is a preload/component leak); non-post pages
 //     render both faces and keep the original probes + assertions;
-//   - both modes: no console errors / JS exceptions.
+//   - all modes: no console errors / JS exceptions.
 // Exit code 0 = all pages pass; 1 = red-line violation (details printed).
 //
 // Usage: node benchmark/font-cascade-check.mjs [--dist=dist] [--sample=6]
@@ -36,7 +41,7 @@ const HTTP_PORT = 4199
 
 function fontStyle() {
   const src = fs.readFileSync('src/config.ts', 'utf8')
-  return src.match(/fontStyle:\s*'(sans|serif)'/)?.[1] ?? 'sans'
+  return src.match(/^\s*fontStyle:\s*'(sans|serif|shusong)'/m)?.[1] ?? 'sans'
 }
 
 function arg(name, fallback) {
@@ -247,7 +252,31 @@ async function loadPage(cdp, pageUrl, mode, isPostPage) {
   for (const [fam, w] of Object.entries(info.probes)) {
     probeResults[fam] = { ...w, ok: w.web !== w.sys }
   }
-  return { fontRequests, fontBytes, errors, info, probeResults }
+  // shusong mode: ask the browser itself which font actually rendered the
+  // prose (CDP CSS.getPlatformFontsForNode) instead of inferring from widths.
+  // Hanzi advances are 1em in every CJK face, so width probes cannot tell
+  // FZShuSong from the system fallback; the platform-font list can.
+  let platformFonts = null
+  if (mode === 'shusong' && isPostPage) {
+    const { root } = await cdp.send('DOM.getDocument', { depth: -1 })
+    const aggregate = async (selector) => {
+      const { nodeIds } = await cdp.send('DOM.querySelectorAll', { nodeId: root.nodeId, selector })
+      const agg = new Map()
+      for (const id of nodeIds) {
+        const { fonts } = await cdp.send('CSS.getPlatformFontsForNode', { nodeId: id })
+        for (const f of fonts) {
+          const key = `${f.familyName}${f.isCustomFont ? '|web' : '|sys'}`
+          agg.set(key, (agg.get(key) ?? 0) + (f.glyphCount ?? 0))
+        }
+      }
+      return { elements: nodeIds.length, fonts: Object.fromEntries(agg) }
+    }
+    platformFonts = {
+      prose: await aggregate('#post-content p'),
+      headings: await aggregate('#post-content :is(h1, h2, h3, h4, h5, h6)'),
+    }
+  }
+  return { fontRequests, fontBytes, errors, info, probeResults, platformFonts }
 }
 
 async function main() {
@@ -256,12 +285,25 @@ async function main() {
   const mode = fontStyle()
   // Page enumeration: dist manifest (serif builds keep it), then the public/
   // source manifest (sans builds strip page fonts from dist since v1.0.17),
-  // else fall back to every dist HTML page.
+  // else fall back to every dist HTML page. In shusong mode the body-font
+  // manifest lists every post page (the pages that must carry a 书宋 face);
+  // a few non-post pages are appended to prove they stay 书宋-free.
   const distManifest = path.join(dist, 'fonts', 'earlysummer-pages', 'manifest.json')
   const srcManifest = path.join('public', 'fonts', 'earlysummer-pages', 'manifest.json')
+  const bodyManifestPath = path.join('public', 'fonts', 'fzshusong-pages', 'manifest.json')
   const manifestPath = fs.existsSync(distManifest) ? distManifest : srcManifest
+  let bodyManifest = null
   let pages
-  if (fs.existsSync(manifestPath)) {
+  if (mode === 'shusong') {
+    bodyManifest = fs.existsSync(bodyManifestPath) ? JSON.parse(fs.readFileSync(bodyManifestPath, 'utf8')) : null
+    pages = bodyManifest ? Object.keys(bodyManifest.pages) : []
+    for (const extra of ['index.html', 'about/index.html', 'tags/index.html']) {
+      if (fs.existsSync(path.join(dist, extra))) {
+        pages.push(extra)
+      }
+    }
+  }
+  else if (fs.existsSync(manifestPath)) {
     pages = Object.keys(JSON.parse(fs.readFileSync(manifestPath, 'utf8')))
   }
   else {
@@ -330,6 +372,8 @@ async function main() {
     await cdp.send('Network.setCacheDisabled', { cacheDisabled: true })
     await cdp.send('Page.enable')
     await cdp.send('Runtime.enable')
+    await cdp.send('DOM.enable')
+    await cdp.send('CSS.enable')
     // Desktop viewport: the cascade under test exists only in the serif
     // fontStyle branch (see 「字体口径」 in benchmark/README.md). There is no
     // width-based switch: 261205 measured sans-mode prose rendering in the
@@ -349,8 +393,9 @@ async function main() {
       // so normalize before the check.
       const isPostPage = urlPath.replace(/^\/+/, '').startsWith('posts/')
       const url = `http://127.0.0.1:${HTTP_PORT}/${encodeURI(urlPath).replace(/^\/+/, '')}`
-      const { fontRequests, fontBytes, errors, info, probeResults } = await loadPage(cdp, url, mode, isPostPage)
+      const { fontRequests, fontBytes, errors, info, probeResults, platformFonts } = await loadPage(cdp, url, mode, isPostPage)
       const pageFont = fontRequests.filter(u => u.includes('earlysummer-pages'))
+      const bodyFont = fontRequests.filter(u => u.includes('fzshusong-pages'))
       // EarlySummer-VF-Subset.woff2 sits inside the split dir but is the tiny
       // preloaded UI-chrome font, not a shard — exclude it from the leak check.
       const shards = fontRequests.filter(u => u.includes('EarlySummer-VF-Split/') && !u.endsWith('EarlySummer-VF-Subset.woff2'))
@@ -372,6 +417,38 @@ async function main() {
         }
         if (!probeResults.EarlySummer?.ok) {
           problems.push(`serif: EarlySummer probe renders at system-fallback width ${probeResults.EarlySummer?.web} === ${probeResults.EarlySummer?.sys}`)
+        }
+      }
+      else if (mode === 'shusong') {
+        if (pageFont.length > 0) {
+          problems.push(`shusong: EarlySummer page fonts must not be requested, got ${pageFont.length}`)
+        }
+        if (isPostPage) {
+          const entry = bodyManifest?.pages?.[urlPath.replace(/\/$/, '/index.html')]
+          if (bodyFont.length !== 1) {
+            problems.push(`shusong: expected exactly 1 书宋 subset request on a post page, got ${bodyFont.length}`)
+          }
+          else if (entry && !bodyFont[0].endsWith(`/fonts/fzshusong-pages/${entry.file}`)) {
+            problems.push(`shusong: post page requested ${bodyFont[0].split('/').pop()}, manifest says ${entry.file}`)
+          }
+          if (!platformFonts || platformFonts.prose.elements === 0) {
+            problems.push('shusong: no #post-content p element found to probe')
+          }
+          else {
+            const web = Object.entries(platformFonts.prose.fonts).filter(([k]) => k.endsWith('|web'))
+            const shusong = web.filter(([k]) => /FZShuSong|ShuSong/i.test(k))
+            if (shusong.length === 0) {
+              problems.push(`shusong: prose is not rendered by FZShuSong (platform fonts: ${JSON.stringify(platformFonts.prose.fonts)})`)
+            }
+            const headingShusong = Object.entries(platformFonts.headings.fonts)
+              .filter(([k, v]) => k.endsWith('|web') && /FZShuSong|ShuSong/i.test(k) && v > 0)
+            if (headingShusong.length > 0) {
+              problems.push(`shusong: in-article headings must stay sans, but rendered in ${headingShusong.map(([k]) => k).join(', ')}`)
+            }
+          }
+        }
+        else if (bodyFont.length > 0) {
+          problems.push(`shusong: non-post page must not request 书宋 subsets, got ${bodyFont.length}`)
         }
       }
       else if (pageFont.length > 0) {
@@ -398,7 +475,7 @@ async function main() {
         totalFontBytes: totalBytes,
       })
       const status = problems.length === 0 ? 'PASS' : 'FAIL'
-      console.log(`[${status}] ${urlPath} fonts=${fontRequests.length} ${(totalBytes / 1024).toFixed(1)}KB pageFont=${pageFont.length} shards=${shards.length} title="${info.title.slice(0, 24)}"`)
+      console.log(`[${status}] ${urlPath} fonts=${fontRequests.length} ${(totalBytes / 1024).toFixed(1)}KB pageFont=${pageFont.length} bodyFont=${bodyFont.length} shards=${shards.length} title="${info.title.slice(0, 24)}"`)
       if (problems.length > 0) {
         failures.push({ page: urlPath, problems })
         for (const p of problems) {
@@ -442,7 +519,9 @@ async function main() {
   else {
     const why = mode === 'serif'
       ? '(page font wins cascade, no shard downloads, glyphs render)'
-      : '(no EarlySummer family traffic in sans mode, glyphs render)'
+      : mode === 'shusong'
+        ? '(each post page requests its own 书宋 subset, prose renders in FZShuSong, no EarlySummer traffic)'
+        : '(no EarlySummer family traffic in sans mode, glyphs render)'
     console.log(`[font-cascade-check] mode=${mode}: all ${pages.length} pages passed ${why}`)
   }
 

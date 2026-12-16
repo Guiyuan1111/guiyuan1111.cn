@@ -116,12 +116,27 @@ export function run(cfg = {}) {
       pageManifest = null
     }
   }
+  // v1.0.30 shusong mode: per-article 方正书宋 subsets injected as
+  // <style data-body-font>. These are real visitor traffic (not a serif
+  // hypothetical), so they are reported separately from the EarlySummer
+  // shard metric above — never summed into pageFontBytes/shardBytes.
+  let bodyManifest = null
+  const bodyManifestPath = cfg.bodyManifest ?? 'public/fonts/fzshusong-pages/manifest.json'
+  if (bodyManifestPath) {
+    try {
+      bodyManifest = JSON.parse(fs.readFileSync(bodyManifestPath, 'utf8'))
+    }
+    catch {
+      bodyManifest = null
+    }
+  }
 
   const pages = []
   for (const p of walkHtml(dist)) {
     const html = fs.readFileSync(p, 'utf8')
     const rel = path.relative(dist, p).replaceAll('\\', '/')
     const injected = /<style[^>]*data-page-font[^>]*>[\s\S]*?url\(([^)]+)\)[\s\S]*?<\/style>/.exec(html)
+    const injectedBody = /<style[^>]*data-body-font[^>]*>[\s\S]*?url\(([^)]+)\)[\s\S]*?<\/style>/.exec(html)
     const text = extractVisibleText(html)
     const cpSet = new Set()
     for (const ch of text) {
@@ -170,6 +185,23 @@ export function run(cfg = {}) {
         covered = Math.min(covered, pageFontChars)
       }
     }
+    let bodyFontFile = null
+    let bodyFontBytes = 0
+    let bodyFontChars = null
+    if (injectedBody) {
+      const url = injectedBody[1].replace(/["']/g, '')
+      bodyFontFile = url.split('/').pop()
+      try {
+        bodyFontBytes = fs.statSync(path.join(dist, url.replace(/^\//, ''))).size
+      }
+      catch {
+        bodyFontBytes = 0
+      }
+      const entry = bodyManifest?.pages?.[rel]
+      bodyFontChars = entry ? entry.chars : null
+    }
+    // bodyFontPages/bytes are real traffic in shusong mode; the EarlySummer
+    // pageFontBytes/shardBytes fields keep their serif-hypothetical meaning.
     pages.push({
       page: rel,
       uniqueNonAscii: cpSet.size,
@@ -180,6 +212,9 @@ export function run(cfg = {}) {
       pageFontBytes,
       pageFontChars,
       shards: [...hits],
+      bodyFontFile,
+      bodyFontBytes,
+      bodyFontChars,
     })
   }
 
@@ -194,6 +229,20 @@ export function run(cfg = {}) {
   const unionBytes = [...union].reduce((s, f) => s + (sizeOf.get(f) || 0), 0)
   const fontTotal = r => r.shardBytes + r.pageFontBytes
   const worst = pages.slice().sort((a, b) => fontTotal(b) - fontTotal(a))[0] || null
+  const bodyPages = pages.filter(r => r.bodyFontBytes > 0)
+  const worstBody = bodyPages.slice().sort((a, b) => b.bodyFontBytes - a.bodyFontBytes)[0] || null
+  const bodyDistinct = new Map()
+  for (const r of bodyPages) {
+    bodyDistinct.set(r.bodyFontFile, r.bodyFontBytes)
+  }
+  const bodyMissing = new Set()
+  if (bodyManifest?.pages) {
+    for (const p of Object.values(bodyManifest.pages)) {
+      for (const ch of p.missing ?? '') {
+        bodyMissing.add(ch)
+      }
+    }
+  }
 
   const summary = {
     faceCount: faces.length,
@@ -207,6 +256,15 @@ export function run(cfg = {}) {
     medianPageShardBytes: median(pages.map(r => r.shardBytes)),
     medianPageFontBytes: median(pages.map(fontTotal)),
     minPageCoveragePct: pages.length ? Math.min(...pages.map(r => r.coveragePct ?? 100)) : null,
+    // v1.0.30 shusong: real per-article body-font traffic (distinct from the
+    // EarlySummer serif-hypothetical fields above)
+    bodyFontPages: bodyPages.length,
+    bodyFontDistinctCount: bodyDistinct.size,
+    bodyFontDistinctBytes: [...bodyDistinct.values()].reduce((s, b) => s + b, 0),
+    worstBodyFontBytes: worstBody ? worstBody.bodyFontBytes : 0,
+    worstBodyFontPage: worstBody ? worstBody.page : null,
+    medianBodyFontBytes: median(bodyPages.map(r => r.bodyFontBytes)),
+    bodyFontMissing: [...bodyMissing].sort().join(''),
   }
   return {
     meta: { dist, css: cssPaths },
@@ -227,14 +285,16 @@ if (invokedDirectly) {
     dist: arg('dist') ?? 'dist',
     css: arg('css'),
     pagesManifest: arg('pages-manifest'),
+    bodyManifest: arg('body-manifest') ?? 'public/fonts/fzshusong-pages/manifest.json',
   }
   const r = run(cfg)
   const top = Number(arg('top') ?? 10)
   const kb = b => (b / 1024).toFixed(1)
-  console.log(`== font-traffic == dist=${cfg.dist} css=${cfg.css} manifest=${cfg.pagesManifest ?? 'off'}`)
+  console.log(`== font-traffic == dist=${cfg.dist} css=${cfg.css} manifest=${cfg.pagesManifest ?? 'off'} bodyManifest=${cfg.bodyManifest}`)
   console.log(`faces=${r.summary.faceCount} shards=${r.summary.shardFaceCount} shardTotal=${(r.summary.shardTotalBytes / 1048576).toFixed(2)}MB pageFontPages=${r.summary.pagesWithPageFont} worst=${r.summary.worstPage}=${kb(r.summary.worstPageFontBytes)}KB medianShard=${kb(r.summary.medianPageShardBytes)}KB medianTotal=${kb(r.summary.medianPageFontBytes)}KB minCoverage=${r.summary.minPageCoveragePct}%`)
-  for (const p of r.pages.sort((a, b) => (b.shardBytes + b.pageFontBytes) - (a.shardBytes + a.pageFontBytes)).slice(0, top)) {
-    console.log(`  ${kb(p.shardBytes + p.pageFontBytes).padStart(8)}KB ${String(p.shardCount).padStart(3)}片 pageFont=${kb(p.pageFontBytes)}KB cov=${p.coveragePct}%  ${p.page}`)
+  console.log(`bodyFont(书宋): pages=${r.summary.bodyFontPages} distinct=${kb(r.summary.bodyFontDistinctBytes)}KB worst=${r.summary.worstBodyFontPage}=${kb(r.summary.worstBodyFontBytes)}KB median=${kb(r.summary.medianBodyFontBytes)}KB${r.summary.bodyFontMissing ? ` missing=${r.summary.bodyFontMissing}` : ''}`)
+  for (const p of r.pages.sort((a, b) => (b.shardBytes + b.pageFontBytes + b.bodyFontBytes) - (a.shardBytes + a.pageFontBytes + a.bodyFontBytes)).slice(0, top)) {
+    console.log(`  ${kb(p.shardBytes + p.pageFontBytes + p.bodyFontBytes).padStart(8)}KB ${String(p.shardCount).padStart(3)}片 pageFont=${kb(p.pageFontBytes)}KB body=${kb(p.bodyFontBytes)}KB cov=${p.coveragePct}%  ${p.page}`)
   }
   const json = arg('json')
   if (json) {

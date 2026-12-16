@@ -5,8 +5,10 @@
 // other axis — what gets uploaded to the CDN on every deploy.
 //
 // Probes (bytes of assets no page will ever fetch, by construction):
-//   - earlysummerPages  page-level serif subsets when fontStyle='sans' (they are
-//                       only injected into pages in serif builds)
+//   - earlysummerPages  page-level serif subsets when fontStyle!='serif' (they
+//                       are only injected into pages in serif builds)
+//   - fzshusongPages    per-article 方正书宋 subsets when fontStyle!='shusong'
+//                       (they are only injected into post pages in shusong builds)
 //   - originalUiFonts   Snell/STIX source fonts kept next to their subsets
 //   - katexLegacyFonts  KaTeX woff/ttf fallbacks (woff2 covers every browser
 //                       that can execute KaTeX)
@@ -30,7 +32,7 @@ const jsonOut = arg('json')
 
 function fontStyle() {
   const src = fs.readFileSync('src/config.ts', 'utf8')
-  return src.match(/fontStyle:\s*'(sans|serif)'/)?.[1] ?? 'sans'
+  return src.match(/^\s*fontStyle:\s*'(sans|serif|shusong)'/m)?.[1] ?? 'sans'
 }
 
 function* walk(dir) {
@@ -173,6 +175,8 @@ export function run({ dist = 'dist' } = {}) {
     mode,
     // page-level serif subsets are only injected into pages in serif builds
     earlysummerPages: sumDir('fonts/earlysummer-pages', sans),
+    // per-article 方正书宋 subsets are only injected into post pages in shusong builds
+    fzshusongPages: sumDir('fonts/fzshusong-pages', mode !== 'shusong'),
     originalUiFonts: sumMatch(/^fonts\/(?:Snell-[A-Za-z]+-SF|STIX(?:-Italic)?-VF)\.woff2$/),
     katexLegacyFonts: sumMatch(/KaTeX_.+\.(?:ttf|woff)$/),
     mediaEmbedClosure: mediaEmbedMermaidClosure(dist),
