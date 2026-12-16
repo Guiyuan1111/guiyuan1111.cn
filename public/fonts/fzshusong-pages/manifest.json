@@ -1,0 +1,229 @@
+{
+  "family": "FZShuSong",
+  "generator": "scripts/gen-body-fonts.py",
+  "source": {
+    "file": "scripts/data/FZSSJW.ttf",
+    "family": "FZShuSong-Z01S",
+    "version": "5.30",
+    "sha256": "b5e4a745d7132abc8bbc482c3c096d30ef4c36fe3260a630fc12cfb16394e675"
+  },
+  "options": {
+    "flavor": "woff2",
+    "hinting": true,
+    "droppedTables": [
+      "vhea",
+      "vmtx",
+      "VDMX",
+      "DSIG"
+    ]
+  },
+  "pages": {
+    "posts/optimism-and-pessimism-are-both-human-self-deception/index.html": {
+      "file": "6d25e3a42bd42e1b.woff2",
+      "bytes": 231216,
+      "glyphs": 1469,
+      "chars": 1450,
+      "textHash": "d7f2f8c55d46f47e",
+      "missing": "牗",
+      "layoutExtra": 0
+    },
+    "posts/一个陌生女人的来信/index.html": {
+      "file": "6ed8cc4cc40de568.woff2",
+      "bytes": 298028,
+      "glyphs": 1810,
+      "chars": 1794,
+      "textHash": "ad3a407be38b9bd1",
+      "missing": "窣窸",
+      "layoutExtra": 0
+    },
+    "posts/加缪的日记/index.html": {
+      "file": "222be72bb45e31f4.woff2",
+      "bytes": 149980,
+      "glyphs": 960,
+      "chars": 943,
+      "textHash": "071075e1f1067fe0",
+      "missing": "〇",
+      "layoutExtra": 0
+    },
+    "posts/匆匆/index.html": {
+      "file": "fb0d26b174640714.woff2",
+      "bytes": 34816,
+      "glyphs": 224,
+      "chars": 215,
+      "textHash": "b42c057c04054fb8",
+      "missing": "",
+      "layoutExtra": 0
+    },
+    "posts/合欢树/index.html": {
+      "file": "863c033628238e27.woff2",
+      "bytes": 68620,
+      "glyphs": 465,
+      "chars": 453,
+      "textHash": "204483ca832fcefc",
+      "missing": "",
+      "layoutExtra": 0
+    },
+    "posts/在黑暗中并肩行走/index.html": {
+      "file": "79cb095426878896.woff2",
+      "bytes": 47752,
+      "glyphs": 322,
+      "chars": 313,
+      "textHash": "7503906e19e405bd",
+      "missing": "",
+      "layoutExtra": 0
+    },
+    "posts/墓碣文/index.html": {
+      "file": "d4c0cabbc28d506d.woff2",
+      "bytes": 28076,
+      "glyphs": 192,
+      "chars": 180,
+      "textHash": "a2fd577d268fefbc",
+      "missing": "",
+      "layoutExtra": 0
+    },
+    "posts/多余的话/index.html": {
+      "file": "f746642b45885155.woff2",
+      "bytes": 209828,
+      "glyphs": 1351,
+      "chars": 1331,
+      "textHash": "a2a3e1af03eeff07",
+      "missing": "•",
+      "layoutExtra": 0
+    },
+    "posts/大卫科波菲尔节选/index.html": {
+      "file": "479f2115305ee349.woff2",
+      "bytes": 174628,
+      "glyphs": 1115,
+      "chars": 1098,
+      "textHash": "c097460fdc1798a9",
+      "missing": "",
+      "layoutExtra": 0
+    },
+    "posts/大学里绝对精致的利己主义者/index.html": {
+      "file": "ed5ed90f3000aabf.woff2",
+      "bytes": 102844,
+      "glyphs": 678,
+      "chars": 665,
+      "textHash": "1b9fdbc33cde4b76",
+      "missing": "",
+      "layoutExtra": 0
+    },
+    "posts/大暑/index.html": {
+      "file": "887c7c6f39e48da6.woff2",
+      "bytes": 137680,
+      "glyphs": 852,
+      "chars": 840,
+      "textHash": "9fba5034d47a0f0e",
+      "missing": "",
+      "layoutExtra": 0
+    },
+    "posts/怎么能一辈子保持赤子之心/index.html": {
+      "file": "07eaa508eb819082.woff2",
+      "bytes": 90164,
+      "glyphs": 601,
+      "chars": 589,
+      "textHash": "af46adb94b4ea816",
+      "missing": "",
+      "layoutExtra": 0
+    },
+    "posts/我二十一岁那年/index.html": {
+      "file": "6ff4150c551d8232.woff2",
+      "bytes": 184036,
+      "glyphs": 1179,
+      "chars": 1160,
+      "textHash": "39fb6bd311b2d43f",
+      "missing": "",
+      "layoutExtra": 0
+    },
+    "posts/故都的秋/index.html": {
+      "file": "333b0e3b6eb401f2.woff2",
+      "bytes": 82848,
+      "glyphs": 556,
+      "chars": 539,
+      "textHash": "35aac64d6eaa1227",
+      "missing": "",
+      "layoutExtra": 0
+    },
+    "posts/热妮娅鲁勉采娃/index.html": {
+      "file": "c339db36cf6bb87a.woff2",
+      "bytes": 164724,
+      "glyphs": 1048,
+      "chars": 1029,
+      "textHash": "b50d4e83dd473783",
+      "missing": "",
+      "layoutExtra": 0
+    },
+    "posts/百无一用是深情不屑一顾最相思/index.html": {
+      "file": "ffd88e15cbee37b8.woff2",
+      "bytes": 224800,
+      "glyphs": 1440,
+      "chars": 1422,
+      "textHash": "e165f8ae156cc82f",
+      "missing": "❤們別媜愛時歡爾",
+      "layoutExtra": 0
+    },
+    "posts/秋天的怀念/index.html": {
+      "file": "cac6ea0b722f1b26.woff2",
+      "bytes": 58204,
+      "glyphs": 398,
+      "chars": 380,
+      "textHash": "d290e9f91f8ebc18",
+      "missing": "",
+      "layoutExtra": 0
+    },
+    "posts/红玫瑰与白玫瑰/index.html": {
+      "file": "53096f7da09baf7b.woff2",
+      "bytes": 332552,
+      "glyphs": 2017,
+      "chars": 1993,
+      "textHash": "a4fcce4316f8217a",
+      "missing": "",
+      "layoutExtra": 2
+    },
+    "posts/背影/index.html": {
+      "file": "587a3a5628c258e1.woff2",
+      "bytes": 61964,
+      "glyphs": 412,
+      "chars": 400,
+      "textHash": "ee0c5a90d7e61048",
+      "missing": "",
+      "layoutExtra": 0
+    },
+    "posts/致恰达耶夫/index.html": {
+      "file": "5dc8a6d3895bf0b2.woff2",
+      "bytes": 24876,
+      "glyphs": 158,
+      "chars": 152,
+      "textHash": "03afdd7e4ec9333b",
+      "missing": "",
+      "layoutExtra": 0
+    },
+    "posts/苦难的精神价值/index.html": {
+      "file": "706454be99558794.woff2",
+      "bytes": 68664,
+      "glyphs": 464,
+      "chars": 453,
+      "textHash": "8beaf05e08fa088b",
+      "missing": "",
+      "layoutExtra": 0
+    },
+    "posts/送东阳马生序/index.html": {
+      "file": "6eca04228d7680fb.woff2",
+      "bytes": 54436,
+      "glyphs": 351,
+      "chars": 342,
+      "textHash": "cc2a61370a35b183",
+      "missing": "缊",
+      "layoutExtra": 0
+    },
+    "posts/遥远的高三八/index.html": {
+      "file": "904c0d1ac4a92931.woff2",
+      "bytes": 248408,
+      "glyphs": 1562,
+      "chars": 1544,
+      "textHash": "b3466e024f6445f8",
+      "missing": "査",
+      "layoutExtra": 0
+    }
+  }
+}
