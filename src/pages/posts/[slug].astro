@@ -7,6 +7,7 @@ import PostDate from '@/components/PostDate.astro'
 import TagList from '@/components/TagList.astro'
 import BackButton from '@/components/Widgets/BackButton.astro'
 import TOC from '@/components/Widgets/TOC.astro'
+import { themeConfig } from '@/config'
 import Layout from '@/layouts/Layout.astro'
 import { checkPostSlugDuplication, splitTags } from '@/utils/content'
 import { getPostDescription } from '@/utils/description'
@@ -51,6 +52,14 @@ const { Content, headings, remarkPluginFrontmatter } = await render(post)
 // 多数文章的 frontmatter 里主题标签在前（如「文哲 / 史铁生」）。无作者标签时整行不渲染。
 const { author: postAuthors } = splitTags(post.data.tags ?? [])
 const postAuthor = postAuthors.join('、')
+// [v1.0.30 书宋正文] shusong 模式只给正文区（#post-content）挂 font-shusong；<html> 上的字体
+// 由 Layout.astro 统一给 font-sans，站点其余部分（导航/标题/版权/标签）不跟着换。
+// 文内小标题由 markdown.css 重置回 sans（黑体标题配宋体正文的中文书刊惯例）。
+// 模板里不写额外 HTML 注释——注释会随每个文章页进产物（261216 实测 3 条约 278B），说明写在这里。
+// - #post-content 不包新容器：markdown.css 有依赖直接子元素关系的规则（如 #post-content > p 首行缩进）。
+// - #post-copyright 与 TagList 属于站点界面而非正文，shusong 模式下显式回 sans；sans/serif 不加，渲染不变。
+// - TagList 的 class prop 默认值是 mb-10.5（TagList.astro），传值时必须带上它；undefined 时默认值生效、行为同旧。
+const isShusong = themeConfig.global.fontStyle === 'shusong'
 ---
 
 <Layout
@@ -98,14 +107,14 @@ const postAuthor = postAuthors.join('、')
     <!-- TOC -->
     {post.data.toc && <TOC headings={headings} />}
     <!-- Content -->
-    <div id="post-content">
+    <div id="post-content" class:list={[isShusong && 'font-shusong']}>
       <Content />
       <!-- Copyright -->
-      <div id="post-copyright" />
+      <div id="post-copyright" class:list={[isShusong && 'font-sans']} />
       <!-- Tag List -->
       {post.data.tags?.length > 0 && (
         <div class="mt-12.6 uno-decorative-line" />
-        <TagList tags={post.data.tags} />
+        <TagList tags={post.data.tags} class={isShusong ? 'mb-10.5 font-sans' : undefined} />
       )}
       <!-- [评论系统永久停用] 评论区渲染已注释，本站不再提供评论功能
       <Comment />

@@ -44,6 +44,8 @@ export default defineConfig({
       navbar: ['STIX-Italic', 'EarlySummer-Subset', 'EarlySummer', 'ui-serif', 'Georgia', 'Cambria', 'Times New Roman', 'Times', 'serif'],
       time: ['Snell-Bold', 'ui-serif', 'Georgia', 'Cambria', 'Times New Roman', 'Times', 'serif'],
       serif: ['STIX', 'EarlySummer', 'ui-serif', 'Georgia', 'Cambria', 'Times New Roman', 'Times', 'serif'],
+      // 方正书宋按页子集；字体没到或加载失败时按序回退到各系统的宋体，中西文宽度都是 1em，切换时不跳版
+      shusong: ['FZShuSong', 'Songti SC', 'STSong', 'SimSun', 'Noto Serif CJK SC', 'Source Han Serif SC', 'serif'],
     },
   },
   rules: [

@@ -62,8 +62,9 @@ export const themeConfig: ThemeConfig = {
 
   // 全局设置 >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> START
   global: {
-    // 正文字体风格：sans 无衬线（默认，页面轻）| serif 衬线（纸质书感，走 EarlySummer 字体）
-    fontStyle: 'sans', // sans | serif
+    // 正文字体风格：sans 系统无衬线（页面最轻）｜ serif EarlySummer 衬线、整站正文 ｜ shusong 方正书宋、仅文章正文、每篇文章按页子集（约 100 KB/篇，见 note/body-font.md）
+    // [v1.0.30 书宋正文] 新增 shusong 并设为默认；sans / serif 两种模式的行为不变
+    fontStyle: 'shusong', // sans | serif | shusong
     // [v1.0.29 纸质感] 仿纸质背景：一张实拍纸纹做成的无缝小瓦片（明暗各一张，约 9KB / 6KB）平铺在 body 上。
     // 样式在 src/styles/paper.css，做法与调法见 note/paper-texture.md；false 时只剩上面的纸色，无纹理
     paper: true, // true | false

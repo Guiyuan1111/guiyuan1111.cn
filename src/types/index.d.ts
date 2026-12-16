@@ -32,7 +32,7 @@ export interface ThemeConfig {
     }
   }
   global: {
-    fontStyle: 'sans' | 'serif'
+    fontStyle: 'sans' | 'serif' | 'shusong'
     paper: boolean
     dateFormat: 'YYYY-MM-DD' | 'MM-DD-YYYY' | 'DD-MM-YYYY' | 'MMM D YYYY' | 'D MMM YYYY'
     toc: boolean

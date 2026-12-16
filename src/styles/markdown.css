@@ -79,6 +79,13 @@
 .heti :where(h1 + h2, h2 + h3, h3 + h4, h4 + h5, h5 + h6) {
   --at-apply: 'mt-4';
 }
+/* [v1.0.30 书宋正文] 书宋只换正文不换标题：中文书刊惯例是黑体标题配宋体正文，文章内小标题
+   在 font-shusong 作用域内会继承书宋栈，这里显式重置回 sans。选择器用 #post-content.font-shusong
+   而非 .heti.font-shusong——font-shusong 挂在 #post-content（div）上、.heti 挂在外层 article 上，
+   不在同一元素，复合写法永不匹配。 */
+#post-content.font-shusong :is(h1, h2, h3, h4, h5, h6) {
+  --at-apply: 'font-sans';
+}
 
 /* Paragraphs */
 .heti :where(p:not(.no-heti):not(.no-heti *)) {
