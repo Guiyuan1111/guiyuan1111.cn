@@ -107,6 +107,7 @@ export const themeConfig: ThemeConfig = {
       '弗罗斯特',
       '刘成章',
       '舒婷',
+      '艾青',
     ],
     // 两块的标题文案：走导航同款显示字体，改字后必须重建 EarlySummer-Subset（note/font-subset.md）
     themeLabel: '主题',
